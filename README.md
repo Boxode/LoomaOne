@@ -148,7 +148,7 @@ looma-one-website/
 
 | Layer               | Technology                                                               |
 | :------------------ | :----------------------------------------------------------------------- |
-| **Framework**       | Next.js 16 (App Router, Cache Components, Turbopack)                     |
+| **Framework**       | Next.js 16 (App Router, Turbopack)                                    |
 | **UI & Styling**    | React 19, Tailwind CSS 4, Lucide Icons, Motion, GSAP, Lenis              |
 | **3D & Graphics**   | Three.js, React Three Fiber, Drei, Postprocessing (hardware-adaptive)    |
 | **Authentication**  | Supabase Auth (`@supabase/ssr`, `@supabase/supabase-js`) with PKCE OAuth |
