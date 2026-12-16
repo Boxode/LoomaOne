@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Looma One — Design Tokens (Single Source of Truth)
+   Colors act as emitted light over a deep cosmic void (#05060A).
+   Never use pure black (#000000) or pure white (#FFFFFF).
+   ========================================================================== */
+
+:root {
+  /* Core Void & Typography Surfaces */
+  --bg: #05060a;
+  --bg-elevated: #0a0c14;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --surface-glass: rgba(11, 14, 24, 0.84);
+  --text: #edeff5;
+  --muted: #8a90a2;
+  --muted-strong: #b4bacb;
+
+  /* App Light Signatures */
+  --docs-start: #2f6bff;
+  --docs-end: #22d3ee;
+  --docs-glow: rgba(47, 107, 255, 0.32);
+
+  --sheets-start: #10b981;
+  --sheets-end: #a3e635;
+  --sheets-glow: rgba(16, 185, 129, 0.3);
+
+  --slides-start: #ea580c;
+  --slides-end: #fb923c;
+  --slides-glow: rgba(249, 115, 22, 0.32);
+
+  /* Central AI Star (Four-Point Sparkle Motif) */
+  --ai-star: #fff4e0;
+  --ai-star-soft: rgba(255, 244, 224, 0.72);
+  --ai-star-glow: rgba(255, 244, 224, 0.28);
+
+  /* Luminous Hairlines & Refraction */
+  --border-subtle: rgba(237, 239, 245, 0.1);
+  --border-bright: rgba(237, 239, 245, 0.22);
+  --border-star: rgba(255, 244, 224, 0.34);
+  --specular-top: rgba(255, 244, 224, 0.16);
+
+  /* Layout & Spacing */
+  --container-max: 1240px;
+  --nav-height: 68px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  /* Motion Timing (Fluid, never bouncy) */
+  --ease-cosmic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-fluid: 650ms;
+  --duration-slow: 1100ms;
+
+  /* Layering */
+  --z-starfield: 0;
+  --z-cursor: 5;
+  --z-content: 10;
+  --z-navbar: 40;
+  --z-drawer: 50;
+  --z-skip: 60;
+}

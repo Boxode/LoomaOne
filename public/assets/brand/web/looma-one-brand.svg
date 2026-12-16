@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="512" height="512" fill="none">
+  <defs>
+    <!-- Subtle ambient cosmic depth (keeps transparent outer background) -->
+    <radialGradient id="aura" cx="512" cy="512" r="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141A34" stop-opacity="0.52" />
+      <stop offset="0.6" stop-color="#0D1224" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#07080C" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Gold gradients -->
+    <linearGradient id="gL" x1="490" y1="204" x2="395" y2="704" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDF5" />
+      <stop offset="0.24" stop-color="#FEF3D2" />
+      <stop offset="0.48" stop-color="#FCE49C" />
+      <stop offset="0.72" stop-color="#FEEBB4" />
+      <stop offset="1" stop-color="#FEF1CF" />
+    </linearGradient>
+    <linearGradient id="gOne" x1="704" y1="320" x2="486" y2="818" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFBF0" />
+      <stop offset="0.16" stop-color="#FDEBB0" />
+      <stop offset="0.5" stop-color="#F9DE98" />
+      <stop offset="0.78" stop-color="#FCEBB3" />
+      <stop offset="1" stop-color="#FFF6E2" />
+    </linearGradient>
+    <linearGradient id="gFootR" x1="620" y1="656" x2="740" y2="656" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B382" />
+      <stop offset="0.35" stop-color="#F4DFA6" />
+      <stop offset="1" stop-color="#FFF4D4" />
+    </linearGradient>
+
+    <!-- Back indigo folds -->
+    <linearGradient id="gTopFold" x1="540" y1="212" x2="600" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1A2141" />
+      <stop offset="0.5" stop-color="#2A3363" />
+      <stop offset="1" stop-color="#3A4684" />
+    </linearGradient>
+    <linearGradient id="gRibbonA" x1="256" y1="440" x2="420" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D2347" />
+      <stop offset="0.5" stop-color="#2A3363" />
+      <stop offset="1" stop-color="#3C4885" />
+    </linearGradient>
+    <!-- Lighter frosted-pearlescent fang along lower-left outer curve (Gray zone) -->
+    <linearGradient id="gLeftFang" x1="258" y1="548" x2="314" y2="664" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C8D0EE" stop-opacity="0.88" />
+      <stop offset="0.28" stop-color="#8A95C4" stop-opacity="0.72" />
+      <stop offset="0.68" stop-color="#596699" stop-opacity="0.56" />
+      <stop offset="1" stop-color="#344070" stop-opacity="0.22" />
+    </linearGradient>
+    <linearGradient id="gBottomFold" x1="470" y1="690" x2="476" y2="808" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2B366A" />
+      <stop offset="0.65" stop-color="#202A54" />
+      <stop offset="1" stop-color="#151D3B" />
+    </linearGradient>
+    <!-- Clean unified right back lobe + lower fold (Mint green zone: no stray triangle) -->
+    <linearGradient id="gLobeBack" x1="630" y1="420" x2="770" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#242C57" />
+      <stop offset="0.55" stop-color="#323D74" />
+      <stop offset="1" stop-color="#1D254D" />
+    </linearGradient>
+    <linearGradient id="gRightFold" x1="752" y1="514" x2="652" y2="596" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#212952" />
+      <stop offset="0.6" stop-color="#182042" />
+      <stop offset="1" stop-color="#11162E" />
+    </linearGradient>
+
+    <!-- Cavity -->
+    <radialGradient id="gHalo" cx="512" cy="512" r="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0.3" stop-color="#FFEFC4" stop-opacity="0.52" />
+      <stop offset="0.5" stop-color="#E9D7AA" stop-opacity="0.32" />
+      <stop offset="0.75" stop-color="#9C9378" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#6B6A66" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gPanelLL" x1="400" y1="545" x2="490" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2F3972" />
+      <stop offset="1" stop-color="#434F8D" />
+    </linearGradient>
+    <radialGradient id="gStar" cx="512" cy="512" r="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="0.45" stop-color="#FFFEF4" />
+      <stop offset="0.8" stop-color="#FFF4D2" />
+      <stop offset="1" stop-color="#FFE9B5" />
+    </radialGradient>
+
+    <!-- Silky internal shading on L pillar extending smoothly up to the blue fold (Pink zone) -->
+    <radialGradient id="gPillarShadow" cx="354" cy="512" r="154" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6F7694" stop-opacity="0.78" />
+      <stop offset="0.48" stop-color="#9C9FB4" stop-opacity="0.46" />
+      <stop offset="0.82" stop-color="#DDD6C4" stop-opacity="0.14" />
+      <stop offset="1" stop-color="#FCE49C" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gPillarSpec" x1="508" y1="326" x2="330" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDF5" stop-opacity="0.12" />
+      <stop offset="0.28" stop-color="#FFFDF5" stop-opacity="0.92" />
+      <stop offset="0.72" stop-color="#F6F1E2" stop-opacity="0.86" />
+      <stop offset="1" stop-color="#B8C0DC" stop-opacity="0.18" />
+    </linearGradient>
+
+    <!-- Soft top bevel highlight on horizontal L foot (strictly contained, fades before lavender rim) -->
+    <linearGradient id="gFootTopRim" x1="296" y1="606" x2="486" y2="606" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDF6" stop-opacity="0.92" />
+      <stop offset="0.48" stop-color="#FFF8E2" stop-opacity="0.76" />
+      <stop offset="0.76" stop-color="#C8CDE6" stop-opacity="0.28" />
+      <stop offset="1" stop-color="#6876B0" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Glass overlays -->
+    <linearGradient id="gGlassBand" x1="298" y1="560" x2="420" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4B5486" stop-opacity="0.58" />
+      <stop offset="1" stop-color="#2F3A78" stop-opacity="0.8" />
+    </linearGradient>
+    <linearGradient id="gGlassFoot" x1="400" y1="620" x2="504" y2="690" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3A4580" stop-opacity="0.14" />
+      <stop offset="0.46" stop-color="#3A4580" stop-opacity="0.52" />
+      <stop offset="0.88" stop-color="#26306A" stop-opacity="0.88" />
+      <stop offset="1" stop-color="#1E2758" stop-opacity="0.96" />
+    </linearGradient>
+    <linearGradient id="gLobeFront" x1="630" y1="420" x2="764" y2="528" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3A4377" stop-opacity="0.48" />
+      <stop offset="1" stop-color="#323E76" stop-opacity="0.44" />
+    </linearGradient>
+    <!-- Soft cool-silver sheen clipped inside the "1" right under the lower cyan curve -->
+    <linearGradient id="gCrescentSoft" x1="590" y1="518" x2="632" y2="606" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4B588C" stop-opacity="0.62" />
+      <stop offset="0.42" stop-color="#6B749E" stop-opacity="0.4" />
+      <stop offset="0.78" stop-color="#9EA2BA" stop-opacity="0.14" />
+      <stop offset="1" stop-color="#F9DE98" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="gSerifTip" cx="578" cy="402" r="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8A8E9F" stop-opacity="0.48" />
+      <stop offset="0.55" stop-color="#C6C0B2" stop-opacity="0.18" />
+      <stop offset="1" stop-color="#FDEBB0" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Continuous Unified Left Curl + Lavender Rim Gradient (Orange + Yellow zones) -->
+    <linearGradient id="gLeftContinuousRim" x1="292" y1="444" x2="509" y2="704" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2E3A6E" stop-opacity="0" />
+      <stop offset="0.16" stop-color="#5E70B4" stop-opacity="0.76" />
+      <stop offset="0.34" stop-color="#7B8CCE" stop-opacity="0.96" />
+      <stop offset="0.68" stop-color="#7486CA" stop-opacity="0.96" />
+      <stop offset="1" stop-color="#4A5B9E" stop-opacity="0.44" />
+    </linearGradient>
+
+    <!-- Tapered Cyan Gradients -->
+    <linearGradient id="gCyanU" x1="516" y1="328" x2="736" y2="564" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#55CBE8" stop-opacity="0" />
+      <stop offset="0.18" stop-color="#5ACFE8" stop-opacity="0.88" />
+      <stop offset="0.58" stop-color="#60D8EE" stop-opacity="1" />
+      <stop offset="0.8" stop-color="#4396CE" stop-opacity="0.88" />
+      <stop offset="0.95" stop-color="#3562A8" stop-opacity="0.46" />
+      <stop offset="1" stop-color="#253E78" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="gCyanL" x1="693" y1="510" x2="475" y2="796" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#46BCE0" stop-opacity="0.82" />
+      <stop offset="0.24" stop-color="#82ECF7" stop-opacity="1" />
+      <stop offset="0.66" stop-color="#56D4EF" stop-opacity="0.98" />
+      <stop offset="0.9" stop-color="#38AED8" stop-opacity="0.86" />
+      <stop offset="1" stop-color="#2A7EA8" stop-opacity="0.32" />
+    </linearGradient>
+
+    <!-- Exact C1-continuous clipOne (smooth tangent at (548, 598) into L475 796 — Bright Green zone) -->
+    <clipPath id="clipOne">
+      <path d="M658 320 L710 320 C734 320 744 344 734 382 L692 510 L620 714 C598 776 550 818 484 818 C473 818 470 810 475 796 L548 598 C564.2 554 612 518 693 510 C660 505 625 498 603 483 L630 414 L582 412 C568 412 564 398 576 384 C594 368 628 350 658 320 Z" />
+    </clipPath>
+    <!-- Exact flush clipL (harmonized C1-continuous top-left star cavity arc + flush lavender boundary) -->
+    <clipPath id="clipL">
+      <path d="M542 204 C551 204 553 211 548 225 L506 336 C471.2 428 426 504 330 512 C372 516 408 526 424 538 L401 607 L484 607 C496 632 503 664 506 704 L394 704 C372 704 345 700 322 683 C296 660 289 627 298 594 L398 312 C426 236 476 204 542 204 Z" />
+    </clipPath>
+  </defs>
+
+  <circle cx="512" cy="512" r="400" fill="url(#aura)" />
+
+  <!-- ===== BACK LAYERS ===== -->
+  <!-- upper back fold (right of the L pillar, behind the serif) -->
+  <path d="M548 212 C558 290 574 348 602 398 L630 416 L603 483 C575 468 545 440 526 400 C514 372 512 340 505 300 Z" fill="url(#gTopFold)" />
+
+  <!-- big left ribbon loop -->
+  <path d="M350 436 C310 440 280 458 268 485 C255 515 254 545 258 560 C262 600 285 640 318 672 C340 696 365 703 395 704 L470 704 L509 704 C500 630 478 575 440 548 C408 526 372 516 330 512 C300 506 284 486 290 462 C296 446 320 438 350 436 Z" fill="url(#gRibbonA)" />
+  <!-- darker interior of the left curl -->
+  <path d="M330 512 C300 506 284 486 290 462 C296 446 320 438 350 436 L396 436 L360 512 Z" fill="#151B38" opacity="0.88" />
+  <!-- lighter frosted pearlescent fang along lower-left outer curve (Gray zone) -->
+  <path d="M256 544 C261 584 282 628 318 672 C302 642 294 612 298 594 C276 584 263 568 256 544 Z" fill="url(#gLeftFang)" />
+
+  <!-- bottom opaque dark-indigo fold connected directly down to the white bottom tip of "1" (Red zone) -->
+  <path d="M462 704 L509 704 L475 796 C471 806 472 812 476 814 C467 786 466 742 462 704 Z" fill="url(#gBottomFold)" />
+
+  <!-- clean right back lobe + lower back fold behind the "1" (Mint green zone: no stray triangle) -->
+  <path d="M630 414 C675 418 728 424 754 454 C774 480 768 524 740 554 C718 576 690 590 658 596 L640 520 Z" fill="url(#gLobeBack)" />
+  <path d="M740 554 C720 575 692 589 658 596 L648 552 C682 544 714 532 733 522 C740 532 742 544 740 554 Z" fill="url(#gRightFold)" />
+
+  <!-- ===== CENTRAL CAVITY (all 4 hyperbolic star walls harmonized) ===== -->
+  <path d="M512 326 C514 400 540 440 600 482 C640 500 665 506 693 510 C612 518 564.2 554 548 598 L508 704 C500 630 478 575 440 548 C408 526 372 516 330 512 C426 504 471.2 428 506 336 Z" fill="#151A35" />
+  <!-- lighter indigo panel lower-left (flush inside the lavender curve) -->
+  <path d="M424 538 L401 607 L485 607 C475 584 460 562 440 548 Z" fill="url(#gPanelLL)" />
+  <!-- warm halo -->
+  <circle cx="512" cy="512" r="112" fill="url(#gHalo)" />
+
+  <!-- ===== GOLDEN LETTERFORMS ===== -->
+  <!-- L (pillar + left foot with harmonized C1-continuous top-left star arc) -->
+  <path d="M542 204 C551 204 553 211 548 225 L506 336 C471.2 428 426 504 330 512 C372 516 408 526 424 538 L401 607 L484 607 C496 632 503 664 506 704 L394 704 C372 704 345 700 322 683 C296 660 289 627 298 594 L398 312 C426 236 476 204 542 204 Z" fill="url(#gL)" />
+  <g clip-path="url(#clipL)">
+    <!-- smooth cool-silver shadow curving into the inner L corner -->
+    <circle cx="354" cy="512" r="154" fill="url(#gPillarShadow)" />
+    <!-- crisp bright ivory inner rim hugging the harmonized C1-continuous arc up to (512, 320) -->
+    <path d="M512 320 L506 336 C471.2 428 426 504 330 512 C418 498 463 424 499 334 L506 322 Z" fill="url(#gPillarSpec)" />
+    <!-- soft warm-ivory top bevel along horizontal L foot (fades completely before lavender rim) -->
+    <path d="M294 598 C316 604 352 607 401 607 L486 607 L486 614 L398 614 C350 614 314 611 292 605 Z" fill="url(#gFootTopRim)" />
+  </g>
+  <!-- right foot (behind the 1) -->
+  <path d="M600 608 L726 608 C735 608 738 616 733 628 C716 672 678 704 624 704 L600 704 Z" fill="url(#gFootR)" />
+
+  <!-- "1" with C1-continuous smooth curve at (548, 598) into L475 796 (Bright Green zone) -->
+  <path d="M658 320 L710 320 C734 320 744 344 734 382 L692 510 L620 714 C598 776 550 818 484 818 C473 818 470 810 475 796 L548 598 C564.2 554 612 518 693 510 C660 505 625 498 603 483 L630 414 L582 412 C568 412 564 398 576 384 C594 368 628 350 658 320 Z" fill="url(#gOne)" />
+  <g clip-path="url(#clipOne)">
+    <circle cx="578" cy="402" r="76" fill="url(#gSerifTip)" />
+    <!-- silky cool-silver translucency under the lower cyan edge (clipped strictly to "1") -->
+    <path d="M530 622 C564 554 614 518 704 510 L692 574 C624 580 572 602 532 642 Z" fill="url(#gCrescentSoft)" />
+  </g>
+
+  <!-- ===== FRONT GLASS ===== -->
+  <!-- band over the L pillar (flush with curved top of L foot) -->
+  <path d="M330 512 C372 516 408 526 424 538 L401 607 C354 607 320 604 297 596 Z" fill="url(#gGlassBand)" />
+  <!-- glass over the right part of the left foot (opaque at the lavender edge so zero white peeks through — Yellow zone) -->
+  <path d="M401 607 L484 607 C496 632 503 664 506 704 L458 704 C448 668 428 636 401 611 Z" fill="url(#gGlassFoot)" />
+  <!-- clean right front lobe stopping flush at the right twist curve (Mint green zone: no stray triangle) -->
+  <path d="M630 414 C675 418 728 424 754 454 C770 475 768 508 750 536 C742 548 736 556 733 560 C735 538 718 518 693 510 C665 505 625 498 603 483 Z" fill="url(#gLobeFront)" />
+
+  <!-- ===== SEAMLESS TAPERED VECTOR RIMS ===== -->
+  <!-- ONE single continuous ribbon edge from upper-left curl through (330, 512) down to (509, 704) (Orange + Yellow zones) -->
+  <path d="M316 440 C302 446 294 454 292 465 C289 484 304 503 332 511 C374 515 410 526 442 548 C480 575 502 630 509 704 L503 704 C495 633 473 581 436 555 C405 533 370 522 329 514 C298 507 283 486 289 462 C293 451 303 444 316 440 Z" fill="url(#gLeftContinuousRim)" />
+
+  <!-- tapered upper-right cyan bevel smoothly transitioning into the thin right twist hairline -->
+  <path d="M516 330 C522 396 552 444 606 478 C640 498 668 505 694 509 C718 516 736 537 734 560 C732 540 716 522 691 514 C665 510 636 504 600 484 C544 448 516 396 516 330 Z" fill="url(#gCyanU)" />
+
+  <!-- tapered lower-right cyan bevel: C1-continuous curve at (548, 598) tapering smoothly to a 0px needle tip at (475, 796) (Bright Green + Red zones) -->
+  <path d="M693 510 C612 518 564.2 554 548 598 L475 796 L477.5 795 L555 601 C571 558 616 523 693 512 Z" fill="url(#gCyanL)" />
+
+  <!-- ===== STAR ===== -->
+  <path d="M512 436 C512.3 437.3 512.7 438.0 513.0 440.0 C513.3 442.0 513.7 445.8 514.0 448.0 C514.3 450.2 514.5 451.0 515.0 453.0 C515.5 455.0 516.3 457.7 517.0 460.0 C517.7 462.3 518.3 465.0 519.0 467.0 C519.7 469.0 520.2 469.8 521.0 472.0 C521.8 474.2 523.0 478.0 524.0 480.0 C525.0 482.0 525.3 482.0 527.0 484.0 C528.7 486.0 531.0 489.3 534.0 492.0 C537.0 494.7 541.5 498.0 545.0 500.0 C548.5 502.0 551.0 502.7 555.0 504.0 C559.0 505.3 564.0 506.7 569.0 508.0 C574.0 509.3 579.7 510.7 585.0 512.0 C579.7 513.3 574.0 514.7 569.0 516.0 C564.0 517.3 559.0 518.7 555.0 520.0 C551.0 521.3 548.5 522.0 545.0 524.0 C541.5 526.0 537.0 529.3 534.0 532.0 C531.0 534.7 528.7 538.0 527.0 540.0 C525.3 542.0 525.0 542.0 524.0 544.0 C523.0 546.0 521.8 549.8 521.0 552.0 C520.2 554.2 519.7 555.0 519.0 557.0 C518.3 559.0 517.7 561.7 517.0 564.0 C516.3 566.3 515.5 569.0 515.0 571.0 C514.5 573.0 514.3 573.8 514.0 576.0 C513.7 578.2 513.3 582.0 513.0 584.0 C512.7 586.0 512.3 586.7 512.0 588.0 C511.7 586.7 511.3 586.0 511.0 584.0 C510.7 582.0 510.3 578.2 510.0 576.0 C509.7 573.8 509.5 573.0 509.0 571.0 C508.5 569.0 507.7 566.3 507.0 564.0 C506.3 561.7 505.7 559.0 505.0 557.0 C504.3 555.0 503.8 554.2 503.0 552.0 C502.2 549.8 501.0 546.0 500.0 544.0 C499.0 542.0 498.7 542.0 497.0 540.0 C495.3 538.0 493.0 534.7 490.0 532.0 C487.0 529.3 482.5 526.0 479.0 524.0 C475.5 522.0 473.0 521.3 469.0 520.0 C465.0 518.7 460.0 517.3 455.0 516.0 C450.0 514.7 444.3 513.3 439.0 512.0 C444.3 510.7 450.0 509.3 455.0 508.0 C460.0 506.7 465.0 505.3 469.0 504.0 C473.0 502.7 475.5 502.0 479.0 500.0 C482.5 498.0 487.0 494.7 490.0 492.0 C493.0 489.3 495.3 486.0 497.0 484.0 C498.7 482.0 499.0 482.0 500.0 480.0 C501.0 478.0 502.2 474.2 503.0 472.0 C503.8 469.8 504.3 469.0 505.0 467.0 C505.7 465.0 506.3 462.3 507.0 460.0 C507.7 457.7 508.5 455.0 509.0 453.0 C509.5 451.0 509.7 450.2 510.0 448.0 C510.3 445.8 510.7 442.0 511.0 440.0 C511.3 438.0 511.7 437.3 512.0 436.0 Z" fill="url(#gStar)" />
+</svg>
