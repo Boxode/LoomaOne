@@ -1,27 +1,66 @@
 {
   "name": "looma-one-website",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:assets": "vitest run tests/assets",
+    "test:lib": "vitest run tests/lib",
+    "test:api": "vitest run tests/api",
+    "test:seo": "vitest run tests/seo",
+    "test:components": "vitest run tests/components",
+    "test:pages": "vitest run tests/pages",
+    "test:e2e": "vitest run tests/e2e"
   },
   "dependencies": {
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.1",
+    "gsap": "3.15.1",
+    "lenis": "1.3.30",
+    "lucide-react": "1.92.0",
+    "motion": "15.0.3",
+    "next": "16.5.2",
+    "postprocessing": "6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "@tailwindcss/turbopack": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.2",
+    "eslint-config-prettier": "^10.2.0",
+    "jsdom": "31.3.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite-tsconfig-paths": "6.1.1",
+    "vitest": "5.1.2"
   },
-  "packageManager": "pnpm@12.14.0"
+  "packageManager": "pnpm@12.29.0"
 }
