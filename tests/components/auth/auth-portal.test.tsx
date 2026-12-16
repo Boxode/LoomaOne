@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from "vitest";
 import nextConfig from "../../../next.config";
 import LoginPage from "@/app/login/page";
 import SignupPage from "@/app/signup/page";
+import ForgotPasswordPage from "@/app/forgot-password/page";
+import ResetPasswordPage from "@/app/reset-password/page";
 import { LocaleProvider } from "@/shared/layout";
 import { evaluatePasswordStrength, isValidEmail } from "@/features/auth";
 
@@ -80,5 +82,30 @@ describe("Authentication Portal (/login & /signup) and Security Headers", () => 
         "Cross-Origin-Resource-Policy",
       ])
     );
+  });
+
+  it("renders ForgotPasswordPage and ResetPasswordPage with validation", async () => {
+    const user = userEvent.setup();
+
+    const { unmount } = render(
+      <LocaleProvider initialLocale="en">
+        <ForgotPasswordPage />
+      </LocaleProvider>
+    );
+    expect(screen.getByRole("heading", { name: /Reset your password/i })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Send reset link/i }));
+    expect(screen.getByRole("alert")).toHaveTextContent(/valid email/i);
+    unmount();
+
+    render(
+      <LocaleProvider initialLocale="es-MX">
+        <ResetPasswordPage />
+      </LocaleProvider>
+    );
+    expect(screen.getByRole("heading", { name: /Crea una nueva contraseña/i })).toBeInTheDocument();
+    await user.type(screen.getByLabelText("Nueva contraseña"), "LoomaSecure!2026");
+    await user.type(screen.getByLabelText("Confirmar nueva contraseña"), "DifferentPass!2026");
+    await user.click(screen.getByRole("button", { name: /Guardar nueva contraseña/i }));
+    expect(screen.getByRole("alert")).toHaveTextContent(/no coinciden/i);
   });
 });

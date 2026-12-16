@@ -1,4 +1,5 @@
 export { AuthPortal } from "./components/AuthPortal";
+export { PasswordRecoveryPortal } from "./components/PasswordRecoveryPortal";
 export { GitHubMark, GoogleMark, MicrosoftMark } from "./components/OAuthProviderMarks";
 export {
   evaluatePasswordStrength,

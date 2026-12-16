@@ -425,10 +425,10 @@ export function AuthPortal({ mode }: AuthPortalProps) {
                       </label>
                       {!isSignup && (
                         <Link
-                          href="/contact"
+                          href="/forgot-password"
                           className="font-mono text-[0.6rem] uppercase tracking-[0.08em] text-[var(--muted)] hover:text-[var(--ai-star)]"
                         >
-                          {isSpanish ? "¿Necesitas ayuda?" : "Need help?"}
+                          {isSpanish ? "¿Olvidaste tu contraseña?" : "Forgot password?"}
                         </Link>
                       )}
                     </div>
