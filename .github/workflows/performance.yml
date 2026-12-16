@@ -1,0 +1,97 @@
+name: Performance
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: performance-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse-and-routes:
+    name: Performance, Headers & Lighthouse Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build production server
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://getlooma.one
+          NEXT_PUBLIC_CDN_URL: https://cdn.getlooma.one
+
+      - name: Verify live routes, TTFB & security headers
+        run: |
+          pnpm start -H 127.0.0.1 -p 3000 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:3000/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          echo "### Live Route Latency & Security Headers" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Route | HTTP Status | TTFB | Security Headers |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| :--- | :---: | :---: | :---: |" >> "$GITHUB_STEP_SUMMARY"
+
+          for route in "/" "/pricing" "/apps/docs" "/login" "/sitemap.xml"; do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:3000${route}")
+            TTFB=$(curl -s -o /dev/null -w "%{time_starttransfer}s" "http://127.0.0.1:3000${route}")
+            HEADERS=$(curl -sI "http://127.0.0.1:3000${route}")
+            if echo "$HEADERS" | grep -qi "x-frame-options" && echo "$HEADERS" | grep -qi "content-security-policy"; then
+              SEC="OK"
+            else
+              SEC="MISSING"
+            fi
+            echo "| \`${route}\` | ${STATUS} | ${TTFB} | ${SEC} |" >> "$GITHUB_STEP_SUMMARY"
+            test "$STATUS" -eq 200
+            test "$SEC" = "OK"
+          done
+
+          npx --yes lighthouse http://127.0.0.1:3000/ \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --chrome-flags="--headless=new --no-sandbox --disable-gpu" \
+            --output=json --output-path=./lighthouse-report.json --quiet || true
+
+          if [ -f ./lighthouse-report.json ]; then
+            node -e '
+              const r = require("./lighthouse-report.json");
+              const c = r.categories;
+              const fmt = (k) => Math.round((c[k]?.score ?? 0) * 100);
+              const fs = require("fs");
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+                "",
+                "### Lighthouse Scores (Desktop / CI Runner)",
+                "",
+                "| Category | Score |",
+                "| :--- | :---: |",
+                `| Performance | **${fmt("performance")}** / 100 |`,
+                `| Accessibility | **${fmt("accessibility")}** / 100 |`,
+                `| Best Practices | **${fmt("best-practices")}** / 100 |`,
+                `| SEO | **${fmt("seo")}** / 100 |`,
+              ].join("\n") + "\n");
+            '
+          fi
