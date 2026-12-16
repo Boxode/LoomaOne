@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "cdnBaseUrl": "https://cdn.getlooma.one",
+  "updatedAt": "2026-11-12T00:00:00Z",
+  "launcher": {
+    "id": "looma-one",
+    "name": "Looma One",
+    "tagline": "Centro unificado para instalar, actualizar y administrar toda la suite Looma en una ventana dedicada.",
+    "version": "1.0.0",
+    "status": "available",
+    "accent": "star",
+    "deepLink": "looma://open",
+    "platforms": {
+      "win-x64": {
+        "path": "releases/looma-one/v1.0.0/Looma-One-Setup-1.0.0.msi",
+        "fileName": "Looma-One-Setup-1.0.0.msi",
+        "installerType": ".msi",
+        "sizeBytes": 24800000,
+        "sha256": "PENDING_RELEASE_BUILD_HASH",
+        "requirements": "Windows 10 / 11 (64-bit)"
+      },
+      "win-x64-exe": {
+        "path": "releases/looma-one/v1.0.0/Looma-One-Setup-1.0.0.exe",
+        "fileName": "Looma-One-Setup-1.0.0.exe",
+        "installerType": ".exe",
+        "sizeBytes": 22400000,
+        "sha256": "PENDING_RELEASE_BUILD_HASH",
+        "requirements": "Windows 10 / 11 (64-bit)"
+      },
+      "mac-universal": {
+        "path": "releases/looma-one/v1.0.0/Looma-One-1.0.0.dmg",
+        "fileName": "Looma-One-1.0.0.dmg",
+        "installerType": ".dmg",
+        "sizeBytes": 27400000,
+        "sha256": "PENDING_RELEASE_BUILD_HASH",
+        "requirements": "macOS 12+ (Apple Silicon & Intel)"
+      }
+    }
+  },
+  "apps": [
+    {
+      "id": "looma-docs",
+      "name": "Looma Docs",
+      "description": "Native word processor with in-context AI and offline .docx engine.",
+      "descriptionEs": "Procesador de texto nativo con IA en contexto y motor .docx offline.",
+      "version": "1.0.0",
+      "status": "available",
+      "accent": "docs",
+      "deepLink": "looma://install/looma-docs",
+      "platforms": {
+        "win-x64": {
+          "path": "releases/looma-docs/v1.0.0/Looma-Docs-Setup-1.0.0.msi",
+          "fileName": "Looma-Docs-Setup-1.0.0.msi",
+          "installerType": ".msi",
+          "sizeBytes": 18600000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 (64-bit)"
+        },
+        "win-x64-exe": {
+          "path": "releases/looma-docs/v1.0.0/Looma-Docs-Setup-1.0.0.exe",
+          "fileName": "Looma-Docs-Setup-1.0.0.exe",
+          "installerType": ".exe",
+          "sizeBytes": 16900000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 (64-bit)"
+        },
+        "mac-universal": {
+          "path": "releases/looma-docs/v1.0.0/Looma-Docs-1.0.0.dmg",
+          "fileName": "Looma-Docs-1.0.0.dmg",
+          "installerType": ".dmg",
+          "sizeBytes": 21200000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "macOS 12+ (Apple Silicon & Intel)"
+        }
+      }
+    },
+    {
+      "id": "looma-sheets",
+      "name": "Looma Sheets",
+      "description": "Spreadsheets with natural-language formulas and offline .xlsx/.csv support.",
+      "descriptionEs": "Hojas de cálculo con fórmulas en lenguaje natural y soporte .xlsx/.csv offline.",
+      "version": "0.9.0",
+      "status": "coming_soon",
+      "accent": "sheets",
+      "deepLink": "looma://install/looma-sheets",
+      "platforms": {
+        "win-x64": {
+          "path": "releases/looma-sheets/v1.0.0/Looma-Sheets-Setup-1.0.0.msi",
+          "fileName": "Looma-Sheets-Setup-1.0.0.msi",
+          "installerType": ".msi",
+          "sizeBytes": 19200000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 (64-bit)"
+        },
+        "win-x64-exe": {
+          "path": "releases/looma-sheets/v1.0.0/Looma-Sheets-Setup-1.0.0.exe",
+          "fileName": "Looma-Sheets-Setup-1.0.0.exe",
+          "installerType": ".exe",
+          "sizeBytes": 17500000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 (64-bit)"
+        },
+        "mac-universal": {
+          "path": "releases/looma-sheets/v1.0.0/Looma-Sheets-1.0.0.dmg",
+          "fileName": "Looma-Sheets-1.0.0.dmg",
+          "installerType": ".dmg",
+          "sizeBytes": 21800000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "macOS 12+ (Apple Silicon & Intel)"
+        }
+      }
+    },
+    {
+      "id": "looma-slides",
+      "name": "Looma Slides",
+      "description": "Presentations synced with your documents and live metrics in .pptx/.pdf.",
+      "descriptionEs": "Presentaciones sincronizadas con tus documentos y métricas en .pptx/.pdf.",
+      "version": "0.9.0",
+      "status": "coming_soon",
+      "accent": "slides",
+      "deepLink": "looma://install/looma-slides",
+      "platforms": {
+        "win-x64": {
+          "path": "releases/looma-slides/v1.0.0/Looma-Slides-Setup-1.0.0.msi",
+          "fileName": "Looma-Slides-Setup-1.0.0.msi",
+          "installerType": ".msi",
+          "sizeBytes": 20400000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 (64-bit)"
+        },
+        "win-x64-exe": {
+          "path": "releases/looma-slides/v1.0.0/Looma-Slides-Setup-1.0.0.exe",
+          "fileName": "Looma-Slides-Setup-1.0.0.exe",
+          "installerType": ".exe",
+          "sizeBytes": 18600000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 (64-bit)"
+        },
+        "mac-universal": {
+          "path": "releases/looma-slides/v1.0.0/Looma-Slides-1.0.0.dmg",
+          "fileName": "Looma-Slides-1.0.0.dmg",
+          "installerType": ".dmg",
+          "sizeBytes": 22900000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "macOS 12+ (Apple Silicon & Intel)"
+        }
+      }
+    },
+    {
+      "id": "looma-pdf",
+      "name": "Looma PDF",
+      "description": "Native PDF text editing, permanent redaction, SHA-256 signatures, and offline OCR.",
+      "descriptionEs": "Edición nativa de texto PDF, censura permanente, firmas SHA-256 y OCR offline.",
+      "version": "0.9.0",
+      "status": "coming_soon",
+      "accent": "pdf",
+      "deepLink": "looma://install/looma-pdf",
+      "platforms": {
+        "win-x64": {
+          "path": "releases/looma-pdf/v1.0.0/Looma-PDF-Setup-1.0.0.msi",
+          "fileName": "Looma-PDF-Setup-1.0.0.msi",
+          "installerType": ".msi",
+          "sizeBytes": 17800000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 (64-bit)"
+        },
+        "win-x64-exe": {
+          "path": "releases/looma-pdf/v1.0.0/Looma-PDF-Setup-1.0.0.exe",
+          "fileName": "Looma-PDF-Setup-1.0.0.exe",
+          "installerType": ".exe",
+          "sizeBytes": 16200000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 (64-bit)"
+        },
+        "mac-universal": {
+          "path": "releases/looma-pdf/v1.0.0/Looma-PDF-1.0.0.dmg",
+          "fileName": "Looma-PDF-1.0.0.dmg",
+          "installerType": ".dmg",
+          "sizeBytes": 20100000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "macOS 12+ (Apple Silicon & Intel)"
+        }
+      }
+    }
+  ]
+}
