@@ -1,6 +1,8 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+overrides:
+  cross-spawn: ">=7.1.1"
 minimumReleaseAgeExclude:
   - lucide-react@1.91.0 || 1.92.0
   - "@next/env@16.5.2"
