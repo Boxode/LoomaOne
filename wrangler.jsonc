@@ -19,5 +19,9 @@
   ],
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_XpCUE129lZPUdievjiLxoA_pp3zzOZZ",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://vvofosxzghccxkmrkmqz.supabase.co"
   }
 }
