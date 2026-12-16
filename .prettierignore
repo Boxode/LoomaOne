@@ -9,3 +9,4 @@ public/assets/
 *.min.js
 *.min.css
 wrangler.jsonc
+README.md
