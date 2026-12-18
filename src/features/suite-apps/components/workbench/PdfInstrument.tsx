@@ -32,7 +32,7 @@ export function PdfInstrument({ workbench }: { workbench: AppWorkbenchPdfData })
         badgeTone="pdf"
         app="pdf"
         rightControls={
-          <span className="hidden font-mono text-[0.66rem] text-[var(--muted)] sm:inline">
+          <span className="hidden font-mono text-[0.66rem] text-(--muted) sm:inline">
             PÁG. 0{activePage} / 0{workbench.pageCount}
           </span>
         }
@@ -42,7 +42,7 @@ export function PdfInstrument({ workbench }: { workbench: AppWorkbenchPdfData })
         {/* Left Page Thumbnails & Tool Controls Rail */}
         <aside className="flex flex-col justify-between gap-5 border-b border-[rgba(237,239,245,0.1)] bg-[#0B0E14] p-4 lg:border-r lg:border-b-0">
           <div>
-            <div className="flex items-center gap-2 font-mono text-[0.64rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+            <div className="flex items-center gap-2 font-mono text-[0.64rem] uppercase tracking-[0.14em] text-(--muted)">
               <FileText size={12} aria-hidden="true" />
               <span>Páginas ({workbench.pageCount})</span>
             </div>
@@ -60,7 +60,7 @@ export function PdfInstrument({ workbench }: { workbench: AppWorkbenchPdfData })
                       "flex cursor-pointer flex-col items-start justify-between rounded-[3px] border p-2.5 text-left font-mono transition-colors",
                       isCurrent
                         ? "border-[#FB7185]/60 bg-[#E11D48]/12 text-[#FFE4E6]"
-                        : "border-[rgba(237,239,245,0.1)] bg-[#080A0F] text-[var(--muted)] hover:border-[rgba(237,239,245,0.24)] hover:text-[var(--text)]"
+                        : "border-[rgba(237,239,245,0.1)] bg-[#080A0F] text-(--muted) hover:border-[rgba(237,239,245,0.24)] hover:text-(--text)"
                     )}
                   >
                     <span className="text-[0.62rem] tabular-nums">0{page}</span>
@@ -73,7 +73,7 @@ export function PdfInstrument({ workbench }: { workbench: AppWorkbenchPdfData })
           </div>
 
           <div className="space-y-2 border-t border-[rgba(237,239,245,0.09)] pt-4">
-            <span className="block font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+            <span className="block font-mono text-[0.62rem] uppercase tracking-[0.14em] text-(--muted)">
               Herramientas activas
             </span>
             <button
@@ -84,7 +84,7 @@ export function PdfInstrument({ workbench }: { workbench: AppWorkbenchPdfData })
                 "flex w-full cursor-pointer items-center justify-between rounded-[3px] border px-3 py-2 font-mono text-[0.68rem] transition-colors",
                 editedText
                   ? "border-[#FB7185]/60 bg-[#E11D48]/15 text-[#FFE4E6]"
-                  : "border-[rgba(237,239,245,0.16)] bg-[#0E121B] text-[var(--muted-strong)] hover:text-[var(--text)]"
+                  : "border-[rgba(237,239,245,0.16)] bg-[#0E121B] text-(--muted-strong) hover:text-(--text)"
               )}
             >
               <span>{isSpanish ? "Editar cláusula PDF" : "Edit PDF clause"}</span>
@@ -99,7 +99,7 @@ export function PdfInstrument({ workbench }: { workbench: AppWorkbenchPdfData })
                 "flex w-full cursor-pointer items-center justify-between rounded-[3px] border px-3 py-2 font-mono text-[0.68rem] transition-colors",
                 redacted
                   ? "border-[#FB7185]/60 bg-[#E11D48]/15 text-[#FFE4E6]"
-                  : "border-[rgba(237,239,245,0.16)] bg-[#0E121B] text-[var(--muted-strong)] hover:text-[var(--text)]"
+                  : "border-[rgba(237,239,245,0.16)] bg-[#0E121B] text-(--muted-strong) hover:text-(--text)"
               )}
             >
               <span>{isSpanish ? "Censura permanente" : "Permanent redaction"}</span>
@@ -114,7 +114,7 @@ export function PdfInstrument({ workbench }: { workbench: AppWorkbenchPdfData })
                 "flex w-full cursor-pointer items-center justify-between rounded-[3px] border px-3 py-2 font-mono text-[0.68rem] transition-colors",
                 signed
                   ? "border-[#10B981]/50 bg-[#10B981]/14 text-[#A7F3D0]"
-                  : "border-[rgba(237,239,245,0.16)] bg-[#0E121B] text-[var(--muted-strong)] hover:text-[var(--text)]"
+                  : "border-[rgba(237,239,245,0.16)] bg-[#0E121B] text-(--muted-strong) hover:text-(--text)"
               )}
             >
               <span>{isSpanish ? "Firma y sello SHA" : "Signature & SHA seal"}</span>
@@ -198,7 +198,7 @@ export function PdfInstrument({ workbench }: { workbench: AppWorkbenchPdfData })
 
                 {signed && (
                   <div className="rounded-[2px] border border-[#047857]/40 bg-[#ECFDF5] px-3 py-2 font-mono text-[0.6rem] text-[#065F46]">
-                    <span className="block font-semibold uppercase tracking-[0.1em]">
+                    <span className="block font-semibold uppercase tracking-widest">
                       SELLO VERIFICADO
                     </span>
                     <span className="mt-0.5 block opacity-80">{workbench.sealHash}</span>
@@ -208,7 +208,7 @@ export function PdfInstrument({ workbench }: { workbench: AppWorkbenchPdfData })
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[0.64rem] text-[var(--muted)]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[0.64rem] text-(--muted)">
             <span>MOTOR LOCAL PDF · 0 SUBIDAS A TERCEROS</span>
             <span className="text-[#FDA4AF]">
               {signed && redacted ? "LISTO PARA ENVÍO LEGAL" : "EDICIÓN EN CURSO"}

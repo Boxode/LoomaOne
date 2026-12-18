@@ -22,7 +22,7 @@ export function WindowChrome({
     slides: "border-[#F97316]/35 bg-[#F97316]/12 text-[#FB923C]",
     pdf: "border-[#FB7185]/35 bg-[#E11D48]/14 text-[#FDA4AF]",
     star: "border-[#FFF4E0]/35 bg-[#FFF4E0]/10 text-[#FFF4E0]",
-    neutral: "border-[rgba(237,239,245,0.16)] bg-white/5 text-[var(--muted-strong)]",
+    neutral: "border-[rgba(237,239,245,0.16)] bg-white/5 text-(--muted-strong)",
   }[badgeTone];
 
   return (
@@ -40,7 +40,7 @@ export function WindowChrome({
         ) : (
           <LoomaInstallerLogo size={22} />
         )}
-        <span className="truncate font-mono text-xs tracking-tight text-[var(--text)]">
+        <span className="truncate font-mono text-xs tracking-tight text-(--text)">
           ~/proyectos/bruma/{title}
         </span>
       </div>

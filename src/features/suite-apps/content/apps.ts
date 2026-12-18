@@ -292,10 +292,10 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
       eyebrow: "ÚSALO HOY MISMO",
       title: "Empieza a escribir en segundos, sin crear cuenta.",
       subtitle:
-        "Prueba el editor completo directo en tu navegador o instala Looma Escritorio para trabajar sin conexión en Windows.",
+        "Prueba el editor completo directo en tu navegador o instala Looma One para trabajar sin conexión en Windows.",
       webLabel: "Abrir en el navegador",
       webHref: "/#hero",
-      desktopLabel: "Ver Looma Escritorio (.msi)",
+      desktopLabel: "Ver Looma One (.msi)",
       desktopHref: "/apps/desktop",
       licenseNote: "Código abierto · Sin tarjeta · Sin anuncios ni telemetría invasiva",
     },
@@ -425,7 +425,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
           eyebrow: "06 · MOTOR LOCAL",
           title: "Recálculo instantáneo sin red",
           description:
-            "En Looma Escritorio para Windows el motor de fórmulas corre 100% local sobre tu equipo, ideal para archivos confidenciales.",
+            "En Looma One para Windows el motor de fórmulas corre 100% local sobre tu equipo, ideal para archivos confidenciales.",
         },
       ],
     },
@@ -450,7 +450,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
         "Prueba un caso real en el navegador o trabaja tus modelos financieros de forma local en Windows.",
       webLabel: "Probar ahora en la web",
       webHref: "/#hero",
-      desktopLabel: "Ver Looma Escritorio (.msi)",
+      desktopLabel: "Ver Looma One (.msi)",
       desktopHref: "/apps/desktop",
       licenseNote: "Cálculo manual y edición offline siempre libres de créditos",
     },
@@ -563,7 +563,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
           eyebrow: "06 · EN CUALQUIER LUGAR",
           title: "Presenta sin Wi-Fi en Windows",
           description:
-            "En salas sin conexión o viajes, Looma Escritorio reproduce tus decks locales sin depender de la nube.",
+            "En salas sin conexión o viajes, Looma One reproduce tus decks locales sin depender de la nube.",
         },
       ],
     },
@@ -588,7 +588,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
         "Prueba tejer un proyecto completo en el inicio o lleva la suite nativa en tu laptop Windows.",
       webLabel: "Crear deck en la web",
       webHref: "/#hero",
-      desktopLabel: "Ver Looma Escritorio (.msi)",
+      desktopLabel: "Ver Looma One (.msi)",
       desktopHref: "/apps/desktop",
       licenseNote: "Exportación completa a .pptx y PDF incluida gratis",
     },
@@ -705,10 +705,10 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
       eyebrow: "ÚSALO HOY MISMO",
       title: "Firma y edita tus PDFs en segundos, sin pagar suscripciones.",
       subtitle:
-        "Abre archivos desde tu navegador o instala Looma Escritorio para procesar expedientes confidenciales 100% sin conexión.",
+        "Abre archivos desde tu navegador o instala Looma One para procesar expedientes confidenciales 100% sin conexión.",
       webLabel: "Abrir en el navegador",
       webHref: "/#hero",
-      desktopLabel: "Ver Looma Escritorio (.msi)",
+      desktopLabel: "Ver Looma One (.msi)",
       desktopHref: "/apps/desktop",
       licenseNote: "Sin marcas de agua · Sin límite de páginas · Código abierto",
     },
@@ -718,17 +718,17 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
 
   desktop: {
     slug: "desktop",
-    name: "Looma Escritorio",
+    name: "Looma One",
     shortTag: "Windows .msi",
     aura: "star",
     accentHex: "#FFF4E0",
     secondaryHex: "#22D3EE",
     paperAccentHex: "#B45309",
-    seoTitle: "Looma Escritorio (.msi) — La suite completa sin conexión en Windows",
+    seoTitle: "Looma One (.msi) — La suite completa sin conexión en Windows",
     seoDescription:
       "Instala Looma One en Windows 10 y 11 para abrir archivos locales, calcular fórmulas y editar docs y decks 100% offline con sincronización ordenada.",
     telemetryTag: "MÓDULO 04 · WINDOWS 10/11 · LOCAL-FIRST",
-    eyebrow: "LOOMA ESCRITORIO · WINDOWS 64-BIT OFFLINE",
+    eyebrow: "Looma One · WINDOWS 64-BIT OFFLINE",
     headline: "Toda la suite en tu equipo. Cero dependencia de la nube.",
     headlineAccent: "de la nube.",
     subheadline:
@@ -822,7 +822,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
       eyebrow: "ESPECIFICACIONES DE ESCRITORIO",
       title: "Compilado con Rust + Tauri v2 para arranque instantáneo.",
       description:
-        "Sin procesos pesados de Electron: Looma Escritorio usa WebView del sistema y backend nativo en Rust para abrir archivos locales, detectar fuentes e impresoras y correr IA local.",
+        "Sin procesos pesados de Electron: Looma One usa WebView del sistema y backend nativo en Rust para abrir archivos locales, detectar fuentes e impresoras y correr IA local.",
       specs: [
         { label: "Arquitectura nativa", value: "Rust + Tauri v2 (Win64 & macOS)" },
         { label: "Suite incluida", value: "Looma One · Docs · Sheets · Slides · PDF" },

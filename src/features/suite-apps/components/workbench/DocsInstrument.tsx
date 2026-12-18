@@ -41,7 +41,7 @@ export function DocsInstrument({ workbench }: { workbench: AppWorkbenchDocsData 
                     "cursor-pointer rounded-[3px] border px-2.5 py-1 font-mono text-[0.68rem] transition-colors",
                     isSelected
                       ? "border-[#22D3EE] bg-[#22D3EE]/15 text-[#22D3EE]"
-                      : "border-[rgba(237,239,245,0.12)] bg-[#0E1118] text-[var(--muted-strong)] hover:border-[rgba(237,239,245,0.28)] hover:text-[var(--text)]"
+                      : "border-[rgba(237,239,245,0.12)] bg-[#0E1118] text-(--muted-strong) hover:border-[rgba(237,239,245,0.28)] hover:text-(--text)"
                   )}
                 >
                   {tab.label}
@@ -55,31 +55,31 @@ export function DocsInstrument({ workbench }: { workbench: AppWorkbenchDocsData 
       <div className="grid lg:grid-cols-[248px_1fr]">
         {/* Left Document Structure & Synced Variables Rail */}
         <aside className="border-b border-[rgba(237,239,245,0.1)] bg-[#0B0E14] p-4 lg:border-r lg:border-b-0">
-          <div className="flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+          <div className="flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-(--muted)">
             <FolderTree size={12} aria-hidden="true" />
             <span>Estructura viva</span>
           </div>
           <ul className="mt-3 space-y-1 font-mono text-[0.72rem]">
-            <li className="border-l-2 border-[#22D3EE] bg-white/[0.03] px-2.5 py-1.5 text-[var(--text)]">
+            <li className="border-l-2 border-[#22D3EE] bg-white/3 px-2.5 py-1.5 text-(--text)">
               01 · Manifiesto apertura
             </li>
-            <li className="border-l-2 border-transparent px-2.5 py-1.5 text-[var(--muted)]">
+            <li className="border-l-2 border-transparent px-2.5 py-1.5 text-(--muted)">
               02 · Capex e infraestructura
             </li>
-            <li className="border-l-2 border-transparent px-2.5 py-1.5 text-[var(--muted)]">
+            <li className="border-l-2 border-transparent px-2.5 py-1.5 text-(--muted)">
               03 · Metas primer trimestre
             </li>
           </ul>
 
           <div className="mt-6 border-t border-[rgba(237,239,245,0.09)] pt-4">
-            <p className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+            <p className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-(--muted)">
               Variable enlazada
             </p>
             <div className="mt-2 border border-[rgba(34,211,238,0.28)] bg-[#07090D] p-3 font-mono">
               <span className="block text-[0.64rem] text-[#22D3EE]">
                 {activeTab.syncedMetricLabel}
               </span>
-              <span className="mt-1 block text-xs font-semibold text-[var(--text)]">
+              <span className="mt-1 block text-xs font-semibold text-(--text)">
                 {activeTab.syncedMetricValue}
               </span>
             </div>
@@ -94,7 +94,7 @@ export function DocsInstrument({ workbench }: { workbench: AppWorkbenchDocsData 
                 <Sparkles size={13} aria-hidden="true" />
                 <span>{activeTab.promptChip}</span>
               </span>
-              <span className="font-mono text-[0.64rem] uppercase text-[var(--muted)]">
+              <span className="font-mono text-[0.64rem] uppercase text-(--muted)">
                 {decision === "diff"
                   ? isSpanish
                     ? "REVISION PENDIENTE"
@@ -112,7 +112,7 @@ export function DocsInstrument({ workbench }: { workbench: AppWorkbenchDocsData 
             <div className="mt-5 grid grid-cols-[32px_1fr] gap-3 font-sans text-[0.95rem] leading-relaxed">
               <div
                 aria-hidden="true"
-                className="select-none border-r border-[rgba(237,239,245,0.08)] pr-2 text-right font-mono text-[0.68rem] leading-7 text-[var(--muted)]"
+                className="select-none border-r border-[rgba(237,239,245,0.08)] pr-2 text-right font-mono text-[0.68rem] leading-7 text-(--muted)"
               >
                 <div>01</div>
                 <div>02</div>
@@ -123,32 +123,32 @@ export function DocsInstrument({ workbench }: { workbench: AppWorkbenchDocsData 
               <div className="space-y-3">
                 {decision === "diff" && (
                   <>
-                    <div className="border-l-2 border-[#F43F5E] bg-[#F43F5E]/[0.06] px-4 py-3 text-[var(--muted)] line-through">
+                    <div className="border-l-2 border-[#F43F5E] bg-[#F43F5E]/6 px-4 py-3 text-(--muted) line-through">
                       {activeTab.beforeText}
                     </div>
-                    <div className="border-l-2 border-[#22D3EE] bg-[#22D3EE]/[0.07] px-4 py-3 text-[var(--text)]">
+                    <div className="border-l-2 border-[#22D3EE] bg-[#22D3EE]/[0.07] px-4 py-3 text-(--text)">
                       {activeTab.afterText}
                     </div>
                   </>
                 )}
 
                 {decision === "accepted" && (
-                  <div className="border-l-2 border-[#22D3EE] bg-[#22D3EE]/[0.08] px-4 py-4">
+                  <div className="border-l-2 border-[#22D3EE] bg-[#22D3EE]/8 px-4 py-4">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-[#22D3EE]">
                       <Check size={13} aria-hidden="true" />
                       <span>Cambio aplicado al documento y sincronizado</span>
                     </span>
-                    <p className="mt-2 text-[var(--text)]">{activeTab.afterText}</p>
+                    <p className="mt-2 text-(--text)">{activeTab.afterText}</p>
                   </div>
                 )}
 
                 {decision === "rejected" && (
-                  <div className="border-l-2 border-[var(--muted)] bg-white/[0.03] px-4 py-4">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+                  <div className="border-l-2 border-(--muted) bg-white/3 px-4 py-4">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-(--muted)">
                       <X size={13} aria-hidden="true" />
                       <span>Se conservó el texto original</span>
                     </span>
-                    <p className="mt-2 text-[var(--muted-strong)]">{activeTab.beforeText}</p>
+                    <p className="mt-2 text-(--muted-strong)">{activeTab.beforeText}</p>
                   </div>
                 )}
               </div>
@@ -170,7 +170,7 @@ export function DocsInstrument({ workbench }: { workbench: AppWorkbenchDocsData 
                   <button
                     type="button"
                     onClick={() => setDecision("rejected")}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.2)] bg-[#111520] px-4 py-2 font-mono text-xs text-[var(--text)] transition-colors hover:border-[rgba(237,239,245,0.4)]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.2)] bg-[#111520] px-4 py-2 font-mono text-xs text-(--text) transition-colors hover:border-[rgba(237,239,245,0.4)]"
                   >
                     <X size={14} aria-hidden="true" />
                     <span>{isSpanish ? "Rechazar" : "Reject"}</span>
@@ -180,7 +180,7 @@ export function DocsInstrument({ workbench }: { workbench: AppWorkbenchDocsData 
                 <button
                   type="button"
                   onClick={() => setDecision("diff")}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.2)] bg-[#111520] px-4 py-2 font-mono text-xs text-[var(--text)] transition-colors hover:border-[rgba(237,239,245,0.4)]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.2)] bg-[#111520] px-4 py-2 font-mono text-xs text-(--text) transition-colors hover:border-[rgba(237,239,245,0.4)]"
                 >
                   <RotateCcw size={14} aria-hidden="true" />
                   <span>{isSpanish ? "Restablecer comparación" : "Reset diff"}</span>
@@ -188,7 +188,7 @@ export function DocsInstrument({ workbench }: { workbench: AppWorkbenchDocsData 
               )}
             </div>
 
-            <span className="font-mono text-[0.66rem] text-[var(--muted)]">
+            <span className="font-mono text-[0.66rem] text-(--muted)">
               RUST + TAURI V2 · MOTOR OPENXML .DOCX · MCP + IA LOCAL
             </span>
           </div>

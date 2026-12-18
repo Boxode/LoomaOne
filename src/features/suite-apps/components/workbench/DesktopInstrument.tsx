@@ -89,7 +89,7 @@ export function DesktopInstrument({ workbench }: { workbench: AppWorkbenchDeskto
             type="button"
             aria-pressed={offline}
             onClick={handleToggleConnection}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.2)] bg-[#111520] px-2.5 py-1 font-mono text-[0.68rem] text-[var(--text)] transition-colors hover:border-[rgba(237,239,245,0.4)]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.2)] bg-[#111520] px-2.5 py-1 font-mono text-[0.68rem] text-(--text) transition-colors hover:border-[rgba(237,239,245,0.4)]"
           >
             {offline ? (
               <>
@@ -108,18 +108,16 @@ export function DesktopInstrument({ workbench }: { workbench: AppWorkbenchDeskto
 
       <div className="grid lg:grid-cols-[248px_1fr]">
         <aside className="border-b border-[rgba(237,239,245,0.1)] bg-[#0B0E14] p-4 lg:border-r lg:border-b-0">
-          <div className="flex items-center gap-2 font-mono text-[0.64rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+          <div className="flex items-center gap-2 font-mono text-[0.64rem] uppercase tracking-[0.14em] text-(--muted)">
             <FileText size={12} aria-hidden="true" />
             <span>Entorno Win64</span>
           </div>
-          <p className="mt-3 font-mono text-[0.72rem] leading-relaxed text-[var(--muted-strong)]">
+          <p className="mt-3 font-mono text-[0.72rem] leading-relaxed text-(--muted-strong)">
             {workbench.systemSpecs}
           </p>
           <div className="mt-5 border-t border-[rgba(237,239,245,0.09)] pt-4 font-mono">
-            <span className="block text-[0.64rem] uppercase text-[var(--muted)]">
-              Cola pendiente
-            </span>
-            <span className="mt-1 block text-xl font-semibold text-[var(--ai-star)]">
+            <span className="block text-[0.64rem] uppercase text-(--muted)">Cola pendiente</span>
+            <span className="mt-1 block text-xl font-semibold text-(--ai-star)">
               {isSpanish ? `Pendientes: ${pendingCount}` : `Pending: ${pendingCount}`}
             </span>
           </div>
@@ -135,10 +133,8 @@ export function DesktopInstrument({ workbench }: { workbench: AppWorkbenchDeskto
                 <div className="flex min-w-0 items-center gap-3">
                   <AppEmblem app={item.app} size={22} />
                   <div className="min-w-0">
-                    <p className="truncate font-mono text-xs text-[var(--text)]">{item.fileName}</p>
-                    <p className="truncate text-xs text-[var(--muted-strong)]">
-                      {item.changeLabel}
-                    </p>
+                    <p className="truncate font-mono text-xs text-(--text)">{item.fileName}</p>
+                    <p className="truncate text-xs text-(--muted-strong)">{item.changeLabel}</p>
                   </div>
                 </div>
                 <span
@@ -146,7 +142,7 @@ export function DesktopInstrument({ workbench }: { workbench: AppWorkbenchDeskto
                     "shrink-0 rounded-[3px] border px-2.5 py-0.5 font-mono text-[0.62rem] uppercase",
                     item.synced
                       ? "border-[#10B981]/40 bg-[#10B981]/12 text-[#6EE7B7]"
-                      : "border-[#FFF4E0]/30 bg-[#FFF4E0]/10 text-[var(--ai-star)]"
+                      : "border-[#FFF4E0]/30 bg-[#FFF4E0]/10 text-(--ai-star)"
                   )}
                 >
                   {item.synced ? "Sincronizado" : "En cola local"}
@@ -159,7 +155,7 @@ export function DesktopInstrument({ workbench }: { workbench: AppWorkbenchDeskto
             <button
               type="button"
               onClick={handleAddLocalChange}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.22)] bg-[#111520] px-4 py-2 font-mono text-xs text-[var(--text)] transition-colors hover:border-[rgba(237,239,245,0.45)]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.22)] bg-[#111520] px-4 py-2 font-mono text-xs text-(--text) transition-colors hover:border-[rgba(237,239,245,0.45)]"
             >
               <Plus size={13} aria-hidden="true" />
               <span>{isSpanish ? "Editar archivo local" : "Edit local file"}</span>
@@ -167,7 +163,7 @@ export function DesktopInstrument({ workbench }: { workbench: AppWorkbenchDeskto
             <button
               type="button"
               onClick={handleSyncQueue}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] bg-[var(--ai-star)] px-4 py-2 font-mono text-xs font-semibold text-[#05060A] transition-transform hover:-translate-y-0.5"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] bg-(--ai-star) px-4 py-2 font-mono text-xs font-semibold text-[#05060A] transition-transform hover:-translate-y-0.5"
             >
               <RefreshCw size={13} aria-hidden="true" />
               <span>{isSpanish ? "Reconectar y sincronizar" : "Reconnect & sync"}</span>

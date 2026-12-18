@@ -137,10 +137,10 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
       eyebrow: "TRY IT TODAY",
       title: "Start writing in seconds, no account required.",
       subtitle:
-        "Try the full web preview right in your browser or install Looma Desktop to work completely offline.",
+        "Try the full web preview right in your browser or install Looma One to work completely offline.",
       webLabel: "Open in browser",
       webHref: "/#hero",
-      desktopLabel: "View Looma Desktop (.msi)",
+      desktopLabel: "View Looma One (.msi)",
       desktopHref: "/apps/desktop",
       licenseNote: "Open source · No credit card · Zero ads or intrusive telemetry",
     },
@@ -267,7 +267,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
           eyebrow: "06 · LOCAL-FIRST",
           title: "Full offline recalculation",
           description:
-            "Recalculate complex sheets locally on Looma Desktop with zero internet dependency.",
+            "Recalculate complex sheets locally on Looma One with zero internet dependency.",
         },
       ],
     },
@@ -288,10 +288,10 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
     launchSection: {
       eyebrow: "TRY IT TODAY",
       title: "Model numbers in seconds without formula friction.",
-      subtitle: "Launch on the web or prepare Looma Desktop for local offline workbooks.",
+      subtitle: "Launch on the web or prepare Looma One for local offline workbooks.",
       webLabel: "Open in browser",
       webHref: "/#hero",
-      desktopLabel: "View Looma Desktop",
+      desktopLabel: "View Looma One",
       desktopHref: "/apps/desktop",
       licenseNote: "Open source · Zero ads · Unlimited standard formulas",
     },
@@ -407,7 +407,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
           eyebrow: "06 · RELIABLE STAGE",
           title: "Present 100% offline",
           description:
-            "Run smooth presentations from Looma Desktop even in boardrooms or venues with zero Wi-Fi.",
+            "Run smooth presentations from Looma One even in boardrooms or venues with zero Wi-Fi.",
         },
       ],
     },
@@ -428,10 +428,10 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
     launchSection: {
       eyebrow: "TRY IT TODAY",
       title: "Build executive decks in minutes, not hours.",
-      subtitle: "Start directly in your browser or pair with Looma Desktop for offline presenting.",
+      subtitle: "Start directly in your browser or pair with Looma One for offline presenting.",
       webLabel: "Open in browser",
       webHref: "/#hero",
-      desktopLabel: "View Looma Desktop",
+      desktopLabel: "View Looma One",
       desktopHref: "/apps/desktop",
       licenseNote: "Open source · Zero watermarks · Clean .pptx export",
     },
@@ -547,10 +547,10 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
       eyebrow: "USE IT TODAY",
       title: "Sign and edit PDFs in seconds with zero subscriptions.",
       subtitle:
-        "Open files in your browser or install Looma Desktop to handle confidential packets 100% offline.",
+        "Open files in your browser or install Looma One to handle confidential packets 100% offline.",
       webLabel: "Open in browser",
       webHref: "/#hero",
-      desktopLabel: "View Looma Desktop (.msi)",
+      desktopLabel: "View Looma One (.msi)",
       desktopHref: "/apps/desktop",
       licenseNote: "Zero watermarks · Unlimited pages · Open source",
     },
@@ -560,17 +560,17 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
 
   desktop: {
     slug: "desktop",
-    name: "Looma Desktop",
+    name: "Looma One",
     shortTag: "Rust + Tauri v2 · Win / macOS",
     aura: "star",
     accentHex: "#FFF4E0",
     secondaryHex: "#22D3EE",
     paperAccentHex: "#B45309",
-    seoTitle: "Looma Desktop — The Full Suite Offline (Rust + Tauri v2)",
+    seoTitle: "Looma One — The Full Suite Offline (Rust + Tauri v2)",
     seoDescription:
       "Install Looma One on Windows and macOS to open local files, run built-in Local AI & MCP, and work 100% offline with zero Electron overhead.",
     telemetryTag: "MODULE 05 · RUST + TAURI V2 · LOCAL-FIRST",
-    eyebrow: "LOOMA DESKTOP · NATIVE OFFLINE SUITE",
+    eyebrow: "Looma One · NATIVE OFFLINE SUITE",
     headline: "The entire suite on your machine. Zero cloud dependency.",
     headlineAccent: "cloud dependency.",
     subheadline:
@@ -664,7 +664,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
       eyebrow: "DESKTOP SPECIFICATIONS",
       title: "Compiled with Rust + Tauri v2 for instant startup.",
       description:
-        "No heavy Electron processes: Looma Desktop pairs the OS WebView with a native Rust backend for local files, system fonts, printers, and offline AI.",
+        "No heavy Electron processes: Looma One pairs the OS WebView with a native Rust backend for local files, system fonts, printers, and offline AI.",
       specs: [
         { label: "Native architecture", value: "Rust + Tauri v2 (Win64 & macOS)" },
         { label: "Suite apps", value: "Looma One · Docs · Sheets · Slides · PDF" },
@@ -676,7 +676,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
     },
     launchSection: {
       eyebrow: "READY FOR DESKTOP & WEB",
-      title: "Start on the web today or install Looma Desktop.",
+      title: "Start on the web today or install Looma One.",
       subtitle:
         "Download the native installer for Windows or macOS, or explore the interactive suite in your browser right now.",
       webLabel: "Try suite on web",

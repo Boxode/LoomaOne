@@ -29,15 +29,15 @@ export function SheetsInstrument({ workbench }: { workbench: AppWorkbenchSheetsD
           {active.formula}
         </div>
         <div className="flex items-center justify-between border-t border-[rgba(237,239,245,0.08)] bg-[#07090D] px-4 py-2.5 font-mono text-xs sm:border-t-0 sm:border-l">
-          <span className="text-[var(--muted)]">OUT</span>
-          <span className="font-semibold text-[var(--text)]">{active.summaryValue}</span>
+          <span className="text-(--muted)">OUT</span>
+          <span className="font-semibold text-(--text)">{active.summaryValue}</span>
         </div>
       </div>
 
       <div className="grid lg:grid-cols-[270px_1fr]">
         {/* Left Query Scenarios Selector */}
         <aside className="border-b border-[rgba(237,239,245,0.1)] bg-[#0B0E14] p-4 lg:border-r lg:border-b-0">
-          <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+          <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-(--muted)">
             {isSpanish ? "Consultas en español" : "Natural-language queries"}
           </p>
           <div className="mt-3 space-y-2">
@@ -52,8 +52,8 @@ export function SheetsInstrument({ workbench }: { workbench: AppWorkbenchSheetsD
                   className={cn(
                     "w-full cursor-pointer rounded-[3px] border p-3 text-left transition-colors",
                     isCurrent
-                      ? "border-[#10B981] bg-[#10B981]/12 text-[var(--text)]"
-                      : "border-[rgba(237,239,245,0.1)] bg-[#080A0F] text-[var(--muted-strong)] hover:border-[rgba(237,239,245,0.26)]"
+                      ? "border-[#10B981] bg-[#10B981]/12 text-(--text)"
+                      : "border-[rgba(237,239,245,0.1)] bg-[#080A0F] text-(--muted-strong) hover:border-[rgba(237,239,245,0.26)]"
                   )}
                 >
                   <span className="block font-mono text-[0.62rem] text-[#10B981]">
@@ -64,13 +64,13 @@ export function SheetsInstrument({ workbench }: { workbench: AppWorkbenchSheetsD
               );
             })}
           </div>
-          <p className="mt-4 font-mono text-[0.66rem] text-[var(--muted)]">{active.summaryLabel}</p>
+          <p className="mt-4 font-mono text-[0.66rem] text-(--muted)">{active.summaryLabel}</p>
         </aside>
 
         {/* Right Spreadsheet Grid & Linked Trend Plot */}
         <div className="grid gap-0 md:grid-cols-[1.45fr_1fr]">
           <div className="border-b border-[rgba(237,239,245,0.1)] md:border-r md:border-b-0">
-            <div className="grid grid-cols-[36px_1.3fr_1fr_0.9fr] border-b border-[rgba(237,239,245,0.1)] bg-[#0C0F16] font-mono text-[0.65rem] text-[var(--muted)]">
+            <div className="grid grid-cols-[36px_1.3fr_1fr_0.9fr] border-b border-[rgba(237,239,245,0.1)] bg-[#0C0F16] font-mono text-[0.65rem] text-(--muted)">
               <div className="border-r border-[rgba(237,239,245,0.08)] py-2 text-center">#</div>
               <div className="border-r border-[rgba(237,239,245,0.08)] px-3 py-2">A · LÍNEA</div>
               <div className="border-r border-[rgba(237,239,245,0.08)] px-3 py-2">B · Q1</div>
@@ -81,15 +81,15 @@ export function SheetsInstrument({ workbench }: { workbench: AppWorkbenchSheetsD
               {active.rows.map((row, idx) => (
                 <div
                   key={row.label}
-                  className="grid grid-cols-[36px_1.3fr_1fr_0.9fr] bg-[#080A0F] hover:bg-white/[0.02]"
+                  className="grid grid-cols-[36px_1.3fr_1fr_0.9fr] bg-[#080A0F] hover:bg-white/2"
                 >
-                  <div className="border-r border-[rgba(237,239,245,0.08)] py-3 text-center text-[var(--muted)]">
+                  <div className="border-r border-[rgba(237,239,245,0.08)] py-3 text-center text-(--muted)">
                     {idx + 1}
                   </div>
-                  <div className="truncate border-r border-[rgba(237,239,245,0.08)] px-3 py-3 text-[var(--text)]">
+                  <div className="truncate border-r border-[rgba(237,239,245,0.08)] px-3 py-3 text-(--text)">
                     {row.label}
                   </div>
-                  <div className="border-r border-[rgba(237,239,245,0.08)] px-3 py-3 text-[var(--muted-strong)]">
+                  <div className="border-r border-[rgba(237,239,245,0.08)] px-3 py-3 text-(--muted-strong)">
                     {row.q1}
                   </div>
                   <div className="px-3 py-3 text-right font-medium text-[#A3E635]">{row.delta}</div>
@@ -100,7 +100,7 @@ export function SheetsInstrument({ workbench }: { workbench: AppWorkbenchSheetsD
 
           <div className="flex flex-col justify-between bg-[#07090D] p-5">
             <div className="flex items-center justify-between border-b border-[rgba(237,239,245,0.08)] pb-2.5">
-              <span className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+              <span className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-(--muted)">
                 Serie sincronizada
               </span>
               <span className="font-mono text-[0.65rem] text-[#10B981]">M1 — M4</span>
@@ -109,19 +109,19 @@ export function SheetsInstrument({ workbench }: { workbench: AppWorkbenchSheetsD
             <div className="mt-5 flex h-36 items-end gap-3 border-b border-[rgba(237,239,245,0.12)] pb-3">
               {active.bars.map((pct, index) => (
                 <div key={index} className="flex h-full flex-1 flex-col items-center gap-1.5">
-                  <span className="font-mono text-[0.6rem] text-[var(--muted)]">{pct}%</span>
+                  <span className="font-mono text-[0.6rem] text-(--muted)">{pct}%</span>
                   <div className="flex w-full flex-1 items-end">
                     <div
-                      className="w-full bg-gradient-to-t from-[#10B981] to-[#A3E635] transition-all duration-300"
+                      className="w-full bg-linear-to-t from-[#10B981] to-[#A3E635] transition-all duration-300"
                       style={{ height: `${pct}%` }}
                     />
                   </div>
-                  <span className="font-mono text-[0.64rem] text-[var(--text)]">M{index + 1}</span>
+                  <span className="font-mono text-[0.64rem] text-(--text)">M{index + 1}</span>
                 </div>
               ))}
             </div>
 
-            <p className="mt-3 font-mono text-[0.64rem] text-[var(--muted)]">
+            <p className="mt-3 font-mono text-[0.64rem] text-(--muted)">
               SYNC // PUBLICADO EN SLIDE 02 Y DOCS
             </p>
           </div>

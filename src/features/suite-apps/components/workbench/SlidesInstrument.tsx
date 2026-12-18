@@ -42,7 +42,7 @@ export function SlidesInstrument({ workbench }: { workbench: AppWorkbenchSlidesD
                     "cursor-pointer rounded-[3px] border px-2.5 py-1 font-mono text-[0.66rem] transition-colors",
                     active
                       ? "border-[#F97316] bg-[#F97316]/15 text-[#FB923C]"
-                      : "border-[rgba(237,239,245,0.12)] bg-[#0E1118] text-[var(--muted-strong)] hover:text-[var(--text)]"
+                      : "border-[rgba(237,239,245,0.12)] bg-[#0E1118] text-(--muted-strong) hover:text-(--text)"
                   )}
                 >
                   {isSpanish ? item.labelEs : item.labelEn}
@@ -56,7 +56,7 @@ export function SlidesInstrument({ workbench }: { workbench: AppWorkbenchSlidesD
       <div className="grid lg:grid-cols-[248px_1fr]">
         {/* Left Slide Filmstrip Index */}
         <aside className="border-b border-[rgba(237,239,245,0.1)] bg-[#0B0E14] p-4 lg:border-r lg:border-b-0">
-          <p className="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+          <p className="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-(--muted)">
             Láminas del deck
           </p>
           <div className="mt-3 space-y-2">
@@ -71,8 +71,8 @@ export function SlidesInstrument({ workbench }: { workbench: AppWorkbenchSlidesD
                   className={cn(
                     "w-full cursor-pointer rounded-[3px] border p-3 text-left transition-colors",
                     isCurrent
-                      ? "border-[#F97316] bg-[#F97316]/12 text-[var(--text)]"
-                      : "border-[rgba(237,239,245,0.1)] bg-[#080A0F] text-[var(--muted)] hover:border-[rgba(237,239,245,0.26)] hover:text-[var(--text)]"
+                      ? "border-[#F97316] bg-[#F97316]/12 text-(--text)"
+                      : "border-[rgba(237,239,245,0.1)] bg-[#080A0F] text-(--muted) hover:border-[rgba(237,239,245,0.26)] hover:text-(--text)"
                   )}
                 >
                   <span className="block font-mono text-[0.65rem] text-[#F97316]">
@@ -85,7 +85,7 @@ export function SlidesInstrument({ workbench }: { workbench: AppWorkbenchSlidesD
           </div>
 
           <div className="mt-5 space-y-1.5 border-t border-[rgba(237,239,245,0.08)] pt-4 font-mono text-[0.66rem]">
-            <p className="text-[var(--muted)]">ORÍGENES ENLAZADOS</p>
+            <p className="text-(--muted)">ORÍGENES ENLAZADOS</p>
             <p className="flex items-center gap-1.5 truncate text-[#22D3EE]">
               <Link2 size={11} aria-hidden="true" />
               <span>{workbench.sourceDoc}</span>
@@ -135,7 +135,7 @@ export function SlidesInstrument({ workbench }: { workbench: AppWorkbenchSlidesD
               <p
                 className={cn(
                   "mt-3 max-w-[54ch] text-sm leading-relaxed",
-                  theme === "starlight" ? "text-[#3F3B34]" : "text-[var(--muted-strong)]"
+                  theme === "starlight" ? "text-[#3F3B34]" : "text-(--muted-strong)"
                 )}
               >
                 {current.subtitle}
@@ -147,7 +147,7 @@ export function SlidesInstrument({ workbench }: { workbench: AppWorkbenchSlidesD
                 "flex items-center justify-between border-t pt-3 font-mono text-[0.64rem]",
                 theme === "starlight"
                   ? "border-[#0B0D12]/15 text-[#4E4A42]"
-                  : "border-[rgba(237,239,245,0.1)] text-[var(--muted)]"
+                  : "border-[rgba(237,239,245,0.1)] text-(--muted)"
               )}
             >
               <span>{`${isSpanish ? "TEMA ACTIVO" : "ACTIVE THEME"}: ${theme.toUpperCase()}`}</span>
