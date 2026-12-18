@@ -58,14 +58,16 @@ export const metadata: Metadata = {
   referrer: "origin-when-cross-origin",
   icons: {
     icon: [
-      {
-        url: PUBLIC_ASSETS.brand.web.loomaOneBrandLogo,
-        type: "image/svg+xml",
-      },
+      { url: PUBLIC_ASSETS.favicon.ico, sizes: "48x48" },
+      { url: PUBLIC_ASSETS.favicon.png96, type: "image/png", sizes: "96x96" },
+      { url: PUBLIC_ASSETS.favicon.png32, type: "image/png", sizes: "32x32" },
+      { url: PUBLIC_ASSETS.favicon.png16, type: "image/png", sizes: "16x16" },
     ],
-    shortcut: [PUBLIC_ASSETS.brand.web.loomaOneBrandLogo],
-    apple: [PUBLIC_ASSETS.brand.web.loomaOneBrandLogo],
+    shortcut: [PUBLIC_ASSETS.favicon.ico],
+    apple: [{ url: PUBLIC_ASSETS.favicon.appleTouch, sizes: "180x180", type: "image/png" }],
   },
+  appleWebApp: { title: "Looma One", capable: true, statusBarStyle: "black-translucent" },
+  other: { "msapplication-config": "/favicon/browserconfig.xml" },
   manifest: "/manifest.webmanifest",
   alternates: {
     canonical: "/",
@@ -155,17 +157,17 @@ export default function RootLayout({
       lang={DEFAULT_LOCALE}
       className={`${geist.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="relative flex min-h-full flex-col bg-[var(--bg)] text-[var(--text)]">
+      <body className="relative flex min-h-full flex-col bg-bg text-text">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(SOFTWARE_APPLICATION_JSON_LD),
+            __html: JSON.stringify(SOFTWARE_APPLICATION_JSON_LD).replace(/</g, "\\u003c"),
           }}
         />
 
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[var(--z-skip)] focus:rounded-full focus:bg-[var(--ai-star)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#05060A]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-(--z-skip) focus:rounded-full focus:bg-ai-star focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#05060A]"
         >
           {content.skipToContent}
         </a>
@@ -173,7 +175,7 @@ export default function RootLayout({
         {/* Subtle cosmic film grain */}
         <div
           aria-hidden="true"
-          className="cosmic-grain pointer-events-none fixed inset-0 z-[var(--z-starfield)]"
+          className="cosmic-grain pointer-events-none fixed inset-0 z-(--z-starfield)"
         />
 
         <LocaleProvider initialLocale={DEFAULT_LOCALE}>

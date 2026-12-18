@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="512" height="512" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="192 191 640 640" width="512" height="512" fill="none">
   <defs>
     <!-- Subtle ambient cosmic depth (keeps transparent outer background) -->
-    <radialGradient id="aura" cx="512" cy="512" r="400" gradientUnits="userSpaceOnUse">
+    <radialGradient id="aura" cx="512" cy="512" r="318" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#141A34" stop-opacity="0.52" />
       <stop offset="0.6" stop-color="#0D1224" stop-opacity="0.22" />
       <stop offset="1" stop-color="#07080C" stop-opacity="0" />
