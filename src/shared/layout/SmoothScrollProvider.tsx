@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 interface SmoothScrollProviderProps {
   children: ReactNode;
@@ -14,6 +14,24 @@ interface SmoothScrollProviderProps {
  */
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const pathname = usePathname();
+  const previousPathRef = useRef(pathname);
+
+  // Route changes must land at the top instantly. Without this, the browser's smooth
+  // scroll-behavior (or Lenis easing) animates the jump from the old scroll position upward.
+  useEffect(() => {
+    if (previousPathRef.current === pathname) return;
+    previousPathRef.current = pathname;
+    if (window.location.hash) return;
+
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    window.dispatchEvent(
+      new CustomEvent("looma:scroll-to", { detail: { top: 0, immediate: true } })
+    );
+    root.style.scrollBehavior = previous;
+  }, [pathname]);
 
   useEffect(() => {
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -84,6 +102,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         const custom = event as CustomEvent<{ top: number; immediate?: boolean }>;
         if (typeof custom.detail?.top !== "number") return;
         lenis.scrollTo(custom.detail.top, {
+          force: Boolean(custom.detail.immediate),
           immediate: Boolean(custom.detail.immediate),
         });
       };
