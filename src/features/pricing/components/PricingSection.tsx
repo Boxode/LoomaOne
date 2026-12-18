@@ -19,7 +19,7 @@ export function PricingSection({ content }: PricingSectionProps) {
       id="precios"
       data-billing="annual"
       aria-labelledby="pricing-heading"
-      className="group/pricing relative z-[var(--z-content)] scroll-mt-20 border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
+      className="group/pricing relative z-(--z-content) scroll-mt-20 border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
     >
       {/* Subtle architectural drafting grid backdrop */}
       <div
@@ -37,18 +37,16 @@ export function PricingSection({ content }: PricingSectionProps) {
         {/* Top Coordinate Telemetry Strip */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-y border-[rgba(237,239,245,0.14)] bg-[#07080B]/85 px-3 py-2.5 sm:px-4">
           <div className="flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.14em]">
-            <span className="inline-block h-2 w-2 bg-[var(--ai-star)]" aria-hidden="true" />
-            <span className="text-[var(--ai-star)]">{content.telemetry}</span>
+            <span className="inline-block h-2 w-2 bg-(--ai-star)" aria-hidden="true" />
+            <span className="text-(--ai-star)">{content.telemetry}</span>
           </div>
-          <div className="flex items-center gap-3 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+          <div className="flex items-center gap-3 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-(--muted)">
             <span>{"LICENCIAS // WEB + WINDOWS"}</span>
             <span
               aria-hidden="true"
               className="hidden h-3 w-px bg-[rgba(237,239,245,0.16)] sm:inline-block"
             />
-            <span className="hidden text-[var(--muted-strong)] sm:inline">
-              CRÉDITOS COMPARTIDOS
-            </span>
+            <span className="hidden text-(--muted-strong) sm:inline">CRÉDITOS COMPARTIDOS</span>
           </div>
         </div>
 
@@ -68,16 +66,16 @@ export function PricingSection({ content }: PricingSectionProps) {
           </span>
 
           <div>
-            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--muted)]">
+            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-(--muted)">
               {"PLANES // ESTRUCTURA CLARA"}
             </p>
             <h2
               id="pricing-heading"
-              className="mt-3 font-serif text-[2.4rem] leading-[0.98] tracking-[-0.025em] text-[var(--text)] sm:text-[3.45rem]"
+              className="mt-3 font-serif text-[2.4rem] leading-[0.98] tracking-tight text-(--text) sm:text-[3.45rem]"
             >
               {content.heading}
             </h2>
-            <p className="mt-4 max-w-[54ch] text-[0.98rem] leading-relaxed text-[var(--muted-strong)]">
+            <p className="mt-4 max-w-[54ch] text-[0.98rem] leading-relaxed text-(--muted-strong)">
               {content.subheadline}
             </p>
           </div>
@@ -102,28 +100,28 @@ export function PricingSection({ content }: PricingSectionProps) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--muted)] tabular-nums">
+                    <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-(--muted) tabular-nums">
                       {`0${idx + 1} // PLAN`}
                     </span>
                     {tier.badge && (
-                      <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[rgba(255,244,224,0.4)] bg-[rgba(255,244,224,0.1)] px-2 py-0.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-[var(--ai-star)]">
+                      <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[rgba(255,244,224,0.4)] bg-[rgba(255,244,224,0.1)] px-2 py-0.5 font-mono text-[0.58rem] uppercase tracking-widest text-(--ai-star)">
                         <LoomaStar size={10} glow={false} />
                         {tier.badge}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="mt-3 font-serif text-[2.15rem] leading-none text-[var(--text)]">
+                  <h3 className="mt-3 font-serif text-[2.15rem] leading-none text-(--text)">
                     {tier.name}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--muted-strong)]">
+                  <p className="mt-3 text-sm leading-relaxed text-(--muted-strong)">
                     {tier.description}
                   </p>
 
                   {/* Price Band */}
                   <div className="mt-6 flex items-baseline gap-2 border-y border-[rgba(237,239,245,0.12)] py-4">
-                    <span className="font-mono text-2xl font-semibold tracking-tight text-[var(--text)] tabular-nums">
+                    <span className="font-mono text-2xl font-semibold tracking-tight text-(--text) tabular-nums">
                       <span className="group-data-[billing=monthly]/pricing:hidden">
                         {tier.annualLabel}
                       </span>
@@ -131,7 +129,7 @@ export function PricingSection({ content }: PricingSectionProps) {
                         {tier.monthlyLabel}
                       </span>
                     </span>
-                    <span className="font-mono text-xs text-[var(--muted)]">
+                    <span className="font-mono text-xs text-(--muted)">
                       /{" "}
                       <span className="group-data-[billing=monthly]/pricing:hidden">
                         {content.annualHint.toLowerCase()}
@@ -142,17 +140,17 @@ export function PricingSection({ content }: PricingSectionProps) {
                     </span>
                   </div>
 
-                  <p className="mt-4 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-[var(--ai-star)]">
+                  <p className="mt-4 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-(--ai-star)">
                     {tier.creditsNote}
                   </p>
 
-                  <ul className="mt-4 divide-y divide-[rgba(237,239,245,0.07)] border-t border-[rgba(237,239,245,0.07)] text-sm text-[var(--muted-strong)]">
+                  <ul className="mt-4 divide-y divide-[rgba(237,239,245,0.07)] border-t border-[rgba(237,239,245,0.07)] text-sm text-(--muted-strong)">
                     {tier.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5 py-2.5">
                         <Check
                           size={14}
                           aria-hidden="true"
-                          className="mt-0.5 shrink-0 text-[var(--ai-star)]"
+                          className="mt-0.5 shrink-0 text-(--ai-star)"
                         />
                         <span>{feat}</span>
                       </li>
@@ -167,7 +165,7 @@ export function PricingSection({ content }: PricingSectionProps) {
                       "inline-flex h-11 w-full items-center justify-center gap-2 rounded-[3px] font-mono text-xs uppercase tracking-[0.08em] transition-all",
                       tier.highlighted
                         ? "border border-[#FFF4E0] bg-[#FFF4E0] font-semibold text-[#05060A] shadow-[3px_3px_0_rgba(255,244,224,0.24)] hover:-translate-y-0.5 active:translate-y-0"
-                        : "border border-[rgba(237,239,245,0.2)] bg-[#0E1118] text-[var(--text)] hover:border-[var(--ai-star)] hover:text-[var(--ai-star)]"
+                        : "border border-[rgba(237,239,245,0.2)] bg-[#0E1118] text-(--text) hover:border-(--ai-star) hover:text-(--ai-star)"
                     )}
                   >
                     <span>{tier.ctaLabel}</span>
@@ -179,14 +177,14 @@ export function PricingSection({ content }: PricingSectionProps) {
           </div>
 
           {/* Credits Policy Ledger Strip */}
-          <div className="flex flex-col justify-between gap-3 border-t border-[rgba(237,239,245,0.14)] bg-[#06070B] px-5 py-3.5 font-mono text-[0.68rem] leading-relaxed text-[var(--muted)] sm:flex-row sm:items-center sm:px-7">
+          <div className="flex flex-col justify-between gap-3 border-t border-[rgba(237,239,245,0.14)] bg-[#06070B] px-5 py-3.5 font-mono text-[0.68rem] leading-relaxed text-(--muted) sm:flex-row sm:items-center sm:px-7">
             <p>
-              <span className="mr-2 text-[var(--ai-star)]">{"POLÍTICA //"}</span>
+              <span className="mr-2 text-(--ai-star)">{"POLÍTICA //"}</span>
               {content.creditsExplainer}
             </p>
             <Link
               href="/pricing"
-              className="inline-flex shrink-0 items-center gap-1.5 text-[var(--ai-star)] underline-offset-4 transition-colors hover:text-[#FFF9ED] hover:underline"
+              className="inline-flex shrink-0 items-center gap-1.5 text-(--ai-star) underline-offset-4 transition-colors hover:text-[#FFF9ED] hover:underline"
             >
               <span>Ver planes, modelos Imagen/Video y recargas</span>
               <ArrowUpRight size={13} aria-hidden="true" />

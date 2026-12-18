@@ -20,7 +20,7 @@ export function PricingPageExperience() {
   return (
     <main
       id="main-content"
-      className="relative z-[var(--z-content)] flex-1 overflow-x-clip bg-[#05060A] text-[#EDEFF5]"
+      className="relative z-(--z-content) flex-1 overflow-x-clip bg-[#05060A] text-[#EDEFF5]"
     >
       {/* 72px Architectural Blueprint Grid Backdrop */}
       <div
@@ -38,7 +38,7 @@ export function PricingPageExperience() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-y border-[rgba(237,239,245,0.14)] bg-[#07080B]/85 px-3 py-2.5 font-mono text-[0.64rem] uppercase tracking-[0.14em] sm:px-4">
           <Link
             href="/#hero"
-            className="inline-flex items-center gap-2 text-[var(--muted-strong)] transition-colors hover:text-[var(--ai-star)]"
+            className="inline-flex items-center gap-2 text-(--muted-strong) transition-colors hover:text-(--ai-star)"
           >
             <ArrowLeft size={13} aria-hidden="true" />
             <span>{isSpanish ? "Volver a Looma One" : "Back to Looma One"}</span>
@@ -52,9 +52,7 @@ export function PricingPageExperience() {
                 : "ANNUAL OFFER // 20% OFF ALL PLANS"}
             </span>
             <span className="hidden text-[rgba(237,239,245,0.22)] sm:inline">/</span>
-            <span className="hidden text-[var(--ai-star)] sm:inline">
-              SUITE CORE + LOOMA STUDIO
-            </span>
+            <span className="hidden text-(--ai-star) sm:inline">SUITE CORE + LOOMA STUDIO</span>
           </div>
         </div>
       </div>
@@ -63,22 +61,22 @@ export function PricingPageExperience() {
       <section className="mx-auto max-w-[1260px] px-4 pt-10 pb-10 sm:px-8 sm:pt-14 sm:pb-12">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--muted)]">
+            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-(--muted)">
               {isSpanish ? "01 // PRECIOS, MODELOS Y CRÉDITOS" : "01 // PRICING, MODELS & CREDITS"}
             </p>
-            <h1 className="mt-3 font-serif text-[2.65rem] leading-[0.98] tracking-[-0.025em] text-[var(--text)] sm:text-[3.9rem]">
+            <h1 className="mt-3 font-serif text-[2.65rem] leading-[0.98] tracking-tight text-(--text) sm:text-[3.9rem]">
               {isSpanish ? "Crea e integra " : "Create and ship "}
               <span className="italic" style={{ color: "var(--ai-star)" }}>
                 {isSpanish ? "sin límites." : "without limits."}
               </span>
             </h1>
-            <p className="mt-5 max-w-[58ch] text-[0.98rem] leading-relaxed text-[var(--muted-strong)] sm:text-[1.06rem]">
+            <p className="mt-5 max-w-[58ch] text-[0.98rem] leading-relaxed text-(--muted-strong) sm:text-[1.06rem]">
               {isSpanish ? (
                 <>
                   La suite Looma One (Docs, Sheets, Slides y Windows offline) es gratuita y de
                   código abierto para siempre. Suscríbete únicamente para usar cómputo en la nube en
                   modelos de{" "}
-                  <strong className="font-medium text-[var(--text)]">
+                  <strong className="font-medium text-(--text)">
                     imagen IA, video IA y edición fotográfica
                   </strong>{" "}
                   dentro de Looma Studio—o trae tus propias API keys sin costo.
@@ -87,7 +85,7 @@ export function PricingPageExperience() {
                 <>
                   The Looma One suite (Docs, Sheets, Slides, and offline desktop) is free and open
                   source forever. Subscribe only for cloud compute across{" "}
-                  <strong className="font-medium text-[var(--text)]">
+                  <strong className="font-medium text-(--text)">
                     AI image, AI video, and photo editing
                   </strong>{" "}
                   models inside Looma Studio—or bring your own API keys at zero cost.
@@ -98,14 +96,14 @@ export function PricingPageExperience() {
 
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-[6px] border border-[rgba(237,239,245,0.16)] bg-[#080A0F]/95">
-              <div className="border-b border-[rgba(237,239,245,0.12)] bg-[#0B0E14] px-4 py-2.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[var(--ai-star)]">
+              <div className="border-b border-[rgba(237,239,245,0.12)] bg-[#0B0E14] px-4 py-2.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-(--ai-star)">
                 {isSpanish
                   ? "ESPECIFICACIÓN DEL SISTEMA DE CRÉDITOS"
                   : "CREDIT SYSTEM SPECIFICATION"}
               </div>
               <div className="divide-y divide-[rgba(237,239,245,0.1)]">
                 <div className="flex items-center justify-between gap-4 px-4 py-3 font-mono text-[0.68rem]">
-                  <span className="uppercase tracking-[0.12em] text-[var(--muted)]">
+                  <span className="uppercase tracking-[0.12em] text-(--muted)">
                     {isSpanish ? "Suite Base & Windows" : "Core Suite & Desktop"}
                   </span>
                   <span className="text-right text-[#6EE7B7]">
@@ -113,26 +111,26 @@ export function PricingPageExperience() {
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-4 px-4 py-3 font-mono text-[0.68rem]">
-                  <span className="uppercase tracking-[0.12em] text-[var(--muted)]">
+                  <span className="uppercase tracking-[0.12em] text-(--muted)">
                     {isSpanish ? "Fondo de créditos" : "Credit pool"}
                   </span>
-                  <span className="text-right text-[var(--text)]">
+                  <span className="text-right text-(--text)">
                     {isSpanish ? "Compartido Studio + Suite" : "Shared Studio + Suite"}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-4 px-4 py-3 font-mono text-[0.68rem]">
-                  <span className="uppercase tracking-[0.12em] text-[var(--muted)]">
+                  <span className="uppercase tracking-[0.12em] text-(--muted)">
                     {isSpanish ? "Fallos de generación" : "Failed generations"}
                   </span>
-                  <span className="text-right text-[var(--text)]">
+                  <span className="text-right text-(--text)">
                     {isSpanish ? "Reembolso automático 100%" : "100% automatic refund"}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-4 px-4 py-3 font-mono text-[0.68rem]">
-                  <span className="uppercase tracking-[0.12em] text-[var(--muted)]">
+                  <span className="uppercase tracking-[0.12em] text-(--muted)">
                     {isSpanish ? "Divisa y recargas" : "Currency & top-ups"}
                   </span>
-                  <span className="text-right text-[var(--ai-star)]">
+                  <span className="text-right text-(--ai-star)">
                     {isSpanish ? "USD · Packs sin caducidad" : "USD · Non-expiring packs"}
                   </span>
                 </div>
@@ -153,19 +151,19 @@ export function PricingPageExperience() {
                   ? "00 // LOOMA CORE · GRATIS PARA SIEMPRE ($0)"
                   : "00 // LOOMA CORE · FREE FOREVER ($0)"}
               </div>
-              <h2 className="mt-2 font-serif text-[1.65rem] leading-tight text-[var(--text)]">
+              <h2 className="mt-2 font-serif text-[1.65rem] leading-tight text-(--text)">
                 {isSpanish
                   ? "La suite ofimática no cuesta ni exige tarjeta."
                   : "The office suite costs $0 and never requires a card."}
               </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted-strong)]">
+              <p className="mt-1.5 text-sm leading-relaxed text-(--muted-strong)">
                 {isSpanish
                   ? "Pensada para ser tuya siempre: abre y guarda en local, enlaza proyectos y trabaja sin internet sin pagar mensualidades."
                   : "Built to stay yours forever: open and save locally, link projects, and work completely offline with zero monthly fees."}
               </p>
             </div>
 
-            <ul className="grid grid-cols-1 gap-2.5 text-xs leading-relaxed text-[var(--muted-strong)] sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-2.5 text-xs leading-relaxed text-(--muted-strong) sm:grid-cols-2">
               {perks.map((perk) => (
                 <li
                   key={perk}
@@ -185,7 +183,7 @@ export function PricingPageExperience() {
                 <span>{isSpanish ? "Abrir suite gratis" : "Open suite free"}</span>
                 <ArrowUpRight size={13} aria-hidden="true" />
               </Link>
-              <span className="text-center font-mono text-[0.58rem] uppercase tracking-[0.1em] text-[var(--muted)] lg:text-right">
+              <span className="text-center font-mono text-[0.58rem] uppercase tracking-widest text-(--muted) lg:text-right">
                 {isSpanish ? "Incluye 100 cr iniciales" : "Includes 100 starter credits"}
               </span>
             </div>

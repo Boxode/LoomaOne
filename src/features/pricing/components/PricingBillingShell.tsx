@@ -22,9 +22,9 @@ export function PricingBillingShell({ billingMonthly, billingAnnual }: PricingBi
 
   return (
     <div className="overflow-hidden rounded-[4px] border border-[rgba(237,239,245,0.16)] bg-[#080A0F]">
-      <div className="flex items-center justify-between gap-2 border-b border-[rgba(237,239,245,0.1)] bg-[#0B0E14] px-3.5 py-2 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+      <div className="flex items-center justify-between gap-2 border-b border-[rgba(237,239,245,0.1)] bg-[#0B0E14] px-3.5 py-2 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-(--muted)">
         <span>MODALIDAD DE CICLO</span>
-        <span className="text-[var(--ai-star)]">
+        <span className="text-(--ai-star)">
           {billing === "annual" ? "ANUAL ACTIVO" : "MENSUAL ACTIVO"}
         </span>
       </div>
@@ -41,7 +41,7 @@ export function PricingBillingShell({ billingMonthly, billingAnnual }: PricingBi
             "flex cursor-pointer items-center justify-between gap-2 px-4 py-2.5 text-left font-mono text-xs transition-colors",
             billing === "monthly"
               ? "bg-[#FFF4E0] font-semibold text-[#05060A]"
-              : "text-[var(--muted-strong)] hover:bg-[#10131C] hover:text-[var(--text)]"
+              : "text-(--muted-strong) hover:bg-[#10131C] hover:text-(--text)"
           )}
         >
           <span>{billingMonthly}</span>
@@ -55,7 +55,7 @@ export function PricingBillingShell({ billingMonthly, billingAnnual }: PricingBi
             "flex cursor-pointer items-center justify-between gap-2 px-4 py-2.5 text-left font-mono text-xs transition-colors",
             billing === "annual"
               ? "bg-[#FFF4E0] font-semibold text-[#05060A]"
-              : "text-[var(--muted-strong)] hover:bg-[#10131C] hover:text-[var(--text)]"
+              : "text-(--muted-strong) hover:bg-[#10131C] hover:text-(--text)"
           )}
         >
           <span>{billingAnnual}</span>

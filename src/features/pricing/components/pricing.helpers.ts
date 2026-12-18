@@ -41,7 +41,7 @@ export function getPlanBadgeStyle(color?: PricingPagePlan["badgeColor"]): string
   if (color === "cyan") {
     return "border-[rgba(34,211,238,0.4)] bg-[rgba(34,211,238,0.1)] text-[#67E8F9]";
   }
-  return "border-[rgba(255,244,224,0.42)] bg-[rgba(255,244,224,0.1)] text-[var(--ai-star)]";
+  return "border-[rgba(255,244,224,0.42)] bg-[rgba(255,244,224,0.1)] text-(--ai-star)";
 }
 
 export function formatYield(

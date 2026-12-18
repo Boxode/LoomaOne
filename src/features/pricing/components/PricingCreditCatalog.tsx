@@ -48,13 +48,13 @@ export function PricingCreditCatalog({
             </p>
             <h2
               id="models-ledger-heading"
-              className="mt-2 font-serif text-[2.1rem] leading-[1.04] tracking-[-0.02em] text-[var(--text)] sm:text-[2.7rem]"
+              className="mt-2 font-serif text-[2.1rem] leading-[1.04] tracking-[-0.02em] text-(--text) sm:text-[2.7rem]"
             >
               {isSpanish
                 ? "Transparencia total en imagen, video, edición y suite."
                 : "Full transparency across image, video, editing, and suite."}
             </h2>
-            <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-[var(--muted-strong)]">
+            <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-(--muted-strong)">
               {isSpanish
                 ? "Filtra por categoría y compara cuántas generaciones o segundos de video rinde cada plan según el motor que elijas dentro de Looma Studio y la suite."
                 : "Filter by category and compare how many generations or seconds of video each plan yields across Looma Studio and the office suite."}
@@ -63,7 +63,7 @@ export function PricingCreditCatalog({
 
           {/* Plan Yield Selector */}
           <div className="overflow-hidden rounded-[4px] border border-[rgba(237,239,245,0.16)] bg-[#080A0F]">
-            <div className="border-b border-[rgba(237,239,245,0.1)] bg-[#0B0E14] px-3.5 py-2 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+            <div className="border-b border-[rgba(237,239,245,0.1)] bg-[#0B0E14] px-3.5 py-2 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-(--muted)">
               {isSpanish ? "SIMULAR RENDIMIENTO CON PLAN" : "SIMULATE YIELD WITH PLAN"}
             </div>
             <div
@@ -91,7 +91,7 @@ export function PricingCreditCatalog({
                     "cursor-pointer px-3.5 py-2.5 text-left font-mono transition-colors",
                     estimatorPlan === item.id
                       ? "bg-[#FFF4E0] text-[#05060A]"
-                      : "text-[var(--muted-strong)] hover:bg-[#10131C] hover:text-[var(--text)]"
+                      : "text-(--muted-strong) hover:bg-[#10131C] hover:text-(--text)"
                   )}
                 >
                   <span className="block text-[0.7rem] font-semibold">{item.label}</span>
@@ -116,7 +116,7 @@ export function PricingCreditCatalog({
                   "inline-flex cursor-pointer items-center gap-2 rounded-[3px] border px-3.5 py-2 font-mono text-[0.68rem] uppercase tracking-[0.09em] transition-colors",
                   isSelected
                     ? "border-[#FFF4E0] bg-[#FFF4E0] font-semibold text-[#05060A]"
-                    : "border-[rgba(237,239,245,0.16)] bg-[#080A0F] text-[var(--muted-strong)] hover:border-[rgba(237,239,245,0.34)] hover:text-[var(--text)]"
+                    : "border-[rgba(237,239,245,0.16)] bg-[#080A0F] text-(--muted-strong) hover:border-[rgba(237,239,245,0.34)] hover:text-(--text)"
                 )}
               >
                 {cat.id === "image" && <ImageIcon size={12} aria-hidden="true" />}
@@ -134,7 +134,7 @@ export function PricingCreditCatalog({
         <div className="mt-6 overflow-x-auto rounded-[6px] border border-[rgba(237,239,245,0.16)] bg-[#080A0F]">
           <table className="w-full min-w-[740px] border-collapse text-left">
             <thead>
-              <tr className="border-b border-[rgba(237,239,245,0.14)] bg-[#0B0E14] font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+              <tr className="border-b border-[rgba(237,239,245,0.14)] bg-[#0B0E14] font-mono text-[0.6rem] uppercase tracking-[0.14em] text-(--muted)">
                 <th className="px-4 py-3 font-medium">
                   {isSpanish ? "Modelo o herramienta" : "Model or tool"}
                 </th>
@@ -143,7 +143,7 @@ export function PricingCreditCatalog({
                   {isSpanish ? "Uso dentro de Looma" : "Usage inside Looma"}
                 </th>
                 <th className="px-4 py-3 text-right font-medium">{isSpanish ? "Costo" : "Cost"}</th>
-                <th className="px-4 py-3 text-right font-medium text-[var(--ai-star)]">
+                <th className="px-4 py-3 text-right font-medium text-(--ai-star)">
                   {isSpanish
                     ? `Rinde en plan ${estimatorPlan === "basico" ? "Básico" : estimatorPlan === "pro" ? "Pro" : "Studio Max"}`
                     : `Yield on ${estimatorPlan === "basico" ? "Basic" : estimatorPlan === "pro" ? "Pro" : "Studio Max"} plan`}
@@ -159,8 +159,8 @@ export function PricingCreditCatalog({
                     className="transition-colors hover:bg-[rgba(237,239,245,0.025)]"
                   >
                     <td className="px-4 py-3.5 align-top">
-                      <p className="font-medium text-[var(--text)]">{item.name}</p>
-                      <p className="mt-0.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-[var(--muted)]">
+                      <p className="font-medium text-(--text)">{item.name}</p>
+                      <p className="mt-0.5 font-mono text-[0.58rem] uppercase tracking-widest text-(--muted)">
                         {item.providerTag}
                       </p>
                     </td>
@@ -179,17 +179,17 @@ export function PricingCreditCatalog({
                         {item.categoryLabel}
                       </span>
                     </td>
-                    <td className="max-w-[360px] px-4 py-3.5 align-top text-xs leading-relaxed text-[var(--muted-strong)]">
+                    <td className="max-w-[360px] px-4 py-3.5 align-top text-xs leading-relaxed text-(--muted-strong)">
                       {item.suiteIntegration}
                     </td>
-                    <td className="px-4 py-3.5 text-right align-top font-mono text-xs whitespace-nowrap text-[var(--text)] tabular-nums">
+                    <td className="px-4 py-3.5 text-right align-top font-mono text-xs whitespace-nowrap text-(--text) tabular-nums">
                       {item.creditsPerUnit === 0 ? (
                         <span className="text-[#6EE7B7]">0 cr</span>
                       ) : (
                         <span>{`${item.creditsPerUnit} cr / ${item.unitLabel}`}</span>
                       )}
                     </td>
-                    <td className="px-4 py-3.5 text-right align-top font-mono text-xs font-medium whitespace-nowrap text-[var(--ai-star)] tabular-nums">
+                    <td className="px-4 py-3.5 text-right align-top font-mono text-xs font-medium whitespace-nowrap text-(--ai-star) tabular-nums">
                       {formatYield(activeCredits, item.creditsPerUnit, item.unitLabel, locale)}
                     </td>
                   </tr>
