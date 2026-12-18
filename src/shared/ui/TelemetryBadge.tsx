@@ -10,7 +10,7 @@ interface TelemetryBadgeProps {
 }
 
 const DOT_TONES: Record<Tone, string> = {
-  star: "bg-[var(--ai-star)] shadow-[0_0_10px_var(--ai-star)]",
+  star: "bg-(--ai-star) shadow-[0_0_10px_var(--ai-star)]",
   docs: "bg-[#22D3EE] shadow-[0_0_10px_#22D3EE]",
   sheets: "bg-[#10B981] shadow-[0_0_10px_#10B981]",
   slides: "bg-[#F97316] shadow-[0_0_10px_#F97316]",
@@ -21,7 +21,7 @@ export function TelemetryBadge({ children, tone = "star", className }: Telemetry
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-[rgba(237,239,245,0.14)] bg-[rgba(11,14,24,0.86)] md:backdrop-blur-md px-3 py-1 font-mono text-[0.7rem] tracking-[0.12em] uppercase text-[var(--muted-strong)] shadow-[inset_0_1px_0_rgba(255,244,224,0.12)]",
+        "inline-flex items-center gap-2 rounded-full border border-[rgba(237,239,245,0.14)] bg-[rgba(11,14,24,0.86)] md:backdrop-blur-md px-3 py-1 font-mono text-[0.7rem] tracking-[0.12em] uppercase text-(--muted-strong) shadow-[inset_0_1px_0_rgba(255,244,224,0.12)]",
         className
       )}
     >

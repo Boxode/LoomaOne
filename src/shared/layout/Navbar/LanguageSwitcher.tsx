@@ -21,14 +21,14 @@ export function LanguageSwitcher({ className, compact = false }: LanguageSwitche
       role="group"
       aria-label={isEn ? "Select language" : "Seleccionar idioma"}
       className={cn(
-        "inline-flex items-center rounded-[4px] border border-[rgba(237,239,245,0.16)] bg-[#040509]/90 p-0.5 font-mono text-[0.62rem] uppercase tracking-[0.1em]",
+        "inline-flex items-center rounded-[4px] border border-[rgba(237,239,245,0.16)] bg-[#040509]/90 p-0.5 font-mono text-[0.62rem] uppercase tracking-widest",
         className
       )}
     >
       {!compact && (
         <span
           aria-hidden="true"
-          className="hidden items-center px-1.5 text-[var(--muted)] sm:inline-flex"
+          className="hidden items-center px-1.5 text-(--muted) sm:inline-flex"
         >
           <Globe size={11} />
         </span>
@@ -41,8 +41,8 @@ export function LanguageSwitcher({ className, compact = false }: LanguageSwitche
         className={cn(
           "cursor-pointer rounded-[3px] px-2 py-1 transition-colors",
           isEn
-            ? "bg-[var(--ai-star)] font-semibold text-[#05060A]"
-            : "text-[var(--muted-strong)] hover:text-[var(--text)]"
+            ? "bg-(--ai-star) font-semibold text-[#05060A]"
+            : "text-(--muted-strong) hover:text-(--text)"
         )}
       >
         EN
@@ -55,8 +55,8 @@ export function LanguageSwitcher({ className, compact = false }: LanguageSwitche
         className={cn(
           "cursor-pointer rounded-[3px] px-2 py-1 transition-colors",
           !isEn
-            ? "bg-[var(--ai-star)] font-semibold text-[#05060A]"
-            : "text-[var(--muted-strong)] hover:text-[var(--text)]"
+            ? "bg-(--ai-star) font-semibold text-[#05060A]"
+            : "text-(--muted-strong) hover:text-(--text)"
         )}
       >
         ES

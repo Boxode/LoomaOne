@@ -40,26 +40,26 @@ export function BentoCard({ title, description, telemetry, meta, app, className 
 
       <div className="relative z-10 flex flex-col gap-5">
         <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-[0.68rem] tracking-[0.14em] uppercase text-[var(--muted)]">
+          <span className="font-mono text-[0.68rem] tracking-[0.14em] uppercase text-(--muted)">
             {telemetry}
           </span>
           {app ? <AppEmblem app={app} size={36} /> : <LoomaStar size={24} />}
         </div>
 
         <div className="space-y-2.5">
-          <h3 className="font-serif text-[1.75rem] leading-[1.1] tracking-[-0.01em] text-[var(--text)]">
+          <h3 className="font-serif text-[1.75rem] leading-[1.1] tracking-[-0.01em] text-(--text)">
             {title}
           </h3>
-          <p className="text-[0.94rem] leading-relaxed text-[var(--muted-strong)]">{description}</p>
+          <p className="text-[0.94rem] leading-relaxed text-(--muted-strong)">{description}</p>
         </div>
       </div>
 
       {meta && (
-        <div className="relative z-10 mt-6 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 font-mono text-[0.72rem] text-[var(--muted)]">
+        <div className="relative z-10 mt-6 flex items-center justify-between border-t border-(--border-subtle) pt-4 font-mono text-[0.72rem] text-(--muted)">
           <span>{meta}</span>
           <span
             aria-hidden="true"
-            className="text-[var(--ai-star)] transition-transform duration-300 group-hover:translate-x-0.5"
+            className="text-(--ai-star) transition-transform duration-300 group-hover:translate-x-0.5"
           >
             →
           </span>

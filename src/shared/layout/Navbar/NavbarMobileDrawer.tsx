@@ -26,7 +26,7 @@ export function NavbarMobileDrawer({ nav, onClose }: NavbarMobileDrawerProps) {
       <Link
         href="/#hero"
         onClick={onClose}
-        className="flex items-center justify-between rounded-[4px] border border-[rgba(255,244,224,0.28)] bg-[rgba(255,244,224,0.08)] px-3.5 py-2.5 text-[0.9rem] font-medium text-[var(--ai-star)]"
+        className="flex items-center justify-between rounded-[4px] border border-[rgba(255,244,224,0.28)] bg-[rgba(255,244,224,0.08)] px-3.5 py-2.5 text-[0.9rem] font-medium text-(--ai-star)"
       >
         <span className="inline-flex items-center gap-2">
           <Home size={14} aria-hidden="true" />
@@ -36,7 +36,7 @@ export function NavbarMobileDrawer({ nav, onClose }: NavbarMobileDrawerProps) {
       </Link>
 
       {/* 01 // Looma Apps */}
-      <p className="mt-4 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+      <p className="mt-4 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-(--muted)">
         {`01 // ${nav.apps.label}`}
       </p>
       <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
@@ -47,14 +47,14 @@ export function NavbarMobileDrawer({ nav, onClose }: NavbarMobileDrawerProps) {
               key={item.id}
               href={item.href ?? "/#hero"}
               onClick={onClose}
-              className="flex items-center gap-2.5 rounded-[4px] border border-[rgba(237,239,245,0.12)] bg-[#05060A]/90 px-3 py-2 text-[0.85rem] text-[var(--text)] hover:border-[rgba(255,244,224,0.25)]"
+              className="flex items-center gap-2.5 rounded-[4px] border border-[rgba(237,239,245,0.12)] bg-[#05060A]/90 px-3 py-2 text-[0.85rem] text-(--text) hover:border-[rgba(255,244,224,0.25)]"
             >
               {item.id === "pdf" ? (
                 <LoomaPdfLogo size={22} />
               ) : isOrbitApp ? (
                 <AppEmblem app={item.id as AppKey} size={22} />
               ) : (
-                <Monitor size={15} aria-hidden="true" className="text-[var(--ai-star)]" />
+                <Monitor size={15} aria-hidden="true" className="text-(--ai-star)" />
               )}
               <span>{item.label}</span>
             </Link>
@@ -63,7 +63,7 @@ export function NavbarMobileDrawer({ nav, onClose }: NavbarMobileDrawerProps) {
       </div>
 
       {/* 02 // Recursos */}
-      <p className="mt-4 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+      <p className="mt-4 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-(--muted)">
         {`02 // ${nav.resources.label}`}
       </p>
       <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
@@ -71,12 +71,12 @@ export function NavbarMobileDrawer({ nav, onClose }: NavbarMobileDrawerProps) {
           const Icon = ICON_MAP[item.id] ?? Sparkles;
           const inner = (
             <span className="flex w-full items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 text-[0.83rem] text-[var(--text)]">
-                <Icon size={14} aria-hidden="true" className="text-[var(--muted-strong)]" />
+              <span className="inline-flex items-center gap-2 text-[0.83rem] text-(--text)">
+                <Icon size={14} aria-hidden="true" className="text-(--muted-strong)" />
                 <span>{item.label}</span>
               </span>
               {(item.badge ?? item.meta) && (
-                <span className="font-mono text-[0.58rem] uppercase text-[var(--muted)]">
+                <span className="font-mono text-[0.58rem] uppercase text-(--muted)">
                   {item.badge ?? item.meta}
                 </span>
               )}
@@ -107,7 +107,7 @@ export function NavbarMobileDrawer({ nav, onClose }: NavbarMobileDrawerProps) {
         <Link
           href="/#faq"
           onClick={onClose}
-          className="flex items-center gap-2 rounded-[4px] border border-[rgba(237,239,245,0.12)] bg-[#05060A]/90 px-3 py-2.5 text-[0.85rem] text-[var(--text)]"
+          className="flex items-center gap-2 rounded-[4px] border border-[rgba(237,239,245,0.12)] bg-[#05060A]/90 px-3 py-2.5 text-[0.85rem] text-(--text)"
         >
           <LifeBuoy size={14} aria-hidden="true" className="text-[#22D3EE]" />
           <span>{nav.support.label}</span>
@@ -115,30 +115,30 @@ export function NavbarMobileDrawer({ nav, onClose }: NavbarMobileDrawerProps) {
         <Link
           href={nav.pricingHref}
           onClick={onClose}
-          className="flex items-center justify-between rounded-[4px] border border-[rgba(237,239,245,0.12)] bg-[#05060A]/90 px-3 py-2.5 text-[0.85rem] text-[var(--text)]"
+          className="flex items-center justify-between rounded-[4px] border border-[rgba(237,239,245,0.12)] bg-[#05060A]/90 px-3 py-2.5 text-[0.85rem] text-(--text)"
         >
           <span>{nav.pricingLabel}</span>
-          <ArrowUpRight size={14} aria-hidden="true" className="text-[var(--muted)]" />
+          <ArrowUpRight size={14} aria-hidden="true" className="text-(--muted)" />
         </Link>
       </div>
 
       {/* 05 // Studio Darkroom Summary */}
       <div className="mt-3 rounded-[4px] border border-[rgba(237,239,245,0.14)] bg-[#05060A]/90 p-3.5">
-        <p className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+        <p className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-(--muted)">
           {`05 // ${nav.studio.statusTag}`}
         </p>
-        <p className="mt-1 font-serif text-[1.1rem] text-[var(--text)]">{nav.studio.headline}</p>
-        <p className="mt-1 text-[0.75rem] leading-relaxed text-[var(--muted-strong)]">
+        <p className="mt-1 font-serif text-[1.1rem] text-(--text)">{nav.studio.headline}</p>
+        <p className="mt-1 text-[0.75rem] leading-relaxed text-(--muted-strong)">
           {nav.studio.description}
         </p>
-        <p className="mt-1.5 font-mono text-[0.6rem] text-[var(--ai-star-soft)]">
+        <p className="mt-1.5 font-mono text-[0.6rem] text-(--ai-star-soft)">
           {nav.studio.subscriptionNote}
         </p>
       </div>
 
       <div className="mt-3 flex flex-col gap-2.5 border-t border-[rgba(237,239,245,0.12)] pt-3">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+          <span className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-(--muted)">
             LANGUAGE / IDIOMA
           </span>
           <LanguageSwitcher compact />
@@ -147,14 +147,14 @@ export function NavbarMobileDrawer({ nav, onClose }: NavbarMobileDrawerProps) {
           <Link
             href="/login"
             onClick={onClose}
-            className="flex items-center justify-center rounded-[4px] border border-[rgba(237,239,245,0.18)] bg-[#0A0D14] px-3 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-[var(--text)]"
+            className="flex items-center justify-center rounded-[4px] border border-[rgba(237,239,245,0.18)] bg-[#0A0D14] px-3 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-(--text)"
           >
             {isSpanish ? "Iniciar sesión" : "Sign in"}
           </Link>
           <Link
             href="/signup"
             onClick={onClose}
-            className="flex items-center justify-center rounded-[4px] border border-[rgba(255,244,224,0.35)] bg-[rgba(255,244,224,0.08)] px-3 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-[var(--ai-star)]"
+            className="flex items-center justify-center rounded-[4px] border border-[rgba(255,244,224,0.35)] bg-[rgba(255,244,224,0.08)] px-3 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-(--ai-star)"
           >
             {isSpanish ? "Crear cuenta" : "Sign up"}
           </Link>
@@ -162,7 +162,7 @@ export function NavbarMobileDrawer({ nav, onClose }: NavbarMobileDrawerProps) {
         <Link
           href="/#hero"
           onClick={onClose}
-          className="flex w-full items-center justify-center gap-2 rounded-[4px] bg-[var(--ai-star)] px-4 py-2.5 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-[#05060A] transition-colors hover:bg-[#FFF9ED]"
+          className="flex w-full items-center justify-center gap-2 rounded-[4px] bg-(--ai-star) px-4 py-2.5 font-mono text-[0.72rem] font-semibold uppercase tracking-widest text-[#05060A] transition-colors hover:bg-[#FFF9ED]"
         >
           <span>{nav.primaryCta}</span>
           <ArrowUpRight size={14} aria-hidden="true" />

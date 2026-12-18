@@ -26,11 +26,11 @@ export type LuminousButtonProps = ButtonAsButton | ButtonAsLink;
 
 const VARIANT_CLASSES: Record<Variant, string> = {
   primary:
-    "text-[#05060A] bg-[var(--ai-star)] border border-[rgba(255,244,224,0.8)] shadow-[0_0_32px_-6px_rgba(255,244,224,0.45),inset_0_1px_0_rgba(255,255,255,0.65)] hover:bg-[#FFF8EB] hover:shadow-[0_0_42px_-4px_rgba(255,244,224,0.65)] active:scale-[0.985]",
+    "text-[#05060A] bg-(--ai-star) border border-[rgba(255,244,224,0.8)] shadow-[0_0_32px_-6px_rgba(255,244,224,0.45),inset_0_1px_0_rgba(255,255,255,0.65)] hover:bg-[#FFF8EB] hover:shadow-[0_0_42px_-4px_rgba(255,244,224,0.65)] active:scale-[0.985]",
   secondary:
-    "text-[var(--text)] liquid-glass border border-[var(--border-bright)] hover:border-[rgba(255,244,224,0.42)] hover:brightness-110 active:scale-[0.985]",
+    "text-(--text) liquid-glass border border-(--border-bright) hover:border-[rgba(255,244,224,0.42)] hover:brightness-110 active:scale-[0.985]",
   ghost:
-    "text-[var(--muted-strong)] border border-transparent hover:text-[var(--text)] hover:bg-[var(--surface)] active:scale-[0.985]",
+    "text-(--muted-strong) border border-transparent hover:text-(--text) hover:bg-(--surface) active:scale-[0.985]",
 };
 
 const SIZE_CLASSES: Record<Size, string> = {
@@ -49,7 +49,7 @@ export function LuminousButton({
 }: LuminousButtonProps) {
   const shared = cn(
     "inline-flex items-center justify-center rounded-full font-medium tracking-[-0.01em] whitespace-nowrap cursor-pointer select-none",
-    "transition-[background-color,border-color,box-shadow,transform,color] duration-[var(--duration-fast)] ease-[var(--ease-cosmic)]",
+    "transition-[background-color,border-color,box-shadow,transform,color] duration-(--duration-fast) ease-(--ease-cosmic)",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     className

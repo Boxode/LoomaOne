@@ -27,7 +27,7 @@ export function Footer({ content: contentOverride }: FooterProps) {
   const { content: localeContent, isSpanish } = useLocale();
   const content = contentOverride ?? localeContent;
   return (
-    <footer className="relative z-[var(--z-content)] border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] pb-10 pt-10 sm:pb-12 sm:pt-12">
+    <footer className="relative z-(--z-content) border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] pb-10 pt-10 sm:pb-12 sm:pt-12">
       {/* Orthogonal 72px architectural drafting grid backdrop */}
       <div
         aria-hidden="true"
@@ -43,14 +43,14 @@ export function Footer({ content: contentOverride }: FooterProps) {
         {/* Top Calibration Telemetry Bar */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-y border-[rgba(237,239,245,0.14)] bg-[#07080B]/90 px-3 py-2.5 sm:px-4">
           <div className="flex items-center gap-3 font-mono text-[0.64rem] uppercase tracking-[0.14em]">
-            <span className="inline-block h-2 w-2 bg-[var(--ai-star)]" aria-hidden="true" />
-            <span className="text-[var(--ai-star)]">
+            <span className="inline-block h-2 w-2 bg-(--ai-star)" aria-hidden="true" />
+            <span className="text-(--ai-star)">
               {isSpanish
                 ? "TERMINAL // LOOMA-01 · FIN DE PÁGINA"
                 : "TERMINAL // LOOMA-01 · END OF PAGE"}
             </span>
           </div>
-          <div className="flex items-center gap-3 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+          <div className="flex items-center gap-3 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-(--muted)">
             <LanguageSwitcher compact />
             <span className="hidden sm:inline">ORBIT_SYSTEMS</span>
             <span className="inline-flex items-center gap-1.5" aria-hidden="true">
@@ -68,7 +68,7 @@ export function Footer({ content: contentOverride }: FooterProps) {
             <div className="flex flex-col justify-between border-b border-[rgba(237,239,245,0.14)] p-6 sm:p-8 lg:col-span-5 lg:border-b-0 lg:border-r">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <LoomaOneLogo size={50} />
+                  <LoomaOneLogo size={36} />
                   <div className="inline-flex items-center gap-2 rounded-[3px] border border-[rgba(16,185,129,0.3)] bg-[rgba(16,185,129,0.08)] px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-[#6EE7B7]">
                     <span
                       className="hero-beacon h-1.5 w-1.5 rounded-full bg-[#10B981]"
@@ -78,11 +78,11 @@ export function Footer({ content: contentOverride }: FooterProps) {
                   </div>
                 </div>
 
-                <p className="mt-5 font-serif text-[1.75rem] leading-[1.06] tracking-[-0.02em] text-[var(--text)]">
+                <p className="mt-5 font-serif text-[1.75rem] leading-[1.06] tracking-[-0.02em] text-(--text)">
                   {content.brand.tagline}
                 </p>
 
-                <p className="mt-3 max-w-sm text-[0.88rem] leading-relaxed text-[var(--muted-strong)]">
+                <p className="mt-3 max-w-sm text-[0.88rem] leading-relaxed text-(--muted-strong)">
                   {content.footer.description}
                 </p>
               </div>
@@ -94,7 +94,7 @@ export function Footer({ content: contentOverride }: FooterProps) {
                     <Link
                       key={sig.id}
                       href={sig.href}
-                      className="inline-flex items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.12)] bg-[#05060A] px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-[var(--muted-strong)] transition-colors hover:border-[rgba(255,244,224,0.32)] hover:text-[var(--text)]"
+                      className="inline-flex items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.12)] bg-[#05060A] px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-(--muted-strong) transition-colors hover:border-[rgba(255,244,224,0.32)] hover:text-(--text)"
                     >
                       <span
                         className="h-1.5 w-1.5"
@@ -108,10 +108,10 @@ export function Footer({ content: contentOverride }: FooterProps) {
 
                 {/* Telemetry Status Block */}
                 <div className="rounded-[4px] border border-[rgba(237,239,245,0.12)] bg-[#05060A]/90 px-3.5 py-2.5 font-mono">
-                  <p className="text-[0.6rem] uppercase tracking-[0.14em] text-[var(--ai-star)]">
+                  <p className="text-[0.6rem] uppercase tracking-[0.14em] text-(--ai-star)">
                     {content.footer.telemetryStamp}
                   </p>
-                  <p className="mt-1 text-[0.68rem] tracking-[0.04em] text-[var(--muted)]">
+                  <p className="mt-1 text-[0.68rem] tracking-[0.04em] text-(--muted)">
                     {content.footer.statusText}
                   </p>
                 </div>
@@ -124,9 +124,7 @@ export function Footer({ content: contentOverride }: FooterProps) {
                 <div key={column.heading} className="flex flex-col justify-between p-6 sm:p-7">
                   <div>
                     <div className="flex items-center border-b border-[rgba(237,239,245,0.1)] pb-3 font-mono text-[0.61rem] uppercase tracking-[0.11em]">
-                      <h2 className="text-[var(--ai-star)]">
-                        {`0${colIdx + 1} // ${column.heading}`}
-                      </h2>
+                      <h2 className="text-(--ai-star)">{`0${colIdx + 1} // ${column.heading}`}</h2>
                     </div>
 
                     <ul className="mt-4 space-y-2.5">
@@ -144,7 +142,7 @@ export function Footer({ content: contentOverride }: FooterProps) {
                           <li key={link.label}>
                             <Link
                               href={link.href}
-                              className="group flex items-center justify-between gap-2 rounded-[3px] py-1 text-[0.86rem] text-[var(--muted-strong)] transition-colors duration-150 hover:text-[var(--ai-star)]"
+                              className="group flex items-center justify-between gap-2 rounded-[3px] py-1 text-[0.86rem] text-(--muted-strong) transition-colors duration-150 hover:text-(--ai-star)"
                             >
                               <span className="inline-flex items-center gap-2">
                                 {isAppRoute && (
@@ -168,7 +166,7 @@ export function Footer({ content: contentOverride }: FooterProps) {
                     </ul>
                   </div>
 
-                  <p className="mt-6 border-t border-[rgba(237,239,245,0.08)] pt-3 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+                  <p className="mt-6 border-t border-[rgba(237,239,245,0.08)] pt-3 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-(--muted)">
                     {`IDX_0${colIdx + 1}`}
                   </p>
                 </div>
@@ -178,15 +176,15 @@ export function Footer({ content: contentOverride }: FooterProps) {
 
           {/* Architectural Colophon & Legal Bar */}
           <div className="flex flex-col gap-4 border-t border-[rgba(237,239,245,0.14)] bg-[#05060A]/90 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-[0.66rem] text-[var(--muted)]">
-              <span className="text-[var(--muted-strong)]">{content.footer.copyright}</span>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-[0.66rem] text-(--muted)">
+              <span className="text-(--muted-strong)">{content.footer.copyright}</span>
               <span className="hidden text-[rgba(237,239,245,0.2)] sm:inline">{"/"}</span>
               <span>{content.footer.legalNote}</span>
             </div>
 
             <Link
               href="/#hero"
-              className="inline-flex w-fit items-center gap-2 rounded-[4px] border border-[rgba(237,239,245,0.16)] bg-[#080A0F] px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-[var(--muted-strong)] transition-colors hover:border-[rgba(255,244,224,0.35)] hover:text-[var(--ai-star)]"
+              className="inline-flex w-fit items-center gap-2 rounded-[4px] border border-[rgba(237,239,245,0.16)] bg-[#080A0F] px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-(--muted-strong) transition-colors hover:border-[rgba(255,244,224,0.35)] hover:text-(--ai-star)"
             >
               <span>{isSpanish ? "VOLVER AL INICIO" : "BACK TO TOP"}</span>
               <ArrowUp size={12} aria-hidden="true" />

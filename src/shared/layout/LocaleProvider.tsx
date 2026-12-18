@@ -54,7 +54,7 @@ function persistLocale(locale: Locale) {
   } catch {
     // Ignore storage quota / private mode errors.
   }
-  document.cookie = `${COOKIE_NAME}=${encodeURIComponent(locale)}; path=/; max-age=31536000; SameSite=Lax`;
+  document.cookie = `${COOKIE_NAME}=${encodeURIComponent(locale)}; path=/; max-age=31536000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
   document.documentElement.lang = locale;
 }
 

@@ -120,7 +120,7 @@ export function HeroStarfield({ weaving, onTierResolved }: HeroStarfieldProps) {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[var(--z-starfield)] overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-(--z-starfield) overflow-hidden"
     >
       {/* Volumetric cosmic horizon glow */}
       <div

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useId } from "react";
 import type { AppKey } from "@/features/landing/content";
 import { PUBLIC_ASSETS } from "@/shared/lib/assets";
@@ -53,7 +54,8 @@ const APP_LOGO_SRC: Record<AppKey, string> = {
 /** Official Looma app icon (Docs, Sheets, Slides). */
 export function AppEmblem({ app, size = 36, className }: AppEmblemProps) {
   return (
-    <img
+    <Image
+      unoptimized
       src={APP_LOGO_SRC[app]}
       alt=""
       width={size}
@@ -74,7 +76,8 @@ interface LoomaInstallerLogoProps {
 /** Exclusive icon for the Looma One desktop installer (/apps/desktop & installer console). */
 export function LoomaInstallerLogo({ size = 36, className }: LoomaInstallerLogoProps) {
   return (
-    <img
+    <Image
+      unoptimized
       src={PUBLIC_ASSETS.brand.launcher.loomaOneLogo}
       alt=""
       width={size}
@@ -90,7 +93,8 @@ export function LoomaInstallerLogo({ size = 36, className }: LoomaInstallerLogoP
 /** Official icon for Looma PDF. */
 export function LoomaPdfLogo({ size = 36, className }: LoomaInstallerLogoProps) {
   return (
-    <img
+    <Image
+      unoptimized
       src={PUBLIC_ASSETS.brand.apps.pdf}
       alt=""
       width={size}
@@ -110,10 +114,11 @@ interface LoomaOneLogoProps {
 }
 
 /** Looma One primary web brand lockup combining the official brand SVG emblem and wordmark. */
-export function LoomaOneLogo({ className, compact = false, size = 44 }: LoomaOneLogoProps) {
+export function LoomaOneLogo({ className, compact = false, size = 32 }: LoomaOneLogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2 select-none leading-none", className)}>
-      <img
+      <Image
+        unoptimized
         src={PUBLIC_ASSETS.brand.web.loomaOneBrandLogo}
         alt=""
         width={size}
@@ -125,8 +130,8 @@ export function LoomaOneLogo({ className, compact = false, size = 44 }: LoomaOne
       />
       {!compact && (
         <span className="inline-flex translate-y-[2px] items-baseline gap-1.5 leading-none tracking-tight">
-          <span className="font-serif text-[1.45rem] leading-none text-[var(--text)]">Looma</span>{" "}
-          <span className="font-mono text-[0.76rem] leading-none uppercase tracking-[0.18em] text-[var(--ai-star)]">
+          <span className="font-serif text-[1.45rem] leading-none text-(--text)">Looma</span>{" "}
+          <span className="font-mono text-[0.76rem] leading-none uppercase tracking-[0.18em] text-(--ai-star)">
             One
           </span>
         </span>
