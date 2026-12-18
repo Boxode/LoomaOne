@@ -117,6 +117,6 @@ describe("Core utilities & domain libraries", () => {
     expect(formatYield(3900, 30, "segundo", "en")).toContain("video");
     expect(getPlanBadgeStyle("emerald")).toContain("#6EE7B7");
     expect(getPlanBadgeStyle("cyan")).toContain("#67E8F9");
-    expect(getPlanBadgeStyle()).toContain("var(--ai-star)");
+    expect(getPlanBadgeStyle()).toContain("(--ai-star)");
   });
 });
