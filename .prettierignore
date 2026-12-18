@@ -12,3 +12,6 @@ wrangler.jsonc
 README.md
 .open-next/
 .wrangler/
+
+# Generated favicon pack (third-party generator output)
+public/favicon/
