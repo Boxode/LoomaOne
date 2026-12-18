@@ -10,3 +10,5 @@ public/assets/
 *.min.css
 wrangler.jsonc
 README.md
+.open-next/
+.wrangler/

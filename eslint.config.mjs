@@ -9,7 +9,16 @@ const eslintConfig = defineConfig([
   // Disable ESLint stylistic rules that conflict with Prettier.
   prettierConfig,
   // Override default ignores of eslint-config-next.
-  globalIgnores([".next/**", "out/**", "build/**", "coverage/**", "public/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    ".open-next/**",
+    ".wrangler/**",
+    "out/**",
+    "build/**",
+    "coverage/**",
+    "public/**",
+    "next-env.d.ts",
+  ]),
 ]);
 
 export default eslintConfig;

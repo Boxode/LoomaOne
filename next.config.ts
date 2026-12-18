@@ -1,17 +1,23 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV !== "production";
+
+// 'unsafe-eval' is only required by React/Next dev tooling; never ship it to production.
+const SCRIPT_SRC = ["'self'", "'unsafe-inline'", ...(isDev ? ["'unsafe-eval'"] : [])].join(" ");
+
+// Browser-side connections only. LLM providers are called server-side from /api/weave.
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  `script-src ${SCRIPT_SRC}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://cdn.getlooma.one",
   "font-src 'self' data:",
-  "connect-src 'self' https://cdn.getlooma.one https://*.supabase.co https://generativelanguage.googleapis.com https://api.openai.com https://api.groq.com",
+  "connect-src 'self' https://cdn.getlooma.one https://*.supabase.co",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  "upgrade-insecure-requests",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const SECURITY_HEADERS = [
