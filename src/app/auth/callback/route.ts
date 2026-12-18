@@ -1,14 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseServerClient } from "@/features/auth/lib/supabase-server";
-
-/**
- * Prevents open-redirect attacks by ensuring the redirect target is a safe relative path.
- */
-function sanitizeNextPath(nextParam: string | null): string {
-  if (!nextParam) return "/pricing";
-  if (!nextParam.startsWith("/") || nextParam.startsWith("//")) return "/pricing";
-  return nextParam;
-}
+import { sanitizeInternalPath } from "@/shared/lib/security";
 
 /**
  * GET /auth/callback
@@ -18,9 +10,9 @@ function sanitizeNextPath(nextParam: string | null): string {
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const nextPath = sanitizeNextPath(searchParams.get("next"));
+  const nextPath = sanitizeInternalPath(searchParams.get("next"), "/pricing");
 
-  if (!code) {
+  if (!code || code.length > 2048) {
     return NextResponse.redirect(`${origin}/login?error=missing_code`);
   }
 
