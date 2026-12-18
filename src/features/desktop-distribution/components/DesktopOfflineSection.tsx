@@ -11,7 +11,8 @@ import {
 import { useLocale } from "@/shared/layout/LocaleProvider";
 import { LoomaInstallerLogo } from "@/shared/ui";
 import { CapsuleLandingFrame } from "@/shared/layout/CapsuleLandingFrame";
-import { DesktopDownloadHub, DesktopStandaloneTable } from "./DesktopDownloadHub";
+import { DesktopDownloadHub } from "./DesktopDownloadHub";
+import { DesktopStandaloneTable } from "./DesktopStandaloneTable";
 
 interface DesktopOfflineSectionProps {
   content: DesktopContent;
@@ -41,7 +42,7 @@ export function DesktopOfflineSection({ content }: DesktopOfflineSectionProps) {
     <section
       id="escritorio"
       aria-labelledby="desktop-heading"
-      className="relative z-[var(--z-content)] border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
+      className="relative z-(--z-content) border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
     >
       {/* Subtle architectural drafting grid backdrop */}
       <div
@@ -62,7 +63,7 @@ export function DesktopOfflineSection({ content }: DesktopOfflineSectionProps) {
             <span className="inline-block h-2 w-2 bg-[#22D3EE]" aria-hidden="true" />
             <span className="text-[#22D3EE]">{content.telemetry}</span>
           </div>
-          <div className="flex items-center gap-3 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+          <div className="flex items-center gap-3 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-(--muted)">
             <span>
               {isSpanish ? "RUNTIME_NATIVO // 100% LOCAL" : "NATIVE_RUNTIME // 100% LOCAL"}
             </span>
@@ -70,7 +71,7 @@ export function DesktopOfflineSection({ content }: DesktopOfflineSectionProps) {
               aria-hidden="true"
               className="hidden h-3 w-px bg-[rgba(237,239,245,0.16)] sm:inline-block"
             />
-            <span className="hidden text-[var(--muted-strong)] sm:inline">
+            <span className="hidden text-(--muted-strong) sm:inline">
               {isSpanish ? "SIN DEPENDENCIA CLOUD" : "NO CLOUD DEPENDENCY"}
             </span>
           </div>
@@ -81,16 +82,16 @@ export function DesktopOfflineSection({ content }: DesktopOfflineSectionProps) {
           {/* Left Copy & Mechanical Download Console */}
           <div className="flex flex-col justify-between gap-6 lg:col-span-5">
             <div>
-              <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--muted)]">
+              <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-(--muted)">
                 {isSpanish ? "ESCRITORIO // OFFLINE FIRST" : "DESKTOP // OFFLINE FIRST"}
               </p>
               <h2
                 id="desktop-heading"
-                className="mt-3 font-serif text-[2.45rem] leading-[0.98] tracking-[-0.025em] text-[var(--text)] sm:text-[3.35rem]"
+                className="mt-3 font-serif text-[2.45rem] leading-[0.98] tracking-tight text-(--text) sm:text-[3.35rem]"
               >
                 {content.heading}
               </h2>
-              <p className="mt-4 text-[0.98rem] leading-relaxed text-[var(--muted-strong)]">
+              <p className="mt-4 text-[0.98rem] leading-relaxed text-(--muted-strong)">
                 {content.subheadline}
               </p>
             </div>
@@ -111,14 +112,14 @@ export function DesktopOfflineSection({ content }: DesktopOfflineSectionProps) {
             <div
               id="escritorio-capsule"
               data-landed="false"
-              className="flex flex-1 flex-col -translate-y-8 scale-[0.96] opacity-70 transition-all duration-1000 ease-[var(--ease-cosmic)] data-[landed=true]:translate-y-0 data-[landed=true]:scale-100 data-[landed=true]:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:opacity-100"
+              className="flex flex-1 flex-col -translate-y-8 scale-[0.96] opacity-70 transition-all duration-1000 ease-(--ease-cosmic) data-[landed=true]:translate-y-0 data-[landed=true]:scale-100 data-[landed=true]:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:opacity-100"
             >
               <div className="flex flex-1 flex-col overflow-hidden rounded-[6px] border border-[rgba(237,239,245,0.2)] bg-[#080A0F]/95 shadow-[0_36px_90px_-24px_rgba(0,0,0,0.95)]">
                 {/* Precision Windows Instrument Title Bar */}
                 <div className="flex items-center justify-between border-b border-[rgba(237,239,245,0.14)] bg-[#0B0E14] px-4 py-3">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <LoomaInstallerLogo size={18} />
-                    <span className="truncate font-mono text-[0.7rem] text-[var(--text)]">
+                    <span className="truncate font-mono text-[0.7rem] text-(--text)">
                       {content.windowTitle}
                     </span>
                   </div>
@@ -136,8 +137,8 @@ export function DesktopOfflineSection({ content }: DesktopOfflineSectionProps) {
 
                 {/* Docked Capsule Status Telemetry Strip */}
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(237,239,245,0.12)] bg-[#07090E] px-4 py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.12em]">
-                  <span className="inline-flex items-center gap-2 text-[var(--ai-star)]">
-                    <span className="h-1.5 w-1.5 bg-[var(--ai-star)]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2 text-(--ai-star)">
+                    <span className="h-1.5 w-1.5 bg-(--ai-star)" aria-hidden="true" />
                     <span>{content.capsuleStatus}</span>
                   </span>
                   <span className="text-[#10B981]">
@@ -172,17 +173,17 @@ export function DesktopOfflineSection({ content }: DesktopOfflineSectionProps) {
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[var(--muted)] tabular-nums">
+                            <span className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-(--muted) tabular-nums">
                               {isSpanish ? `0${idx + 1} // MÓDULO` : `0${idx + 1} // MODULE`}
                             </span>
-                            <span className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-[rgba(255,244,224,0.22)] bg-[#0D1018] text-[var(--ai-star)]">
+                            <span className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-[rgba(255,244,224,0.22)] bg-[#0D1018] text-(--ai-star)">
                               <Icon size={15} aria-hidden="true" />
                             </span>
                           </div>
-                          <h3 className="mt-4 text-[1rem] font-medium text-[var(--text)]">
+                          <h3 className="mt-4 text-[1rem] font-medium text-(--text)">
                             {feat.title}
                           </h3>
-                          <p className="mt-2 text-[0.82rem] leading-relaxed text-[var(--muted-strong)]">
+                          <p className="mt-2 text-[0.82rem] leading-relaxed text-(--muted-strong)">
                             {feat.detail}
                           </p>
                         </div>
@@ -192,13 +193,13 @@ export function DesktopOfflineSection({ content }: DesktopOfflineSectionProps) {
                 </div>
 
                 {/* Window Footer Telemetry Strip */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(237,239,245,0.12)] bg-[#06070B] px-4 py-3 font-mono text-[0.62rem] text-[var(--muted)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(237,239,245,0.12)] bg-[#06070B] px-4 py-3 font-mono text-[0.62rem] text-(--muted)">
                   <span>
                     {isSpanish
                       ? "ARCHIVO_LOCAL: Proyecto_Local.looma"
                       : "LOCAL_FILE: Local_Project.looma"}
                   </span>
-                  <span className="uppercase tracking-[0.12em] text-[var(--muted-strong)]">
+                  <span className="uppercase tracking-[0.12em] text-(--muted-strong)">
                     {isSpanish ? "RECONCILIACIÓN EN COLA · LISTA" : "QUEUED RECONCILIATION · READY"}
                   </span>
                 </div>
@@ -208,7 +209,7 @@ export function DesktopOfflineSection({ content }: DesktopOfflineSectionProps) {
         </div>
 
         {/* Full-Width Standalone App Installers Table (spans all 12 columns cleanly, no dropdown) */}
-        <div className="mt-10">
+        <div className="mt-10 hidden md:block">
           <DesktopStandaloneTable
             catalog={catalog}
             copy={content.downloadHub}

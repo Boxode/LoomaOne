@@ -1,4 +1,5 @@
-export { DesktopDownloadHub, DesktopStandaloneTable } from "./components/DesktopDownloadHub";
+export { DesktopDownloadHub } from "./components/DesktopDownloadHub";
+export { DesktopStandaloneTable } from "./components/DesktopStandaloneTable";
 export { DesktopOfflineSection } from "./components/DesktopOfflineSection";
 export {
   detectClientPlatform,
