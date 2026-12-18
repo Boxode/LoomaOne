@@ -31,7 +31,7 @@ export function Hero({ hero }: HeroProps) {
   const headerSlot = (
     <div className="w-full">
       {/* Top Architectural Open-Source Coordinate Strip */}
-      <div className="mb-10 hidden flex-wrap items-center justify-between gap-3 border-y border-[rgba(237,239,245,0.14)] bg-[#07080B]/70 px-3 py-2.5 text-left backdrop-blur-sm md:inline-flex">
+      <div className="mb-10 hidden w-full flex-wrap items-center justify-between gap-3 border-y border-[rgba(237,239,245,0.14)] bg-[#07080B]/70 px-4 py-2.5 text-left backdrop-blur-sm md:flex">
         <div className="flex min-w-0 items-center gap-3">
           <span className="inline-flex shrink-0 items-center gap-2 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#6EE7B7]">
             <span aria-hidden="true" className="hero-beacon h-2 w-2 bg-[#10B981]" />
