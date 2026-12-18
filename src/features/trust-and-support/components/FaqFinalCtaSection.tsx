@@ -18,7 +18,7 @@ export function FaqFinalCtaSection({ content }: FaqFinalCtaSectionProps) {
       <section
         id="faq"
         aria-labelledby="faq-heading"
-        className="relative z-[var(--z-content)] border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
+        className="relative z-(--z-content) border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
       >
         <div
           aria-hidden="true"
@@ -34,10 +34,10 @@ export function FaqFinalCtaSection({ content }: FaqFinalCtaSectionProps) {
           {/* Top Coordinate Telemetry Strip */}
           <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-y border-[rgba(237,239,245,0.14)] bg-[#07080B]/85 px-3 py-2.5 sm:px-4">
             <div className="flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.14em]">
-              <span className="inline-block h-2 w-2 bg-[var(--ai-star)]" aria-hidden="true" />
-              <span className="text-[var(--ai-star)]">{content.telemetry}</span>
+              <span className="inline-block h-2 w-2 bg-(--ai-star)" aria-hidden="true" />
+              <span className="text-(--ai-star)">{content.telemetry}</span>
             </div>
-            <div className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+            <div className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-(--muted)">
               {`ÍNDICE TÉCNICO // ${content.items.length} ENTRADAS`}
             </div>
           </div>
@@ -45,16 +45,16 @@ export function FaqFinalCtaSection({ content }: FaqFinalCtaSectionProps) {
           {/* Editorial 2-Column Split: Title Rail + Single Ruled Ledger */}
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
-              <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--muted)]">
+              <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-(--muted)">
                 {"ESPECIFICACIONES // FAQ"}
               </p>
               <h2
                 id="faq-heading"
-                className="mt-3 font-serif text-[2.4rem] leading-[0.98] tracking-[-0.025em] text-[var(--text)] sm:text-[3.35rem]"
+                className="mt-3 font-serif text-[2.4rem] leading-[0.98] tracking-tight text-(--text) sm:text-[3.35rem]"
               >
                 {content.heading}
               </h2>
-              <p className="mt-4 max-w-[44ch] text-sm leading-relaxed text-[var(--muted-strong)]">
+              <p className="mt-4 max-w-[44ch] text-sm leading-relaxed text-(--muted-strong)">
                 Privacidad, créditos compartidos entre aplicaciones, compatibilidad de archivos y
                 funcionamiento sin conexión en Windows.
               </p>
@@ -64,9 +64,9 @@ export function FaqFinalCtaSection({ content }: FaqFinalCtaSectionProps) {
               <div className="divide-y divide-[rgba(237,239,245,0.12)]">
                 {content.items.map((item, idx) => (
                   <details key={item.id} className="group" name="looma-faq" open={idx === 0}>
-                    <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-[0.96rem] font-medium text-[var(--text)] transition-colors hover:bg-[#0E1118] sm:px-6 [&::-webkit-details-marker]:hidden">
+                    <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-[0.96rem] font-medium text-(--text) transition-colors hover:bg-[#0E1118] sm:px-6 [&::-webkit-details-marker]:hidden">
                       <span className="flex items-baseline gap-3.5">
-                        <span className="shrink-0 font-mono text-[0.64rem] text-[var(--ai-star)] tabular-nums">
+                        <span className="shrink-0 font-mono text-[0.64rem] text-(--ai-star) tabular-nums">
                           {`0${idx + 1}`}
                         </span>
                         <span>{item.question}</span>
@@ -74,10 +74,10 @@ export function FaqFinalCtaSection({ content }: FaqFinalCtaSectionProps) {
                       <ChevronDown
                         size={16}
                         aria-hidden="true"
-                        className="shrink-0 text-[var(--ai-star)] transition-transform duration-300 group-open:rotate-180"
+                        className="shrink-0 text-(--ai-star) transition-transform duration-300 group-open:rotate-180"
                       />
                     </summary>
-                    <div className="border-t border-[rgba(237,239,245,0.08)] bg-[#06070B] px-5 pb-5 pt-3.5 pl-12 text-sm leading-relaxed text-[var(--muted-strong)] sm:px-6 sm:pl-14">
+                    <div className="border-t border-[rgba(237,239,245,0.08)] bg-[#06070B] px-5 pb-5 pt-3.5 pl-12 text-sm leading-relaxed text-(--muted-strong) sm:px-6 sm:pl-14">
                       {item.answer}
                     </div>
                   </details>
@@ -85,15 +85,12 @@ export function FaqFinalCtaSection({ content }: FaqFinalCtaSectionProps) {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(237,239,245,0.14)] bg-[#06070B] px-5 py-3.5 font-mono text-[0.64rem] uppercase tracking-[0.11em] sm:px-6">
-                <Link
-                  href="/faq"
-                  className="text-[var(--ai-star)] transition-colors hover:underline"
-                >
+                <Link href="/faq" className="text-(--ai-star) transition-colors hover:underline">
                   {"VER TODAS LAS PREGUNTAS FRECUENTES →"}
                 </Link>
                 <Link
                   href="/contact"
-                  className="text-[var(--muted-strong)] transition-colors hover:text-[var(--text)]"
+                  className="text-(--muted-strong) transition-colors hover:text-(--text)"
                 >
                   {"CONTACTO EN DISCORD →"}
                 </Link>
@@ -107,7 +104,7 @@ export function FaqFinalCtaSection({ content }: FaqFinalCtaSectionProps) {
       <section
         id="cta-final"
         aria-labelledby="final-cta-heading"
-        className="relative z-[var(--z-content)] overflow-hidden border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
+        className="relative z-(--z-content) overflow-hidden border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
       >
         <div
           aria-hidden="true"
@@ -123,10 +120,10 @@ export function FaqFinalCtaSection({ content }: FaqFinalCtaSectionProps) {
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-y border-[rgba(237,239,245,0.14)] bg-[#07080B]/85 px-3 py-2.5 sm:px-4">
             <div className="flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.14em]">
-              <span className="inline-block h-2 w-2 bg-[var(--ai-star)]" aria-hidden="true" />
-              <span className="text-[var(--ai-star)]">{content.finalCta.telemetry}</span>
+              <span className="inline-block h-2 w-2 bg-(--ai-star)" aria-hidden="true" />
+              <span className="text-(--ai-star)">{content.finalCta.telemetry}</span>
             </div>
-            <span className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+            <span className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-(--muted)">
               {"INICIO_SESIÓN // WEB + ESCRITORIO"}
             </span>
           </div>
@@ -143,18 +140,18 @@ export function FaqFinalCtaSection({ content }: FaqFinalCtaSectionProps) {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#hero"
-                className="inline-flex h-10 items-center gap-2 rounded-[3px] border border-[rgba(237,239,245,0.2)] bg-[#080A0F] px-4 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-[var(--text)] transition-colors hover:border-[var(--ai-star)] hover:text-[var(--ai-star)]"
+                className="inline-flex h-10 items-center gap-2 rounded-[3px] border border-[rgba(237,239,245,0.2)] bg-[#080A0F] px-4 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-(--text) transition-colors hover:border-(--ai-star) hover:text-(--ai-star)"
               >
                 <span>{content.finalCta.primaryCta}</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
               <a
                 href="#escritorio"
-                className="inline-flex h-10 items-center gap-2 rounded-[3px] border border-[rgba(237,239,245,0.2)] bg-[#0B0E14] px-4 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-[var(--text)] transition-colors hover:border-[var(--ai-star)]"
+                className="inline-flex h-10 items-center gap-2 rounded-[3px] border border-[rgba(237,239,245,0.2)] bg-[#0B0E14] px-4 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-(--text) transition-colors hover:border-(--ai-star)"
               >
                 <MonitorDown size={14} aria-hidden="true" />
                 <span>{content.finalCta.secondaryCta}</span>
-                <span className="text-[var(--ai-star)]">{content.finalCta.versionTag}</span>
+                <span className="text-(--ai-star)">{content.finalCta.versionTag}</span>
               </a>
             </div>
           </div>

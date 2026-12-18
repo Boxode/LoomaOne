@@ -47,8 +47,8 @@ export function FaqDirectoryClient() {
                 className={cn(
                   "cursor-pointer rounded-[4px] border px-3 py-1.5 font-mono text-[0.66rem] uppercase tracking-[0.09em] transition-colors duration-150",
                   isSelected
-                    ? "border-[var(--ai-star)] bg-[var(--ai-star)] font-semibold text-[#05060A]"
-                    : "border-[rgba(237,239,245,0.12)] bg-[#05060A] text-[var(--muted-strong)] hover:border-[rgba(255,244,224,0.3)] hover:text-[var(--text)]"
+                    ? "border-(--ai-star) bg-(--ai-star) font-semibold text-[#05060A]"
+                    : "border-[rgba(237,239,245,0.12)] bg-[#05060A] text-(--muted-strong) hover:border-[rgba(255,244,224,0.3)] hover:text-(--text)"
                 )}
               >
                 {category.label}
@@ -57,7 +57,7 @@ export function FaqDirectoryClient() {
           })}
         </div>
 
-        <span className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+        <span className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-(--muted)">
           {`${isSpanish ? "MOSTRANDO" : "SHOWING"} // ${String(visibleEntries.length).padStart(2, "0")}`}
         </span>
       </div>
@@ -69,19 +69,19 @@ export function FaqDirectoryClient() {
             <details key={item.id} className="group" open={idx === 0}>
               <summary className="flex cursor-pointer list-none items-start justify-between gap-4 px-5 py-5 transition-colors hover:bg-[rgba(255,255,255,0.02)] sm:px-7 [&::-webkit-details-marker]:hidden">
                 <div className="flex items-baseline gap-3.5 sm:gap-5">
-                  <span className="shrink-0 font-mono text-[0.7rem] text-[var(--ai-star)]">
+                  <span className="shrink-0 font-mono text-[0.7rem] text-(--ai-star)">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <span className="mb-1.5 inline-block font-mono text-[0.58rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+                    <span className="mb-1.5 inline-block font-mono text-[0.58rem] uppercase tracking-[0.14em] text-(--muted)">
                       {item.categoryLabel}
                     </span>
-                    <p className="text-[1.02rem] font-medium leading-snug tracking-[-0.01em] text-[var(--text)] sm:text-[1.08rem]">
+                    <p className="text-[1.02rem] font-medium leading-snug tracking-[-0.01em] text-(--text) sm:text-[1.08rem]">
                       {item.question}
                     </p>
                   </div>
                 </div>
-                <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] border border-[rgba(237,239,245,0.16)] bg-[#05060A] text-[var(--muted-strong)] transition-colors group-open:border-[var(--ai-star)] group-open:text-[var(--ai-star)]">
+                <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] border border-[rgba(237,239,245,0.16)] bg-[#05060A] text-(--muted-strong) transition-colors group-open:border-(--ai-star) group-open:text-(--ai-star)">
                   <ChevronDown
                     size={14}
                     aria-hidden="true"
@@ -89,7 +89,7 @@ export function FaqDirectoryClient() {
                   />
                 </span>
               </summary>
-              <div className="border-t border-[rgba(237,239,245,0.08)] bg-[#05060A]/65 px-5 py-4 pl-12 text-[0.94rem] leading-relaxed text-[var(--muted-strong)] sm:px-7 sm:pl-16">
+              <div className="border-t border-[rgba(237,239,245,0.08)] bg-[#05060A]/65 px-5 py-4 pl-12 text-[0.94rem] leading-relaxed text-(--muted-strong) sm:px-7 sm:pl-16">
                 {item.answer}
               </div>
             </details>
@@ -100,13 +100,13 @@ export function FaqDirectoryClient() {
       {/* Direct Escalation Strip to Discord Contact */}
       <div className="flex flex-col items-start justify-between gap-4 rounded-[6px] border border-[rgba(237,239,245,0.16)] bg-[#080A0F]/95 p-6 sm:flex-row sm:items-center">
         <div>
-          <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--ai-star)]">
+          <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-(--ai-star)">
             {isSpanish ? "SOPORTE DIRECTO // SIN FORMULARIOS" : "DIRECT SUPPORT // ZERO FORMS"}
           </p>
-          <p className="mt-1.5 font-serif text-[1.45rem] leading-tight text-[var(--text)]">
+          <p className="mt-1.5 font-serif text-[1.45rem] leading-tight text-(--text)">
             {isSpanish ? "¿No encontraste tu respuesta aquí?" : "Didn't find your answer here?"}
           </p>
-          <p className="mt-1 text-[0.86rem] text-[var(--muted-strong)]">
+          <p className="mt-1 text-[0.86rem] text-(--muted-strong)">
             {isSpanish
               ? "Escríbenos directamente en nuestro servidor de Discord y abre hilo con el equipo."
               : "Message us directly on our official Discord server and open a thread with the team."}
@@ -115,7 +115,7 @@ export function FaqDirectoryClient() {
 
         <Link
           href="/contact"
-          className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-[var(--ai-star)] px-4 py-2.5 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-[#05060A] transition-colors hover:bg-[#FFF9ED]"
+          className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-(--ai-star) px-4 py-2.5 font-mono text-[0.7rem] font-semibold uppercase tracking-widest text-[#05060A] transition-colors hover:bg-[#FFF9ED]"
         >
           <span>{isSpanish ? "CONTACTAR EN DISCORD" : "CONTACT ON DISCORD"}</span>
           <ArrowUpRight size={14} aria-hidden="true" />

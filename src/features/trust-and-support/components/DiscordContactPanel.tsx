@@ -83,10 +83,10 @@ export function DiscordContactPanel() {
                 </span>
               </div>
 
-              <h2 className="mt-5 font-serif text-[2rem] leading-[1.04] tracking-[-0.02em] text-[var(--text)] sm:text-[2.6rem]">
+              <h2 className="mt-5 font-serif text-[2rem] leading-[1.04] tracking-[-0.02em] text-(--text) sm:text-[2.6rem]">
                 {discord.headline}
               </h2>
-              <p className="mt-3 max-w-[54ch] text-[0.95rem] leading-relaxed text-[var(--muted-strong)]">
+              <p className="mt-3 max-w-[54ch] text-[0.95rem] leading-relaxed text-(--muted-strong)">
                 {discord.subheadline}
               </p>
             </div>
@@ -96,7 +96,7 @@ export function DiscordContactPanel() {
                 href={discord.inviteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-[4px] bg-[#5865F2] px-5 py-3 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-white transition-all hover:bg-[#6A75F7] hover:shadow-[0_0_28px_-4px_rgba(88,101,242,0.65)]"
+                className="inline-flex items-center gap-2.5 rounded-[4px] bg-[#5865F2] px-5 py-3 font-mono text-[0.74rem] font-semibold uppercase tracking-widest text-white transition-all hover:bg-[#6A75F7] hover:shadow-[0_0_28px_-4px_rgba(88,101,242,0.65)]"
               >
                 <DiscordMark />
                 <span>{isSpanish ? "ENTRAR AL DISCORD OFICIAL" : "JOIN OFFICIAL DISCORD"}</span>
@@ -106,7 +106,7 @@ export function DiscordContactPanel() {
               <button
                 type="button"
                 onClick={handleCopyInvite}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-[4px] border border-[rgba(237,239,245,0.2)] bg-[#05060A] px-4 py-3 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-[var(--text)] transition-colors hover:border-[rgba(255,244,224,0.4)] hover:text-[var(--ai-star)]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-[4px] border border-[rgba(237,239,245,0.2)] bg-[#05060A] px-4 py-3 font-mono text-[0.7rem] uppercase tracking-widest text-(--text) transition-colors hover:border-[rgba(255,244,224,0.4)] hover:text-(--ai-star)"
               >
                 {copied ? (
                   <Check size={14} aria-hidden="true" className="text-[#10B981]" />
@@ -122,15 +122,15 @@ export function DiscordContactPanel() {
 
           {/* Right Workflow Rail */}
           <div className="divide-y divide-[rgba(237,239,245,0.1)] border-t border-[rgba(237,239,245,0.14)] bg-[#05060A]/85 lg:col-span-5 lg:border-l lg:border-t-0">
-            <div className="px-6 py-3.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+            <div className="px-6 py-3.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-(--muted)">
               {isSpanish ? "FLUJO DIRECTO // SIN FORMULARIOS" : "DIRECT FLOW // ZERO FORMS"}
             </div>
             {discord.workflowSteps.map((step) => (
               <div key={step.step} className="flex items-start gap-4 px-6 py-4">
                 <span className="mt-0.5 font-mono text-[0.72rem] text-[#A5B4FC]">{step.step}</span>
                 <div>
-                  <p className="text-[0.94rem] font-medium text-[var(--text)]">{step.title}</p>
-                  <p className="mt-1 text-[0.82rem] leading-relaxed text-[var(--muted-strong)]">
+                  <p className="text-[0.94rem] font-medium text-(--text)">{step.title}</p>
+                  <p className="mt-1 text-[0.82rem] leading-relaxed text-(--muted-strong)">
                     {step.detail}
                   </p>
                 </div>
@@ -142,7 +142,7 @@ export function DiscordContactPanel() {
 
       {/* Ruled Discord Channels Directory */}
       <div>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[0.64rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[0.64rem] uppercase tracking-[0.14em] text-(--muted)">
           <span>
             {isSpanish ? "DIRECTORIO DE CANALES DISPONIBLES" : "AVAILABLE CHANNELS DIRECTORY"}
           </span>
@@ -169,17 +169,17 @@ export function DiscordContactPanel() {
                   <ArrowUpRight
                     size={13}
                     aria-hidden="true"
-                    className="text-[var(--muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ai-star)]"
+                    className="text-(--muted) transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--ai-star)"
                   />
                 </div>
-                <p className="mt-3 font-mono text-[1.02rem] font-semibold text-[var(--text)] group-hover:text-[var(--ai-star)]">
+                <p className="mt-3 font-mono text-[1.02rem] font-semibold text-(--text) group-hover:text-(--ai-star)">
                   {channel.name}
                 </p>
-                <p className="mt-2 text-[0.86rem] leading-relaxed text-[var(--muted-strong)]">
+                <p className="mt-2 text-[0.86rem] leading-relaxed text-(--muted-strong)">
                   {channel.description}
                 </p>
               </div>
-              <p className="mt-4 border-t border-[rgba(237,239,245,0.08)] pt-3 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-[var(--muted)]">
+              <p className="mt-4 border-t border-[rgba(237,239,245,0.08)] pt-3 font-mono text-[0.62rem] uppercase tracking-widest text-(--muted)">
                 {channel.sla}
               </p>
             </a>

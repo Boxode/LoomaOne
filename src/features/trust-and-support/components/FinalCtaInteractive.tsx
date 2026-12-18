@@ -167,7 +167,7 @@ export function FinalCtaInteractive({
           />
         </svg>
 
-        <div className="relative z-10 -mt-[2px] flex items-center justify-center">
+        <div className="relative z-10 -mt-0.5 flex items-center justify-center">
           <span
             aria-hidden="true"
             className="final-cta-halo pointer-events-none absolute inset-0 rounded-[5px] border border-[rgba(255,244,224,0.75)] shadow-[0_0_24px_rgba(255,244,224,0.65)] opacity-0"
@@ -178,8 +178,8 @@ export function FinalCtaInteractive({
             aria-pressed={boosted}
             aria-label={rewindLabel}
             className={cn(
-              "final-cta-hub relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-[4px] border border-[rgba(255,244,224,0.42)] bg-[#080A0F] transition-colors duration-300",
-              boosted && "border-[var(--ai-star)]"
+              "final-cta-hub relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-sm border border-[rgba(255,244,224,0.42)] bg-[#080A0F] transition-colors duration-300",
+              boosted && "border-ai-star"
             )}
           >
             <span className="final-cta-star inline-flex items-center justify-center">
@@ -191,25 +191,25 @@ export function FinalCtaInteractive({
 
       <h2
         id="final-cta-heading"
-        className="mt-7 max-w-3xl font-serif text-[2.65rem] leading-[0.98] tracking-[-0.025em] text-[var(--text)] sm:text-[4.25rem]"
+        className="mt-7 max-w-3xl font-serif text-[2.65rem] leading-[0.98] tracking-tight text-text sm:text-[4.25rem]"
       >
         {headline}
       </h2>
-      <p className="mt-4 max-w-xl text-[0.98rem] leading-relaxed text-[var(--muted-strong)] sm:text-[1.05rem]">
+      <p className="mt-4 max-w-xl text-[0.98rem] leading-relaxed text-(--muted-strong) sm:text-[1.05rem]">
         {subheadline}
       </p>
 
       {/* Architectural Command Console matching Hero */}
       <form
         onSubmit={handleFinalSubmit}
-        className="mt-8 flex w-full max-w-2xl flex-col gap-2 rounded-[4px] border border-[rgba(255,244,224,0.28)] bg-[#080A0F]/95 p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] sm:flex-row sm:items-center sm:pl-4"
+        className="mt-8 hidden md:flex-inline w-full max-w-2xl flex-col gap-2 rounded-sm border border-[rgba(255,244,224,0.28)] bg-[#080A0F]/95 p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] sm:flex-row sm:items-center sm:pl-4"
       >
         <label htmlFor="final-prompt-input" className="sr-only">
           {promptPlaceholder}
         </label>
         <span
           aria-hidden="true"
-          className="hidden shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[var(--ai-star)] sm:inline"
+          className="hidden shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ai-star sm:inline"
         >
           {"CMD >"}
         </span>
@@ -219,7 +219,7 @@ export function FinalCtaInteractive({
           value={finalPrompt}
           onChange={(e) => setFinalPrompt(e.target.value)}
           placeholder={promptPlaceholder}
-          className="h-11 w-full bg-transparent px-2 text-sm text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none"
+          className="h-11 w-full bg-transparent px-2 text-sm text-text placeholder:text-muted focus:outline-none"
         />
         <button
           type="submit"

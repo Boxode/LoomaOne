@@ -116,9 +116,9 @@ export const FAQ_ENTRIES_EN: FaqEntry[] = [
     id: "arquitectura-rust-tauri",
     category: "desktop",
     categoryLabel: "Offline Desktop & Rust",
-    question: "Why is Looma Desktop built with Rust and Tauri v2 instead of Electron?",
+    question: "Why is Looma One built with Rust and Tauri v2 instead of Electron?",
     answer:
-      "Electron bundles a full Chromium runtime per application, driving high memory consumption and large binaries. Looma Desktop pairs the native OS WebView with a compiled Rust backend (Tauri v2), delivering instant startup, low RAM footprint, native OS file dialogs (rfd), system font & printer discovery, and verifiable SHA-256 installers.",
+      "Electron bundles a full Chromium runtime per application, driving high memory consumption and large binaries. Looma One pairs the native OS WebView with a compiled Rust backend (Tauri v2), delivering instant startup, low RAM footprint, native OS file dialogs (rfd), system font & printer discovery, and verifiable SHA-256 installers.",
   },
   {
     id: "motor-docx-rust",
@@ -132,7 +132,7 @@ export const FAQ_ENTRIES_EN: FaqEntry[] = [
     id: "windows-offline",
     category: "desktop",
     categoryLabel: "Offline Desktop & Rust",
-    question: "What happens if internet connectivity drops while working on Looma Desktop?",
+    question: "What happens if internet connectivity drops while working on Looma One?",
     answer:
       "Editing continues uninterrupted. Files opened from local disk remain stored locally with automatic draft recovery, native Rust spellcheck and word analytics, and an ordered sync queue that reconciles changes cleanly once connectivity returns.",
   },
@@ -248,7 +248,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     index: "05",
     title: "Local-First Desktop Architecture, Built-In Local AI, BYOK & MCP",
     paragraphs: [
-      "In Looma Desktop (Looma One, Looma Docs, Looma Sheets, Looma Slides, and Looma PDF built with Rust + Tauri v2), local documents, draft recovery files, system font metrics, and local spellcheck dictionaries reside directly on your device storage and never leave your machine unless you explicitly enable cloud sync.",
+      "In Looma One (Looma One, Looma Docs, Looma Sheets, Looma Slides, and Looma PDF built with Rust + Tauri v2), local documents, draft recovery files, system font metrics, and local spellcheck dictionaries reside directly on your device storage and never leave your machine unless you explicitly enable cloud sync.",
       "Built-In Local AI runs inference locally on 127.0.0.1 using hardware-matched models with zero outbound prompt transmission. Conversely, if you voluntarily configure Bring Your Own Key (BYOK) providers (such as OpenAI, Google Gemini, Anthropic Claude, Grok, or FAL) or connect third-party Model Context Protocol (MCP) servers over HTTP/stdio, requests sent to those external endpoints are governed directly by the privacy policies and terms of those third-party providers.",
     ],
   },
@@ -372,7 +372,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     index: "05",
     title: "Software License, Acceptable Use & Prohibited Conduct",
     paragraphs: [
-      "Subject to compliance with these Terms, Looma grants you a personal or organizational, non-exclusive, revocable license to access the web platform and execute official Looma Desktop binaries on devices under your control. You agree NOT to:",
+      "Subject to compliance with these Terms, Looma grants you a personal or organizational, non-exclusive, revocable license to access the web platform and execute official Looma One binaries on devices under your control. You agree NOT to:",
     ],
     bullets: [
       "Use the Services or AI pipelines to generate, host, or distribute malware, unlawful content, CSAM, non-consensual intimate media, fraud, or material infringing third-party intellectual property or privacy rights.",
@@ -418,7 +418,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     index: "09",
     title: "Service Availability, Offline Continuity & Product Evolution",
     paragraphs: [
-      "We strive for high availability across our web and cloud infrastructure but do not guarantee uninterrupted, error-free cloud operation unless covered by a separate written Enterprise SLA. On Looma Desktop, your local files remain accessible and editable offline during any network interruption.",
+      "We strive for high availability across our web and cloud infrastructure but do not guarantee uninterrupted, error-free cloud operation unless covered by a separate written Enterprise SLA. On Looma One, your local files remain accessible and editable offline during any network interruption.",
       "We may enhance, update, or discontinue specific cloud models or beta features over time, providing reasonable notice for material changes affecting paid plans.",
     ],
   },

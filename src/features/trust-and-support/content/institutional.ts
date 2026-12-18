@@ -144,9 +144,9 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     id: "arquitectura-rust-tauri",
     category: "desktop",
     categoryLabel: "Escritorio Offline y Rust",
-    question: "¿Por qué Looma Escritorio está construido con Rust y Tauri v2 en lugar de Electron?",
+    question: "¿Por qué Looma One está construido con Rust y Tauri v2 en lugar de Electron?",
     answer:
-      "Electron empaqueta un navegador Chromium completo por cada aplicación, elevando el consumo de RAM y el tamaño del binario. Looma Escritorio combina el WebView nativo del sistema operativo con un backend compilado en Rust (Tauri v2), logrando arranque instantáneo, bajo consumo de memoria, diálogos nativos del sistema (rfd), detección de fuentes e impresoras y binarios verificables con SHA-256.",
+      "Electron empaqueta un navegador Chromium completo por cada aplicación, elevando el consumo de RAM y el tamaño del binario. Looma One combina el WebView nativo del sistema operativo con un backend compilado en Rust (Tauri v2), logrando arranque instantáneo, bajo consumo de memoria, diálogos nativos del sistema (rfd), detección de fuentes e impresoras y binarios verificables con SHA-256.",
   },
   {
     id: "motor-docx-rust",
@@ -160,7 +160,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     id: "windows-offline",
     category: "desktop",
     categoryLabel: "Escritorio Offline y Rust",
-    question: "¿Qué ocurre si pierdo conexión a internet mientras trabajo en Looma Escritorio?",
+    question: "¿Qué ocurre si pierdo conexión a internet mientras trabajo en Looma One?",
     answer:
       "La edición continúa sin interrupciones. Los archivos abiertos desde tu disco permanecen almacenados en local con recuperación automática de borradores, corrector ortográfico y conteo de palabras nativo en Rust, además de una cola ordenada de sincronización que reconcilia los cambios al reconectar.",
   },
@@ -289,7 +289,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     index: "05",
     title: "Arquitectura Local-First en escritorio, IA Local Integrada, BYOK y MCP",
     paragraphs: [
-      "En Looma Escritorio (Looma One, Looma Docs, Looma Sheets, Looma Slides y Looma PDF construidos con Rust + Tauri v2), los documentos locales, borradores de recuperación automática, métricas de fuentes del sistema y diccionarios ortográficos residen directamente en el almacenamiento de tu equipo y no salen de tu máquina salvo que habilites sincronización en la nube.",
+      "En Looma One (Looma One, Looma Docs, Looma Sheets, Looma Slides y Looma PDF construidos con Rust + Tauri v2), los documentos locales, borradores de recuperación automática, métricas de fuentes del sistema y diccionarios ortográficos residen directamente en el almacenamiento de tu equipo y no salen de tu máquina salvo que habilites sincronización en la nube.",
       "La IA Local Integrada ejecuta inferencia localmente en 127.0.0.1 con modelos acordes a tu hardware sin transmitir prompts al exterior. En cambio, si configuras voluntariamente proveedores bajo modalidad BYOK (como OpenAI, Google Gemini, Anthropic Claude, Grok o FAL) o conectas servidores externos mediante Model Context Protocol (MCP por HTTP/stdio), las solicitudes enviadas a dichos endpoints externos se rigen directamente por las políticas de privacidad y términos de esos terceros.",
     ],
   },
@@ -413,7 +413,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     index: "05",
     title: "Licencia de software, uso aceptable y conductas prohibidas",
     paragraphs: [
-      "Sujeto al cumplimiento de estos Términos, Looma te otorga una licencia personal u organizacional, no exclusiva y revocable para utilizar la interfaz web y ejecutar los binarios oficiales de Looma Escritorio en equipos bajo tu control. Queda estrictamente prohibido:",
+      "Sujeto al cumplimiento de estos Términos, Looma te otorga una licencia personal u organizacional, no exclusiva y revocable para utilizar la interfaz web y ejecutar los binarios oficiales de Looma One en equipos bajo tu control. Queda estrictamente prohibido:",
     ],
     bullets: [
       "Utilizar los Servicios o motores de IA para generar, alojar o distribuir malware, contenido ilícito, material abusivo, fraude o contenido que infrinja derechos de autor, marcas o privacidad de terceros.",
@@ -459,7 +459,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     index: "09",
     title: "Disponibilidad del servicio, continuidad offline y evolución",
     paragraphs: [
-      "Trabajamos continuamente para ofrecer alta disponibilidad en nuestra infraestructura web y en la nube, sin garantizar operación ininterrumpida salvo acuerdo SLA Enterprise por escrito. En Looma Escritorio, tus archivos locales permanecen accesibles y editables sin conexión ante cualquier interrupción de red.",
+      "Trabajamos continuamente para ofrecer alta disponibilidad en nuestra infraestructura web y en la nube, sin garantizar operación ininterrumpida salvo acuerdo SLA Enterprise por escrito. En Looma One, tus archivos locales permanecen accesibles y editables sin conexión ante cualquier interrupción de red.",
       "Podemos actualizar, mejorar o retirar modelos en la nube o funciones beta específicas, procurando aviso razonable ante cambios sustanciales que afecten planes de pago.",
     ],
   },
