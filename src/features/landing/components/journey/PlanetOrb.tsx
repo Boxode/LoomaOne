@@ -1,82 +1,19 @@
 "use client";
 
-import { useEffect, useId, useImperativeHandle, useRef, type Ref } from "react";
+import { useId, type Ref } from "react";
 import type { AppKey } from "@/features/landing/content";
 import { LoomaStar } from "@/shared/ui";
+import { usePlanetOrbit } from "../../hooks/usePlanetOrbit";
 import { cn } from "@/shared/lib/utils";
+import { ORBITAL_THEMES, type PlanetOrbHandle } from "../../lib/planet-orbit";
 
-export interface PlanetOrbHandle {
-  /** Updates the orbital core phase (in radians) directly via DOM refs with zero React re-renders. */
-  setOrbitAngle: (thetaRad: number) => void;
-}
+export type { PlanetOrbHandle } from "../../lib/planet-orbit";
 
 interface PlanetOrbProps {
   app: AppKey;
   size?: "sm" | "lg";
   className?: string;
   orbitRef?: Ref<PlanetOrbHandle | null>;
-}
-
-interface OrbitalTheme {
-  coreGradient: string;
-  sphereShadow: string;
-  ringColor: string;
-  ringHighlight: string;
-  ambientGlow: string;
-  tickColor: string;
-  pulseBorder: string;
-}
-
-const ORBITAL_THEMES: Record<AppKey, OrbitalTheme> = {
-  docs: {
-    coreGradient:
-      "radial-gradient(circle at 32% 28%, #E0F2FE 0%, #38BDF8 26%, #0284C7 60%, #071426 100%)",
-    sphereShadow:
-      "0 0 60px -6px rgba(56, 189, 248, 0.55), inset -12px -14px 26px rgba(4, 6, 12, 0.85)",
-    ringColor: "#38BDF8",
-    ringHighlight: "#BAE6FD",
-    ambientGlow: "rgba(56, 189, 248, 0.42)",
-    tickColor: "rgba(56, 189, 248, 0.48)",
-    pulseBorder: "rgba(56, 189, 248, 0.72)",
-  },
-  sheets: {
-    coreGradient:
-      "radial-gradient(circle at 32% 28%, #D1FAE5 0%, #34D399 26%, #059669 60%, #041D16 100%)",
-    sphereShadow:
-      "0 0 60px -6px rgba(16, 185, 129, 0.52), inset -12px -14px 26px rgba(4, 6, 12, 0.85)",
-    ringColor: "#10B981",
-    ringHighlight: "#A7F3D0",
-    ambientGlow: "rgba(16, 185, 129, 0.4)",
-    tickColor: "rgba(16, 185, 129, 0.48)",
-    pulseBorder: "rgba(16, 185, 129, 0.72)",
-  },
-  slides: {
-    coreGradient:
-      "radial-gradient(circle at 32% 28%, #FFEDD5 0%, #FB923C 26%, #EA580C 60%, #240D04 100%)",
-    sphereShadow:
-      "0 0 60px -6px rgba(249, 115, 22, 0.54), inset -12px -14px 26px rgba(4, 6, 12, 0.85)",
-    ringColor: "#F97316",
-    ringHighlight: "#FED7AA",
-    ambientGlow: "rgba(249, 115, 22, 0.42)",
-    tickColor: "rgba(249, 115, 22, 0.48)",
-    pulseBorder: "rgba(249, 115, 22, 0.72)",
-  },
-};
-
-const CX = 160;
-const CY = 160;
-const OUTER_RX = 134;
-const OUTER_RY = 58;
-const TRAIL_SPAN_RAD = 0.78;
-export const ORBIT_INITIAL_THETA = 0.45;
-
-function buildTrailArc(theta: number): string {
-  const startTheta = theta - TRAIL_SPAN_RAD;
-  const x1 = (CX + OUTER_RX * Math.cos(startTheta)).toFixed(2);
-  const y1 = (CY + OUTER_RY * Math.sin(startTheta)).toFixed(2);
-  const x2 = (CX + OUTER_RX * Math.cos(theta)).toFixed(2);
-  const y2 = (CY + OUTER_RY * Math.sin(theta)).toFixed(2);
-  return `M ${x1} ${y1} A ${OUTER_RX} ${OUTER_RY} 0 0 1 ${x2} ${y2}`;
 }
 
 /**
@@ -94,96 +31,26 @@ export function PlanetOrb({ app, size = "lg", className, orbitRef }: PlanetOrbPr
   const theme = ORBITAL_THEMES[app];
   const isLarge = size === "lg";
 
-  const backTiltRef = useRef<SVGGElement>(null);
-  const frontTiltRef = useRef<SVGGElement>(null);
-
-  const backOuterDashRef = useRef<SVGPathElement>(null);
-  const frontOuterDashRef = useRef<SVGPathElement>(null);
-  const backInnerDashRef = useRef<SVGPathElement>(null);
-  const frontInnerDashRef = useRef<SVGPathElement>(null);
-
-  const backSatGroupRef = useRef<SVGGElement>(null);
-  const frontSatGroupRef = useRef<SVGGElement>(null);
-  const backTrailRef = useRef<SVGPathElement>(null);
-  const backHaloRef = useRef<SVGCircleElement>(null);
-  const backCoreRef = useRef<SVGCircleElement>(null);
-  const frontTrailRef = useRef<SVGPathElement>(null);
-  const frontHaloRef = useRef<SVGCircleElement>(null);
-  const frontCoreRef = useRef<SVGCircleElement>(null);
-
-  const pulseRingRef = useRef<HTMLSpanElement>(null);
-  const prevAppRef = useRef<AppKey>(app);
-
-  // Trigger a crisp circular pulse wave when switching between Docs, Sheets, and Slides
-  useEffect(() => {
-    if (prevAppRef.current === app) return;
-    prevAppRef.current = app;
-
-    const ring = pulseRingRef.current;
-    if (ring) {
-      ring.classList.remove("animate-planet-ignite");
-      void ring.offsetWidth;
-      ring.classList.add("animate-planet-ignite");
-    }
-  }, [app]);
-
-  useImperativeHandle(
-    orbitRef,
-    () => ({
-      setOrbitAngle(thetaRad: number) {
-        const cosT = Math.cos(thetaRad);
-        const sinT = Math.sin(thetaRad);
-        const sx = (CX + OUTER_RX * cosT).toFixed(2);
-        const sy = (CY + OUTER_RY * sinT).toFixed(2);
-        const trailD = buildTrailArc(thetaRad);
-
-        // Gentle orbital plane precession (-16° base ±3° at half orbital frequency)
-        const tiltDeg = (-16 + 3 * Math.sin(0.5 * thetaRad)).toFixed(2);
-        const tiltAttr = `rotate(${tiltDeg} ${CX} ${CY})`;
-
-        backTiltRef.current?.setAttribute("transform", tiltAttr);
-        frontTiltRef.current?.setAttribute("transform", tiltAttr);
-
-        // Counter-flowing dashed rings: outer streams clockwise, inner streams counter-clockwise
-        const outerOffset = (-(46 * thetaRad)).toFixed(2);
-        const innerOffset = (32 * thetaRad).toFixed(2);
-
-        backOuterDashRef.current?.setAttribute("stroke-dashoffset", outerOffset);
-        frontOuterDashRef.current?.setAttribute("stroke-dashoffset", outerOffset);
-        backInnerDashRef.current?.setAttribute("stroke-dashoffset", innerOffset);
-        frontInnerDashRef.current?.setAttribute("stroke-dashoffset", innerOffset);
-
-        // Split-Z occlusion swap: front owns lower arc (sin >= 0), back owns upper arc (sin < 0)
-        const isFront = sinT >= 0;
-        if (frontSatGroupRef.current && backSatGroupRef.current) {
-          frontSatGroupRef.current.style.opacity = isFront ? "1" : "0";
-          backSatGroupRef.current.style.opacity = isFront ? "0" : "1";
-        }
-
-        backTrailRef.current?.setAttribute("d", trailD);
-        frontTrailRef.current?.setAttribute("d", trailD);
-
-        [
-          backHaloRef.current,
-          backCoreRef.current,
-          frontHaloRef.current,
-          frontCoreRef.current,
-        ].forEach((node) => {
-          if (!node) return;
-          node.setAttribute("cx", sx);
-          node.setAttribute("cy", sy);
-        });
-      },
-    }),
-    []
-  );
-
-  const initX = (CX + OUTER_RX * Math.cos(ORBIT_INITIAL_THETA)).toFixed(2);
-  const initY = (CY + OUTER_RY * Math.sin(ORBIT_INITIAL_THETA)).toFixed(2);
-  const initTrailD = buildTrailArc(ORBIT_INITIAL_THETA);
-  const initTiltDeg = (-16 + 3 * Math.sin(0.5 * ORBIT_INITIAL_THETA)).toFixed(2);
-  const initOuterOffset = (-(46 * ORBIT_INITIAL_THETA)).toFixed(2);
-  const initInnerOffset = (32 * ORBIT_INITIAL_THETA).toFixed(2);
+  const {
+    refs: {
+      backTiltRef,
+      frontTiltRef,
+      backOuterDashRef,
+      frontOuterDashRef,
+      backInnerDashRef,
+      frontInnerDashRef,
+      backSatGroupRef,
+      frontSatGroupRef,
+      backTrailRef,
+      backHaloRef,
+      backCoreRef,
+      frontTrailRef,
+      frontHaloRef,
+      frontCoreRef,
+      pulseRingRef,
+    },
+    initial: { initX, initY, initTrailD, initTiltDeg, initOuterOffset, initInnerOffset },
+  } = usePlanetOrbit(app, orbitRef);
 
   const glowBackId = `coreRingGlowBack-${rawId}`;
   const glowFrontId = `coreRingGlowFront-${rawId}`;
@@ -315,7 +182,7 @@ export function PlanetOrb({ app, size = "lg", className, orbitRef }: PlanetOrbPr
       {/* 4. Stationary Central Planet Sphere with Looma 4-Point Star Core (z-10) */}
       <div
         className={cn(
-          "relative z-10 flex items-center justify-center rounded-full border border-white/25 transition-[background,box-shadow] duration-700 ease-[var(--ease-cosmic)]",
+          "relative z-10 flex items-center justify-center rounded-full border border-white/25 transition-[background,box-shadow] duration-700 ease-(--ease-cosmic)",
           isLarge ? "h-20 w-20 sm:h-24 sm:w-24" : "h-10 w-10"
         )}
         style={{

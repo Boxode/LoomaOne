@@ -14,7 +14,7 @@ export function HomePageClient() {
   const { content } = useLocale();
 
   return (
-    <main id="main-content" className="relative z-[var(--z-content)] flex-1">
+    <main id="main-content" className="relative z-(--z-content) flex-1">
       <Hero hero={content.hero} />
       <JourneySection journey={content.journey} />
       <SharedContextSection content={content.sharedContext} />

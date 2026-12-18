@@ -14,7 +14,7 @@ export function CompatibilitySection({ content }: CompatibilitySectionProps) {
     <section
       id="compatibilidad"
       aria-labelledby="compatibility-heading"
-      className="relative z-[var(--z-content)] border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
+      className="relative z-(--z-content) border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
     >
       {/* Subtle architectural drafting grid backdrop */}
       <div
@@ -32,18 +32,16 @@ export function CompatibilitySection({ content }: CompatibilitySectionProps) {
         {/* Top Coordinate Telemetry Strip */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-y border-[rgba(237,239,245,0.14)] bg-[#07080B]/85 px-3 py-2.5 sm:px-4">
           <div className="flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.14em]">
-            <span className="inline-block h-2 w-2 bg-[var(--ai-star)]" aria-hidden="true" />
-            <span className="text-[var(--ai-star)]">{content.telemetry}</span>
+            <span className="inline-block h-2 w-2 bg-(--ai-star)" aria-hidden="true" />
+            <span className="text-(--ai-star)">{content.telemetry}</span>
           </div>
-          <div className="flex items-center gap-3 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+          <div className="flex items-center gap-3 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-(--muted)">
             <span>{"CODEC_IO // ESTÁNDARES ABIERTOS"}</span>
             <span
               aria-hidden="true"
               className="hidden h-3 w-px bg-[rgba(237,239,245,0.16)] sm:inline-block"
             />
-            <span className="hidden text-[var(--muted-strong)] sm:inline">
-              SIN BLOQUEO DE FORMATO
-            </span>
+            <span className="hidden text-(--muted-strong) sm:inline">SIN BLOQUEO DE FORMATO</span>
           </div>
         </div>
 
@@ -63,22 +61,22 @@ export function CompatibilitySection({ content }: CompatibilitySectionProps) {
           </span>
 
           <div>
-            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[var(--muted)]">
+            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-(--muted)">
               {"INTEROPERABILIDAD // FLUJO LIMPIO"}
             </p>
             <h2
               id="compatibility-heading"
-              className="mt-3 font-serif text-[2.4rem] leading-[0.98] tracking-[-0.025em] text-[var(--text)] sm:text-[3.45rem]"
+              className="mt-3 font-serif text-[2.4rem] leading-[0.98] tracking-tight text-(--text) sm:text-[3.45rem]"
             >
               {content.heading}
             </h2>
           </div>
 
           <div className="space-y-3">
-            <p className="text-[0.98rem] leading-relaxed text-[var(--muted-strong)]">
+            <p className="text-[0.98rem] leading-relaxed text-(--muted-strong)">
               {content.subheadline}
             </p>
-            <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+            <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-(--muted)">
               {`${content.formats.length} FORMATOS NATIVOS · FIDELIDAD ESTRUCTURAL`}
             </p>
           </div>

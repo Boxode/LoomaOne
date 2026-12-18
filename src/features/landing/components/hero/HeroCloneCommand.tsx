@@ -37,7 +37,7 @@ export function HeroCloneCommand({ command, copyLabel, copiedLabel }: HeroCloneC
       type="button"
       onClick={handleCopy}
       aria-label={`${copied ? copiedLabel : copyLabel}: ${command}`}
-      className="group inline-flex max-w-full cursor-pointer items-center gap-2.5 rounded-[3px] border border-[rgba(237,239,245,0.18)] bg-[#080A0F]/90 py-1.5 pl-3 pr-1.5 font-mono text-[0.7rem] text-[var(--muted-strong)] transition-colors duration-200 hover:border-[rgba(255,244,224,0.4)] hover:text-[var(--text)]"
+      className="group inline-flex max-w-full cursor-pointer items-center gap-2.5 rounded-[3px] border border-[rgba(237,239,245,0.18)] bg-[#080A0F]/90 py-1.5 pl-3 pr-1.5 font-mono text-[0.7rem] text-(--muted-strong) transition-colors duration-200 hover:border-[rgba(255,244,224,0.4)] hover:text-(--text)"
     >
       <span aria-hidden="true" className="text-[#10B981]">
         $
@@ -49,7 +49,7 @@ export function HeroCloneCommand({ command, copyLabel, copiedLabel }: HeroCloneC
           "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border transition-colors duration-200",
           copied
             ? "border-[#10B981]/60 bg-[#10B981]/15 text-[#6EE7B7]"
-            : "border-[rgba(237,239,245,0.14)] bg-[#111520] text-[var(--muted-strong)] group-hover:text-[var(--ai-star)]"
+            : "border-[rgba(237,239,245,0.14)] bg-[#111520] text-(--muted-strong) group-hover:text-(--ai-star)"
         )}
       >
         {copied ? <Check size={12} /> : <Copy size={12} />}

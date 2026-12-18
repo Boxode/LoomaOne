@@ -31,7 +31,7 @@ export function Hero({ hero }: HeroProps) {
   const headerSlot = (
     <div className="w-full">
       {/* Top Architectural Open-Source Coordinate Strip */}
-      <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-y border-[rgba(237,239,245,0.14)] bg-[#07080B]/70 px-3 py-2.5 text-left backdrop-blur-sm sm:px-4">
+      <div className="mb-10 hidden flex-wrap items-center justify-between gap-3 border-y border-[rgba(237,239,245,0.14)] bg-[#07080B]/70 px-3 py-2.5 text-left backdrop-blur-sm md:inline-flex">
         <div className="flex min-w-0 items-center gap-3">
           <span className="inline-flex shrink-0 items-center gap-2 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#6EE7B7]">
             <span aria-hidden="true" className="hero-beacon h-2 w-2 bg-[#10B981]" />
@@ -41,7 +41,7 @@ export function Hero({ hero }: HeroProps) {
             aria-hidden="true"
             className="hidden h-3.5 w-px bg-[rgba(237,239,245,0.16)] sm:inline-block"
           />
-          <span className="truncate font-mono text-[0.68rem] uppercase tracking-[0.08em] text-[var(--muted-strong)]">
+          <span className="truncate font-mono text-[0.68rem] uppercase tracking-[0.08em] text-(--muted-strong)">
             <span className="sm:hidden">{oss.badgeText.split(" · ")[0]}</span>
             <span className="hidden sm:inline">{oss.badgeText}</span>
           </span>
@@ -57,7 +57,7 @@ export function Hero({ hero }: HeroProps) {
             href={oss.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex h-[34px] items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.18)] bg-[#0E1118] px-3 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-[var(--text)] transition-colors hover:border-[var(--ai-star)] hover:text-[var(--ai-star)]"
+            className="group inline-flex h-8.5 items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.18)] bg-[#0E1118] px-3 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-text transition-colors hover:border-ai-star hover:text-ai-star"
           >
             <GitHubMark size={13} />
             <span className="hidden sm:inline">{oss.repoLabel}</span>
@@ -72,15 +72,15 @@ export function Hero({ hero }: HeroProps) {
 
       {/* Monumental Display Headline + Woven Tri-Strand Underline */}
       <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
-        <div className="relative flex min-h-[8.5rem] items-center justify-center sm:min-h-0">
+        <div className="relative flex min-h-34 items-center justify-center sm:min-h-0">
           <h1
             id="hero-heading"
-            className="font-serif text-[2.85rem] leading-[0.94] tracking-[-0.03em] text-[var(--text)] sm:text-[4.8rem] lg:text-[6rem]"
+            className="font-serif text-[2.85rem] leading-[0.94] tracking-[-0.03em] text-text sm:text-[4.8rem] lg:text-[6rem]"
           >
             {headlineLead}
             {headlineAccent && (
               <span className="relative inline-block whitespace-nowrap pb-[0.08em]">
-                <em className="bg-gradient-to-r from-[#FFF4E0] via-[#FFFFFF] to-[#FFDDB0] bg-clip-text pr-[0.06em] italic text-transparent">
+                <em className="bg-linear-to-r from-[#FFF4E0] via-[#FFFFFF] to-[#FFDDB0] bg-clip-text pr-[0.06em] italic text-transparent">
                   {headlineAccent}
                 </em>
                 <svg
@@ -88,7 +88,7 @@ export function Hero({ hero }: HeroProps) {
                   fill="none"
                   preserveAspectRatio="none"
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-[0.14em] left-0 h-[0.28em] w-full overflow-visible"
+                  className="pointer-events-none absolute bottom-[-0.14em] left-0 h-[0.28em] w-full overflow-visible"
                 >
                   <path
                     className="hero-weave-strand"
@@ -118,14 +118,14 @@ export function Hero({ hero }: HeroProps) {
                 </svg>
                 <LoomaStar
                   size={24}
-                  className="absolute -right-[0.42em] -top-[0.06em] hidden sm:block"
+                  className="absolute right-[-0.42em] top-[-0.06em] hidden sm:block"
                 />
               </span>
             )}
           </h1>
         </div>
 
-        <p className="mt-7 min-h-[5.4rem] max-w-2xl text-[1rem] leading-relaxed text-[var(--muted-strong)] sm:min-h-0 sm:text-[1.12rem]">
+        <p className="mt-7 min-h-[5.4rem] max-w-2xl text-[1rem] leading-relaxed text-(--muted-strong) sm:min-h-0 sm:text-[1.12rem]">
           {hero.subheadline}
         </p>
 
@@ -133,7 +133,7 @@ export function Hero({ hero }: HeroProps) {
         <div className="mt-8 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row">
           <a
             href="#contexto"
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[4px] border border-[#FFF4E0] bg-[#FFF4E0] px-6 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#05060A] shadow-[3px_3px_0px_rgba(255,244,224,0.28)] transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-auto"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm border border-[#FFF4E0] bg-[#FFF4E0] px-6 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#05060A] shadow-[3px_3px_0px_rgba(255,244,224,0.28)] transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-auto"
           >
             <span>{hero.primaryCta}</span>
             <ArrowUpRight size={15} aria-hidden="true" />
@@ -141,14 +141,14 @@ export function Hero({ hero }: HeroProps) {
 
           <Link
             href="/apps/desktop"
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[4px] border border-[rgba(237,239,245,0.26)] bg-[#080A0F]/90 px-6 font-mono text-xs uppercase tracking-[0.08em] text-[var(--text)] transition-colors hover:border-[var(--ai-star)] hover:bg-[#111520] sm:w-auto"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm border border-[rgba(237,239,245,0.26)] bg-[#080A0F]/90 px-6 font-mono text-xs uppercase tracking-[0.08em] text-text transition-colors hover:border-ai-star hover:bg-[#111520] sm:w-auto"
           >
             <MonitorDown size={15} aria-hidden="true" />
             <span>{hero.secondaryCta}</span>
           </Link>
         </div>
 
-        <p className="mt-4 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+        <p className="mt-4 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">
           {hero.secondaryCtaMeta}
         </p>
       </div>
@@ -182,13 +182,13 @@ export function Hero({ hero }: HeroProps) {
             ].join(" ")}
           >
             <div className="flex w-full items-center justify-between">
-              <span className="font-mono text-[0.62rem] text-[var(--muted)]">0{index + 1}</span>
+              <span className="font-mono text-[0.62rem] text-muted">0{index + 1}</span>
               <span className="h-1.5 w-1.5 bg-[rgba(255,244,224,0.35)]" aria-hidden="true" />
             </div>
-            <dd className="mt-1 font-serif text-[2.2rem] leading-none tracking-[-0.02em] text-[var(--ai-star)] sm:text-[2.6rem]">
+            <dd className="mt-1 font-serif text-[2.2rem] leading-none tracking-[-0.02em] text-ai-star sm:text-[2.6rem]">
               {pillar.value}
             </dd>
-            <dt className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[var(--muted-strong)]">
+            <dt className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-(--muted-strong)">
               {pillar.label}
             </dt>
           </div>

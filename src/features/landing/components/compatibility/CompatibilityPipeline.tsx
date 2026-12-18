@@ -87,7 +87,7 @@ export function CompatibilityPipeline({ content }: CompatibilityPipelineProps) {
                 isLastOdd ? "col-span-2 sm:col-span-1" : "",
                 selected
                   ? style.activeTab
-                  : "text-[var(--muted-strong)] hover:bg-[#111520] hover:text-[var(--text)]"
+                  : "text-(--muted-strong) hover:bg-[#111520] hover:text-(--text)"
               )}
             >
               <div className="flex w-full items-center justify-between gap-2 font-mono text-[0.58rem] uppercase tracking-[0.14em] opacity-75">
@@ -107,24 +107,24 @@ export function CompatibilityPipeline({ content }: CompatibilityPipelineProps) {
       <div className="grid grid-cols-1 divide-y divide-[rgba(237,239,245,0.14)] md:grid-cols-3 md:divide-x md:divide-y-0">
         {/* Stage 01: Import */}
         <div className="relative flex flex-col justify-between gap-4 p-6 sm:p-7">
-          <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+          <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.14em] text-(--muted)">
             <span>{`01 // ${content.importLabel}`}</span>
             <span>LECTURA</span>
           </div>
 
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-3xl font-semibold tracking-tight text-[var(--text)]">
+              <p className="font-mono text-3xl font-semibold tracking-tight text-(--text)">
                 {current.ext}
               </p>
-              <p className="mt-1.5 text-xs text-[var(--muted-strong)]">Archivo existente</p>
+              <p className="mt-1.5 text-xs text-(--muted-strong)">Archivo existente</p>
             </div>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[rgba(237,239,245,0.16)] bg-[#0C0F16] text-[var(--muted-strong)]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[rgba(237,239,245,0.16)] bg-[#0C0F16] text-(--muted-strong)">
               <ArrowRight size={15} aria-hidden="true" className="rotate-90 md:rotate-0" />
             </span>
           </div>
 
-          <div className="border-t border-[rgba(237,239,245,0.08)] pt-3 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-[var(--muted)]">
+          <div className="border-t border-[rgba(237,239,245,0.08)] pt-3 font-mono text-[0.62rem] uppercase tracking-widest text-(--muted)">
             INGESTA SIN CONVERSIÓN FORZADA
           </div>
         </div>
@@ -135,7 +135,7 @@ export function CompatibilityPipeline({ content }: CompatibilityPipelineProps) {
           style={{ boxShadow: `inset 0 2px 0 ${accent.railColor}` }}
         >
           <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.14em]">
-            <span className="text-[var(--ai-star)]">{`02 // ${content.coreLabel}`}</span>
+            <span className="text-(--ai-star)">{`02 // ${content.coreLabel}`}</span>
             <span className={accent.badgeText}>{accent.tag}</span>
           </div>
 
@@ -150,38 +150,36 @@ export function CompatibilityPipeline({ content }: CompatibilityPipelineProps) {
               <AppEmblem app={current.targetApp} size={36} />
             )}
             <div className="min-w-0">
-              <p className="font-serif text-2xl leading-tight text-[var(--text)]">
-                {current.appLabel}
-              </p>
-              <p className="mt-1 text-xs text-[var(--muted-strong)]">Edición + contexto IA</p>
+              <p className="font-serif text-2xl leading-tight text-(--text)">{current.appLabel}</p>
+              <p className="mt-1 text-xs text-(--muted-strong)">Edición + contexto IA</p>
             </div>
           </div>
 
-          <div className="border-t border-[rgba(237,239,245,0.08)] pt-3 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-[var(--ai-star)]">
+          <div className="border-t border-[rgba(237,239,245,0.08)] pt-3 font-mono text-[0.62rem] uppercase tracking-widest text-(--ai-star)">
             NÚCLEO COMPARTIDO ACTIVO
           </div>
         </div>
 
         {/* Stage 03: Clean Export */}
         <div className="relative flex flex-col justify-between gap-4 p-6 sm:p-7">
-          <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+          <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.14em] text-(--muted)">
             <span>{`03 // ${content.exportLabel}`}</span>
             <span className="text-[#10B981]">VERIFICADO</span>
           </div>
 
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-3xl font-semibold tracking-tight text-[var(--text)]">
+              <p className="font-mono text-3xl font-semibold tracking-tight text-(--text)">
                 {current.ext}
               </p>
-              <p className="mt-1.5 text-xs text-[var(--muted-strong)]">Listo para compartir</p>
+              <p className="mt-1.5 text-xs text-(--muted-strong)">Listo para compartir</p>
             </div>
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[rgba(16,185,129,0.32)] bg-[#071610] font-mono text-[0.62rem] font-semibold text-[#6EE7B7]">
               OK
             </span>
           </div>
 
-          <div className="border-t border-[rgba(237,239,245,0.08)] pt-3 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-[var(--muted)]">
+          <div className="border-t border-[rgba(237,239,245,0.08)] pt-3 font-mono text-[0.62rem] uppercase tracking-widest text-(--muted)">
             COMPATIBLE CON CLIENTES Y EQUIPOS
           </div>
         </div>
@@ -191,15 +189,15 @@ export function CompatibilityPipeline({ content }: CompatibilityPipelineProps) {
       <div className="divide-y divide-[rgba(237,239,245,0.08)] border-t border-[rgba(237,239,245,0.14)] bg-[#06070B]">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-baseline gap-3">
-            <span className="shrink-0 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--ai-star)]">
+            <span className="shrink-0 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-(--ai-star)">
               {"DETALLE //"}
             </span>
-            <p aria-live="polite" className="text-sm text-[var(--text)]">
+            <p aria-live="polite" className="text-sm text-(--text)">
               {current.note}
             </p>
           </div>
         </div>
-        <div className="px-4 py-2.5 font-mono text-[0.68rem] leading-relaxed text-[var(--muted)] sm:px-6">
+        <div className="px-4 py-2.5 font-mono text-[0.68rem] leading-relaxed text-(--muted) sm:px-6">
           {content.honestyNote}
         </div>
       </div>
