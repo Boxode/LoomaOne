@@ -85,12 +85,13 @@ export function DesktopDownloadHub({
       <div
         role="group"
         aria-label="Operating system"
-        className="grid grid-cols-2 divide-x divide-[rgba(237,239,245,0.12)] border-b border-[rgba(237,239,245,0.12)] bg-[#07090E]"
+        className="grid grid-cols-3 divide-x divide-[rgba(237,239,245,0.12)] border-b border-[rgba(237,239,245,0.12)] bg-[#07090E]"
       >
         {(
           [
             { id: "win-x64", code: "01", label: copy.platformLabels.win },
             { id: "mac-universal", code: "02", label: copy.platformLabels.mac },
+            { id: "linux-x64", code: "03", label: copy.platformLabels.linux },
           ] as const
         ).map((item) => {
           const active = platform === item.id;

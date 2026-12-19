@@ -16,7 +16,7 @@ export const enContent: SiteContent = {
     title: "Looma One — The open-source AI office suite with one shared memory",
     description:
       "Looma One brings together Looma Docs, Looma Sheets, and Looma Slides around one shared AI and one shared context on the web and Windows.",
-    domainPlaceholder: "[DOMINIO]",
+    domainPlaceholder: "https://getlooma.one",
     versionPlaceholder: "[v0.1.0]",
   },
   skipToContent: "Skip to main content",

@@ -1,7 +1,16 @@
+import { detectDesktopOs, readNavigatorSignals } from "./platform-detect";
 import rawCatalog from "@/features/desktop-distribution/data/cdn-catalog.json";
 
-export type PlatformId = "win-x64" | "win-x64-exe" | "mac-universal";
-export type OsTabId = "win-x64" | "mac-universal";
+export type PlatformId =
+  | "win-x64"
+  | "win-x64-exe"
+  | "win-x64-portable"
+  | "win-arm64-portable"
+  | "mac-universal"
+  | "linux-x64-appimage"
+  | "linux-x64-deb"
+  | "linux-x64-rpm";
+export type OsTabId = "win-x64" | "mac-universal" | "linux-x64";
 export type AppAvailability = "available" | "coming_soon";
 export type CatalogAccent = "star" | "docs" | "sheets" | "slides" | "pdf";
 
@@ -135,8 +144,22 @@ export function getArtifactsForOs(entry: CdnEntry, os: OsTabId): CdnArtifact[] {
       (artifact): artifact is CdnArtifact => Boolean(artifact)
     );
   }
+  if (os === "linux-x64") {
+    return [
+      entry.platforms["linux-x64-appimage"],
+      entry.platforms["linux-x64-deb"],
+      entry.platforms["linux-x64-rpm"],
+    ].filter((artifact): artifact is CdnArtifact => Boolean(artifact));
+  }
   const mac = entry.platforms["mac-universal"];
   return mac ? [mac] : [];
+}
+
+/** Portable (no-install) Windows builds, offered separately from the installers. */
+export function getPortableArtifacts(entry: CdnEntry): CdnArtifact[] {
+  return [entry.platforms["win-x64-portable"], entry.platforms["win-arm64-portable"]].filter(
+    (artifact): artifact is CdnArtifact => Boolean(artifact)
+  );
 }
 
 /** Formats byte sizes into concise human-readable labels (e.g. `24.8 MB`). */
@@ -147,12 +170,11 @@ export function formatFileSize(bytes: number): string {
   return `${Math.round(bytes / 1_000)} KB`;
 }
 
-/** Best-effort client OS detection for pre-selecting Windows or macOS installer tab. */
+/** Best-effort client OS detection for pre-selecting the installer tab (Windows by default). */
 export function detectClientPlatform(): OsTabId {
   if (typeof navigator === "undefined") return "win-x64";
-  const ua = navigator.userAgent.toLowerCase();
-  if (ua.includes("mac os x") || ua.includes("macintosh")) {
-    return "mac-universal";
-  }
+  const os = detectDesktopOs(readNavigatorSignals());
+  if (os === "macos") return "mac-universal";
+  if (os === "linux") return "linux-x64";
   return "win-x64";
 }

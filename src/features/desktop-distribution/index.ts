@@ -9,6 +9,7 @@ export {
   getCdnBaseUrl,
   getCdnCatalog,
   getCdnEntryBySlug,
+  getPortableArtifacts,
   hydrateCdnCatalog,
   resolveCdnUrl,
   type AppAvailability,
@@ -22,3 +23,6 @@ export {
   type OsTabId,
   type PlatformId,
 } from "./lib/cdn";
+export { useDetectedOs } from "./hooks/useDetectedOs";
+export { detectDesktopOs, type DesktopOs, type DetectedOs } from "./lib/platform-detect";
+export { AppDownloadsSection } from "./components/AppDownloadsSection";

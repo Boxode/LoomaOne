@@ -6,34 +6,74 @@
     "id": "looma-one",
     "name": "Looma One",
     "tagline": "Centro unificado para instalar, actualizar y administrar toda la suite Looma en una ventana dedicada.",
-    "version": "1.0.0",
+    "version": "0.1.0",
     "status": "available",
     "accent": "star",
     "deepLink": "looma://open",
     "platforms": {
       "win-x64": {
-        "path": "releases/looma-one/v1.0.0/Looma-One-Setup-1.0.0.msi",
-        "fileName": "Looma-One-Setup-1.0.0.msi",
+        "path": "releases/looma-one/v0.1.0/Looma-One-Setup-0.1.0.msi",
+        "fileName": "Looma-One-Setup-0.1.0.msi",
         "installerType": ".msi",
         "sizeBytes": 24800000,
         "sha256": "PENDING_RELEASE_BUILD_HASH",
         "requirements": "Windows 10 / 11 (64-bit)"
       },
       "win-x64-exe": {
-        "path": "releases/looma-one/v1.0.0/Looma-One-Setup-1.0.0.exe",
-        "fileName": "Looma-One-Setup-1.0.0.exe",
+        "path": "releases/looma-one/v0.1.0/Looma-One-Setup-0.1.0.exe",
+        "fileName": "Looma-One-Setup-0.1.0.exe",
         "installerType": ".exe",
         "sizeBytes": 22400000,
         "sha256": "PENDING_RELEASE_BUILD_HASH",
         "requirements": "Windows 10 / 11 (64-bit)"
       },
       "mac-universal": {
-        "path": "releases/looma-one/v1.0.0/Looma-One-1.0.0.dmg",
-        "fileName": "Looma-One-1.0.0.dmg",
+        "path": "releases/looma-one/v0.1.0/Looma-One-0.1.0.dmg",
+        "fileName": "Looma-One-0.1.0.dmg",
         "installerType": ".dmg",
         "sizeBytes": 27400000,
         "sha256": "PENDING_RELEASE_BUILD_HASH",
         "requirements": "macOS 12+ (Apple Silicon & Intel)"
+      },
+      "linux-x64-appimage": {
+        "path": "releases/looma-one/v0.1.0/Looma-One-0.1.0-x86_64.AppImage",
+        "fileName": "Looma-One-0.1.0-x86_64.AppImage",
+        "installerType": ".AppImage",
+        "sizeBytes": 31500000,
+        "sha256": "PENDING_RELEASE_BUILD_HASH",
+        "requirements": "Any 64-bit Linux with glibc 2.35+"
+      },
+      "linux-x64-deb": {
+        "path": "releases/looma-one/v0.1.0/looma-one_0.1.0_amd64.deb",
+        "fileName": "looma-one_0.1.0_amd64.deb",
+        "installerType": ".deb",
+        "sizeBytes": 24700000,
+        "sha256": "PENDING_RELEASE_BUILD_HASH",
+        "requirements": "Debian 12+ / Ubuntu 22.04+ (64-bit)"
+      },
+      "linux-x64-rpm": {
+        "path": "releases/looma-one/v0.1.0/looma-one-0.1.0-1.x86_64.rpm",
+        "fileName": "looma-one-0.1.0-1.x86_64.rpm",
+        "installerType": ".rpm",
+        "sizeBytes": 24700000,
+        "sha256": "PENDING_RELEASE_BUILD_HASH",
+        "requirements": "Fedora 38+ (64-bit)"
+      },
+      "win-x64-portable": {
+        "path": "releases/looma-one/v0.1.0/Looma-One-Portable-0.1.0-x64.zip",
+        "fileName": "Looma-One-Portable-0.1.0-x64.zip",
+        "installerType": "Portable x64",
+        "sizeBytes": 21300000,
+        "sha256": "PENDING_RELEASE_BUILD_HASH",
+        "requirements": "Windows 10 / 11 (64-bit) with WebView2"
+      },
+      "win-arm64-portable": {
+        "path": "releases/looma-one/v0.1.0/Looma-One-Portable-0.1.0-ARM64.zip",
+        "fileName": "Looma-One-Portable-0.1.0-ARM64.zip",
+        "installerType": "Portable ARM64",
+        "sizeBytes": 21300000,
+        "sha256": "PENDING_RELEASE_BUILD_HASH",
+        "requirements": "Windows 10 / 11 on ARM64 with WebView2"
       }
     }
   },
@@ -43,34 +83,74 @@
       "name": "Looma Docs",
       "description": "Native word processor with in-context AI and offline .docx engine.",
       "descriptionEs": "Procesador de texto nativo con IA en contexto y motor .docx offline.",
-      "version": "1.0.0",
+      "version": "0.1.0",
       "status": "available",
       "accent": "docs",
       "deepLink": "looma://install/looma-docs",
       "platforms": {
         "win-x64": {
-          "path": "releases/looma-docs/v1.0.0/Looma-Docs-Setup-1.0.0.msi",
-          "fileName": "Looma-Docs-Setup-1.0.0.msi",
+          "path": "releases/looma-docs/v0.1.0/Looma-Docs-Setup-0.1.0.msi",
+          "fileName": "Looma-Docs-Setup-0.1.0.msi",
           "installerType": ".msi",
           "sizeBytes": 18600000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
           "requirements": "Windows 10 / 11 (64-bit)"
         },
         "win-x64-exe": {
-          "path": "releases/looma-docs/v1.0.0/Looma-Docs-Setup-1.0.0.exe",
-          "fileName": "Looma-Docs-Setup-1.0.0.exe",
+          "path": "releases/looma-docs/v0.1.0/Looma-Docs-Setup-0.1.0.exe",
+          "fileName": "Looma-Docs-Setup-0.1.0.exe",
           "installerType": ".exe",
           "sizeBytes": 16900000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
           "requirements": "Windows 10 / 11 (64-bit)"
         },
         "mac-universal": {
-          "path": "releases/looma-docs/v1.0.0/Looma-Docs-1.0.0.dmg",
-          "fileName": "Looma-Docs-1.0.0.dmg",
+          "path": "releases/looma-docs/v0.1.0/Looma-Docs-0.1.0.dmg",
+          "fileName": "Looma-Docs-0.1.0.dmg",
           "installerType": ".dmg",
           "sizeBytes": 21200000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
           "requirements": "macOS 12+ (Apple Silicon & Intel)"
+        },
+        "linux-x64-appimage": {
+          "path": "releases/looma-docs/v0.1.0/Looma-Docs-0.1.0-x86_64.AppImage",
+          "fileName": "Looma-Docs-0.1.0-x86_64.AppImage",
+          "installerType": ".AppImage",
+          "sizeBytes": 24400000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Any 64-bit Linux with glibc 2.35+"
+        },
+        "linux-x64-deb": {
+          "path": "releases/looma-docs/v0.1.0/looma-docs_0.1.0_amd64.deb",
+          "fileName": "looma-docs_0.1.0_amd64.deb",
+          "installerType": ".deb",
+          "sizeBytes": 19100000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Debian 12+ / Ubuntu 22.04+ (64-bit)"
+        },
+        "linux-x64-rpm": {
+          "path": "releases/looma-docs/v0.1.0/looma-docs-0.1.0-1.x86_64.rpm",
+          "fileName": "looma-docs-0.1.0-1.x86_64.rpm",
+          "installerType": ".rpm",
+          "sizeBytes": 19100000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Fedora 38+ (64-bit)"
+        },
+        "win-x64-portable": {
+          "path": "releases/looma-docs/v0.1.0/Looma-Docs-Portable-0.1.0-x64.zip",
+          "fileName": "Looma-Docs-Portable-0.1.0-x64.zip",
+          "installerType": "Portable x64",
+          "sizeBytes": 16100000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 (64-bit) with WebView2"
+        },
+        "win-arm64-portable": {
+          "path": "releases/looma-docs/v0.1.0/Looma-Docs-Portable-0.1.0-ARM64.zip",
+          "fileName": "Looma-Docs-Portable-0.1.0-ARM64.zip",
+          "installerType": "Portable ARM64",
+          "sizeBytes": 16100000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 on ARM64 with WebView2"
         }
       }
     },
@@ -79,34 +159,74 @@
       "name": "Looma Sheets",
       "description": "Spreadsheets with natural-language formulas and offline .xlsx/.csv support.",
       "descriptionEs": "Hojas de cálculo con fórmulas en lenguaje natural y soporte .xlsx/.csv offline.",
-      "version": "0.9.0",
+      "version": "0.1.0",
       "status": "coming_soon",
       "accent": "sheets",
       "deepLink": "looma://install/looma-sheets",
       "platforms": {
         "win-x64": {
-          "path": "releases/looma-sheets/v1.0.0/Looma-Sheets-Setup-1.0.0.msi",
-          "fileName": "Looma-Sheets-Setup-1.0.0.msi",
+          "path": "releases/looma-sheets/v0.1.0/Looma-Sheets-Setup-0.1.0.msi",
+          "fileName": "Looma-Sheets-Setup-0.1.0.msi",
           "installerType": ".msi",
           "sizeBytes": 19200000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
           "requirements": "Windows 10 / 11 (64-bit)"
         },
         "win-x64-exe": {
-          "path": "releases/looma-sheets/v1.0.0/Looma-Sheets-Setup-1.0.0.exe",
-          "fileName": "Looma-Sheets-Setup-1.0.0.exe",
+          "path": "releases/looma-sheets/v0.1.0/Looma-Sheets-Setup-0.1.0.exe",
+          "fileName": "Looma-Sheets-Setup-0.1.0.exe",
           "installerType": ".exe",
           "sizeBytes": 17500000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
           "requirements": "Windows 10 / 11 (64-bit)"
         },
         "mac-universal": {
-          "path": "releases/looma-sheets/v1.0.0/Looma-Sheets-1.0.0.dmg",
-          "fileName": "Looma-Sheets-1.0.0.dmg",
+          "path": "releases/looma-sheets/v0.1.0/Looma-Sheets-0.1.0.dmg",
+          "fileName": "Looma-Sheets-0.1.0.dmg",
           "installerType": ".dmg",
           "sizeBytes": 21800000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
           "requirements": "macOS 12+ (Apple Silicon & Intel)"
+        },
+        "linux-x64-appimage": {
+          "path": "releases/looma-sheets/v0.1.0/Looma-Sheets-0.1.0-x86_64.AppImage",
+          "fileName": "Looma-Sheets-0.1.0-x86_64.AppImage",
+          "installerType": ".AppImage",
+          "sizeBytes": 25100000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Any 64-bit Linux with glibc 2.35+"
+        },
+        "linux-x64-deb": {
+          "path": "releases/looma-sheets/v0.1.0/looma-sheets_0.1.0_amd64.deb",
+          "fileName": "looma-sheets_0.1.0_amd64.deb",
+          "installerType": ".deb",
+          "sizeBytes": 19600000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Debian 12+ / Ubuntu 22.04+ (64-bit)"
+        },
+        "linux-x64-rpm": {
+          "path": "releases/looma-sheets/v0.1.0/looma-sheets-0.1.0-1.x86_64.rpm",
+          "fileName": "looma-sheets-0.1.0-1.x86_64.rpm",
+          "installerType": ".rpm",
+          "sizeBytes": 19600000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Fedora 38+ (64-bit)"
+        },
+        "win-x64-portable": {
+          "path": "releases/looma-sheets/v0.1.0/Looma-Sheets-Portable-0.1.0-x64.zip",
+          "fileName": "Looma-Sheets-Portable-0.1.0-x64.zip",
+          "installerType": "Portable x64",
+          "sizeBytes": 16600000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 (64-bit) with WebView2"
+        },
+        "win-arm64-portable": {
+          "path": "releases/looma-sheets/v0.1.0/Looma-Sheets-Portable-0.1.0-ARM64.zip",
+          "fileName": "Looma-Sheets-Portable-0.1.0-ARM64.zip",
+          "installerType": "Portable ARM64",
+          "sizeBytes": 16600000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 on ARM64 with WebView2"
         }
       }
     },
@@ -115,34 +235,74 @@
       "name": "Looma Slides",
       "description": "Presentations synced with your documents and live metrics in .pptx/.pdf.",
       "descriptionEs": "Presentaciones sincronizadas con tus documentos y métricas en .pptx/.pdf.",
-      "version": "0.9.0",
+      "version": "0.1.0",
       "status": "coming_soon",
       "accent": "slides",
       "deepLink": "looma://install/looma-slides",
       "platforms": {
         "win-x64": {
-          "path": "releases/looma-slides/v1.0.0/Looma-Slides-Setup-1.0.0.msi",
-          "fileName": "Looma-Slides-Setup-1.0.0.msi",
+          "path": "releases/looma-slides/v0.1.0/Looma-Slides-Setup-0.1.0.msi",
+          "fileName": "Looma-Slides-Setup-0.1.0.msi",
           "installerType": ".msi",
           "sizeBytes": 20400000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
           "requirements": "Windows 10 / 11 (64-bit)"
         },
         "win-x64-exe": {
-          "path": "releases/looma-slides/v1.0.0/Looma-Slides-Setup-1.0.0.exe",
-          "fileName": "Looma-Slides-Setup-1.0.0.exe",
+          "path": "releases/looma-slides/v0.1.0/Looma-Slides-Setup-0.1.0.exe",
+          "fileName": "Looma-Slides-Setup-0.1.0.exe",
           "installerType": ".exe",
           "sizeBytes": 18600000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
           "requirements": "Windows 10 / 11 (64-bit)"
         },
         "mac-universal": {
-          "path": "releases/looma-slides/v1.0.0/Looma-Slides-1.0.0.dmg",
-          "fileName": "Looma-Slides-1.0.0.dmg",
+          "path": "releases/looma-slides/v0.1.0/Looma-Slides-0.1.0.dmg",
+          "fileName": "Looma-Slides-0.1.0.dmg",
           "installerType": ".dmg",
           "sizeBytes": 22900000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
           "requirements": "macOS 12+ (Apple Silicon & Intel)"
+        },
+        "linux-x64-appimage": {
+          "path": "releases/looma-slides/v0.1.0/Looma-Slides-0.1.0-x86_64.AppImage",
+          "fileName": "Looma-Slides-0.1.0-x86_64.AppImage",
+          "installerType": ".AppImage",
+          "sizeBytes": 26300000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Any 64-bit Linux with glibc 2.35+"
+        },
+        "linux-x64-deb": {
+          "path": "releases/looma-slides/v0.1.0/looma-slides_0.1.0_amd64.deb",
+          "fileName": "looma-slides_0.1.0_amd64.deb",
+          "installerType": ".deb",
+          "sizeBytes": 20600000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Debian 12+ / Ubuntu 22.04+ (64-bit)"
+        },
+        "linux-x64-rpm": {
+          "path": "releases/looma-slides/v0.1.0/looma-slides-0.1.0-1.x86_64.rpm",
+          "fileName": "looma-slides-0.1.0-1.x86_64.rpm",
+          "installerType": ".rpm",
+          "sizeBytes": 20600000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Fedora 38+ (64-bit)"
+        },
+        "win-x64-portable": {
+          "path": "releases/looma-slides/v0.1.0/Looma-Slides-Portable-0.1.0-x64.zip",
+          "fileName": "Looma-Slides-Portable-0.1.0-x64.zip",
+          "installerType": "Portable x64",
+          "sizeBytes": 17700000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 (64-bit) with WebView2"
+        },
+        "win-arm64-portable": {
+          "path": "releases/looma-slides/v0.1.0/Looma-Slides-Portable-0.1.0-ARM64.zip",
+          "fileName": "Looma-Slides-Portable-0.1.0-ARM64.zip",
+          "installerType": "Portable ARM64",
+          "sizeBytes": 17700000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 on ARM64 with WebView2"
         }
       }
     },
@@ -151,34 +311,74 @@
       "name": "Looma PDF",
       "description": "Native PDF text editing, permanent redaction, SHA-256 signatures, and offline OCR.",
       "descriptionEs": "Edición nativa de texto PDF, censura permanente, firmas SHA-256 y OCR offline.",
-      "version": "0.9.0",
+      "version": "0.1.0",
       "status": "coming_soon",
       "accent": "pdf",
       "deepLink": "looma://install/looma-pdf",
       "platforms": {
         "win-x64": {
-          "path": "releases/looma-pdf/v1.0.0/Looma-PDF-Setup-1.0.0.msi",
-          "fileName": "Looma-PDF-Setup-1.0.0.msi",
+          "path": "releases/looma-pdf/v0.1.0/Looma-PDF-Setup-0.1.0.msi",
+          "fileName": "Looma-PDF-Setup-0.1.0.msi",
           "installerType": ".msi",
           "sizeBytes": 17800000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
           "requirements": "Windows 10 / 11 (64-bit)"
         },
         "win-x64-exe": {
-          "path": "releases/looma-pdf/v1.0.0/Looma-PDF-Setup-1.0.0.exe",
-          "fileName": "Looma-PDF-Setup-1.0.0.exe",
+          "path": "releases/looma-pdf/v0.1.0/Looma-PDF-Setup-0.1.0.exe",
+          "fileName": "Looma-PDF-Setup-0.1.0.exe",
           "installerType": ".exe",
           "sizeBytes": 16200000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
           "requirements": "Windows 10 / 11 (64-bit)"
         },
         "mac-universal": {
-          "path": "releases/looma-pdf/v1.0.0/Looma-PDF-1.0.0.dmg",
-          "fileName": "Looma-PDF-1.0.0.dmg",
+          "path": "releases/looma-pdf/v0.1.0/Looma-PDF-0.1.0.dmg",
+          "fileName": "Looma-PDF-0.1.0.dmg",
           "installerType": ".dmg",
           "sizeBytes": 20100000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
           "requirements": "macOS 12+ (Apple Silicon & Intel)"
+        },
+        "linux-x64-appimage": {
+          "path": "releases/looma-pdf/v0.1.0/Looma-PDF-0.1.0-x86_64.AppImage",
+          "fileName": "Looma-PDF-0.1.0-x86_64.AppImage",
+          "installerType": ".AppImage",
+          "sizeBytes": 23100000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Any 64-bit Linux with glibc 2.35+"
+        },
+        "linux-x64-deb": {
+          "path": "releases/looma-pdf/v0.1.0/looma-pdf_0.1.0_amd64.deb",
+          "fileName": "looma-pdf_0.1.0_amd64.deb",
+          "installerType": ".deb",
+          "sizeBytes": 18100000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Debian 12+ / Ubuntu 22.04+ (64-bit)"
+        },
+        "linux-x64-rpm": {
+          "path": "releases/looma-pdf/v0.1.0/looma-pdf-0.1.0-1.x86_64.rpm",
+          "fileName": "looma-pdf-0.1.0-1.x86_64.rpm",
+          "installerType": ".rpm",
+          "sizeBytes": 18100000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Fedora 38+ (64-bit)"
+        },
+        "win-x64-portable": {
+          "path": "releases/looma-pdf/v0.1.0/Looma-PDF-Portable-0.1.0-x64.zip",
+          "fileName": "Looma-PDF-Portable-0.1.0-x64.zip",
+          "installerType": "Portable x64",
+          "sizeBytes": 15400000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 (64-bit) with WebView2"
+        },
+        "win-arm64-portable": {
+          "path": "releases/looma-pdf/v0.1.0/Looma-PDF-Portable-0.1.0-ARM64.zip",
+          "fileName": "Looma-PDF-Portable-0.1.0-ARM64.zip",
+          "installerType": "Portable ARM64",
+          "sizeBytes": 15400000,
+          "sha256": "PENDING_RELEASE_BUILD_HASH",
+          "requirements": "Windows 10 / 11 on ARM64 with WebView2"
         }
       }
     }

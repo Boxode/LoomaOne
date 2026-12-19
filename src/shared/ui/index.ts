@@ -1,5 +1,6 @@
 export { BentoCard } from "./BentoCard";
 export { GitHubMark } from "./GitHubMark";
+export { AppleMark, LinuxMark, WindowsMark } from "./OsMarks";
 export { LightThread } from "./LightThread";
 export { LiquidGlassPanel, type GlassAura } from "./LiquidGlassPanel";
 export { AppEmblem, LoomaInstallerLogo, LoomaOneLogo, LoomaPdfLogo, LoomaStar } from "./LoomaMarks";

@@ -28,7 +28,7 @@ export const desktop: SiteContent["desktop"] = {
     },
   ],
   ctaLabel: "Download Looma One",
-  versionTag: "v1.0.0",
+  versionTag: "v0.1.0",
   requirementsNote: "Windows 10 / 11 (64-bit) · .exe & .msi installers · 8 GB RAM recommended",
   downloadHub: {
     defaultBadge: "RECOMMENDED INSTALLER · SUITE MANAGER",
@@ -37,11 +37,15 @@ export const desktop: SiteContent["desktop"] = {
     platformLabels: {
       win: "Windows (.exe / .msi)",
       mac: "macOS (.dmg)",
+      linux: "Linux (.AppImage / .deb / .rpm)",
     },
     installerBadges: {
       exe: "Standard (.exe)",
       msi: "Enterprise (.msi)",
       dmg: "Universal (.dmg)",
+      appimage: "Portable (.AppImage)",
+      deb: "Debian / Ubuntu (.deb)",
+      rpm: "Fedora / RHEL (.rpm)",
     },
     individualToggleShow: "Prefer to download apps individually?",
     individualToggleHide: "Hide individual installers",

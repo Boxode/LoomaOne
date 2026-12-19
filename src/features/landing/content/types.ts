@@ -202,11 +202,15 @@ export interface DesktopDownloadHubCopy {
   platformLabels: {
     win: string;
     mac: string;
+    linux: string;
   };
   installerBadges: {
     exe: string;
     msi: string;
     dmg: string;
+    appimage: string;
+    deb: string;
+    rpm: string;
   };
   individualToggleShow: string;
   individualToggleHide: string;

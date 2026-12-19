@@ -35,11 +35,11 @@ describe("Core utilities & domain libraries", () => {
 
     const winArtifact = getArtifactForPlatform(catalog.launcher, "win-x64");
     expect(winArtifact?.installerType).toBe(".msi");
-    expect(winArtifact?.url).toContain("Looma-One-Setup-1.0.0.msi");
+    expect(winArtifact?.url).toContain("Looma-One-Setup-0.1.0.msi");
 
     const winExeArtifact = getArtifactForPlatform(catalog.launcher, "win-x64-exe");
     expect(winExeArtifact?.installerType).toBe(".exe");
-    expect(winExeArtifact?.url).toContain("Looma-One-Setup-1.0.0.exe");
+    expect(winExeArtifact?.url).toContain("Looma-One-Setup-0.1.0.exe");
 
     const winArtifacts = getArtifactsForOs(catalog.launcher, "win-x64");
     expect(winArtifacts.map((a) => a.installerType)).toEqual([".exe", ".msi"]);

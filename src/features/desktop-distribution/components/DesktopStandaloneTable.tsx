@@ -31,7 +31,11 @@ export function DesktopStandaloneTable({
   }
 
   const activePlatformLabel =
-    platform === "win-x64" ? copy.platformLabels.win : copy.platformLabels.mac;
+    platform === "win-x64"
+      ? copy.platformLabels.win
+      : platform === "linux-x64"
+        ? copy.platformLabels.linux
+        : copy.platformLabels.mac;
 
   return (
     <div className="overflow-hidden rounded-[6px] border border-[rgba(237,239,245,0.18)] bg-[#080A0F]/95">
