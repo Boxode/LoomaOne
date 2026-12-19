@@ -55,3 +55,15 @@ src/
   If you change the palette, logos or boilerplate, rebuild the zip.
 - `src/shared/layout/editorial/`: shared frame (`BlueprintBackdrop`, `PageCoordinateStrip`,
   `EditorialHero`, `SectionHeading`) used by the legal pages, blog and press kit.
+
+## Account and security
+
+- `src/features/account/`: `/account` (profile, two-step verification, password, email, sessions,
+  subscription placeholder, delete account). Pure rules live in `lib/` (`account-validation`,
+  `fresh-auth`, `rate-limit`), server-only code in `server/` (`guard`, `admin-client`,
+  `account-context`), and the sensitive routes in `src/app/api/account/{delete,password,email}`.
+- `src/features/billing/`: Polar.sh integration (`server/polar-client`, `server/polar-subscriptions`,
+  pure `lib/subscription-summary`). Used only by `/api/account/subscription`; see `docs/BILLING.md`.
+- `features/auth` owns sign-in and the second-factor challenge (`MfaChallengeForm`, `lib/mfa`).
+- See `docs/ACCOUNT-SECURITY.md` for what is enforced in code versus what must be enabled in the
+  Supabase dashboard.

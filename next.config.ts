@@ -10,7 +10,7 @@ const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   `script-src ${SCRIPT_SRC}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://cdn.getlooma.one",
+  "img-src 'self' data: blob: https://cdn.getlooma.one https://*.supabase.co https://lh3.googleusercontent.com https://avatars.githubusercontent.com",
   "font-src 'self' data:",
   "connect-src 'self' https://cdn.getlooma.one https://*.supabase.co",
   "frame-ancestors 'none'",
@@ -66,6 +66,10 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: SECURITY_HEADERS,
+      },
+      {
+        source: "/(account|login|api/account/.*)",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
       },
     ];
   },
