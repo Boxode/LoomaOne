@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Home, LifeBuoy, Monitor, Sparkles } from "lucide-react";
 import type { AppKey, SiteContent } from "@/features/landing/content";
+import { useSignedIn } from "@/features/auth/hooks/useSignedIn";
 import { useLocale } from "@/shared/layout/LocaleProvider";
 import { AppEmblem, LoomaPdfLogo } from "@/shared/ui";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -15,6 +16,7 @@ interface NavbarMobileDrawerProps {
 
 export function NavbarMobileDrawer({ nav, onClose }: NavbarMobileDrawerProps) {
   const { isSpanish } = useLocale();
+  const signedIn = useSignedIn();
   return (
     <div
       id="mobile-nav-drawer"
@@ -143,21 +145,29 @@ export function NavbarMobileDrawer({ nav, onClose }: NavbarMobileDrawerProps) {
           </span>
           <LanguageSwitcher compact />
         </div>
-        <div className="grid grid-cols-2 gap-2">
+        <div className={signedIn ? "grid grid-cols-1 gap-2" : "grid grid-cols-2 gap-2"}>
           <Link
-            href="/login"
+            href={signedIn ? "/account" : "/login"}
             onClick={onClose}
             className="flex items-center justify-center rounded-[4px] border border-[rgba(237,239,245,0.18)] bg-[#0A0D14] px-3 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-(--text)"
           >
-            {isSpanish ? "Iniciar sesión" : "Sign in"}
+            {signedIn
+              ? isSpanish
+                ? "Mi cuenta"
+                : "Account"
+              : isSpanish
+                ? "Iniciar sesión"
+                : "Sign in"}
           </Link>
-          <Link
-            href="/signup"
-            onClick={onClose}
-            className="flex items-center justify-center rounded-[4px] border border-[rgba(255,244,224,0.35)] bg-[rgba(255,244,224,0.08)] px-3 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-(--ai-star)"
-          >
-            {isSpanish ? "Crear cuenta" : "Sign up"}
-          </Link>
+          {!signedIn && (
+            <Link
+              href="/signup"
+              onClick={onClose}
+              className="flex items-center justify-center rounded-[4px] border border-[rgba(255,244,224,0.35)] bg-[rgba(255,244,224,0.08)] px-3 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-(--ai-star)"
+            >
+              {isSpanish ? "Crear cuenta" : "Sign up"}
+            </Link>
+          )}
         </div>
         <Link
           href="/#hero"

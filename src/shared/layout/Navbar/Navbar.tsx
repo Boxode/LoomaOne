@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Home, Menu, X } from "lucide-react";
 import type { SiteContent } from "@/features/landing/content";
 import { useLocale } from "@/shared/layout/LocaleProvider";
+import { useSignedIn } from "@/features/auth/hooks/useSignedIn";
 import { LoomaOneLogo } from "@/shared/ui";
 import { cn } from "@/shared/lib/utils";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -21,6 +22,7 @@ interface NavbarProps {
  */
 export function Navbar({ nav: navOverride }: NavbarProps) {
   const { content, isSpanish } = useLocale();
+  const signedIn = useSignedIn();
   const nav = navOverride ?? content.nav;
   const {
     hidden,
@@ -179,11 +181,11 @@ export function Navbar({ nav: navOverride }: NavbarProps) {
           <div onMouseEnter={scheduleClose} className="flex shrink-0 items-center gap-2">
             <LanguageSwitcher />
             <Link
-              href="/login"
+              href={signedIn ? "/account" : "/login"}
               onClick={() => setOpenMenu(null)}
               className="hidden items-center rounded-[4px] border border-[rgba(237,239,245,0.16)] bg-[#0A0D14] px-3 py-2 font-mono text-[0.66rem] uppercase tracking-[0.08em] whitespace-nowrap text-(--muted-strong) transition-colors hover:border-[rgba(255,244,224,0.35)] hover:text-(--text) md:inline-flex"
             >
-              {isSpanish ? "Entrar" : "Sign in"}
+              {signedIn ? (isSpanish ? "Mi cuenta" : "Account") : isSpanish ? "Entrar" : "Sign in"}
             </Link>
             <Link
               href="/#hero"
