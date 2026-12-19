@@ -33,7 +33,7 @@
         "installerType": ".dmg",
         "sizeBytes": 27400000,
         "sha256": "PENDING_RELEASE_BUILD_HASH",
-        "requirements": "macOS 12+ (Apple Silicon & Intel)"
+        "requirements": "macOS 13.3+ (Apple Silicon & Intel)"
       },
       "linux-x64-appimage": {
         "path": "releases/looma-one/v0.1.0/Looma-One-0.1.0-x86_64.AppImage",
@@ -110,7 +110,7 @@
           "installerType": ".dmg",
           "sizeBytes": 21200000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
-          "requirements": "macOS 12+ (Apple Silicon & Intel)"
+          "requirements": "macOS 13.3+ (Apple Silicon & Intel)"
         },
         "linux-x64-appimage": {
           "path": "releases/looma-docs/v0.1.0/Looma-Docs-0.1.0-x86_64.AppImage",
@@ -186,7 +186,7 @@
           "installerType": ".dmg",
           "sizeBytes": 21800000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
-          "requirements": "macOS 12+ (Apple Silicon & Intel)"
+          "requirements": "macOS 13.3+ (Apple Silicon & Intel)"
         },
         "linux-x64-appimage": {
           "path": "releases/looma-sheets/v0.1.0/Looma-Sheets-0.1.0-x86_64.AppImage",
@@ -262,7 +262,7 @@
           "installerType": ".dmg",
           "sizeBytes": 22900000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
-          "requirements": "macOS 12+ (Apple Silicon & Intel)"
+          "requirements": "macOS 13.3+ (Apple Silicon & Intel)"
         },
         "linux-x64-appimage": {
           "path": "releases/looma-slides/v0.1.0/Looma-Slides-0.1.0-x86_64.AppImage",
@@ -338,7 +338,7 @@
           "installerType": ".dmg",
           "sizeBytes": 20100000,
           "sha256": "PENDING_RELEASE_BUILD_HASH",
-          "requirements": "macOS 12+ (Apple Silicon & Intel)"
+          "requirements": "macOS 13.3+ (Apple Silicon & Intel)"
         },
         "linux-x64-appimage": {
           "path": "releases/looma-pdf/v0.1.0/Looma-PDF-0.1.0-x86_64.AppImage",

@@ -104,7 +104,7 @@ export const APP_DOWNLOADS_EN: AppDownloadsCopy = {
     "Not sure which? Ubuntu, Debian and Mint: .deb · Fedora and openSUSE: .rpm · Arch and the rest: AppImage.",
   osMeta: {
     windows: "Windows 10 / 11 · 64-bit",
-    macos: "macOS 12+ · Apple Silicon & Intel",
+    macos: "macOS 13.3+ · Apple Silicon & Intel",
     linux: "x86_64 · glibc 2.35+",
   },
   standaloneSoon: (app) =>
@@ -145,7 +145,7 @@ export const APP_DOWNLOADS_ES: AppDownloadsCopy = {
     "¿No sabes cuál? Ubuntu, Debian y Mint: .deb · Fedora y openSUSE: .rpm · Arch y el resto: AppImage.",
   osMeta: {
     windows: "Windows 10 / 11 · 64 bits",
-    macos: "macOS 12+ · Apple Silicon e Intel",
+    macos: "macOS 13.3+ · Apple Silicon e Intel",
     linux: "x86_64 · glibc 2.35+",
   },
   standaloneSoon: (app) =>

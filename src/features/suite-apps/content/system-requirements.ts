@@ -44,12 +44,12 @@ export interface SystemRequirements {
 const OS_MIN: Bilingual<OsLines> = {
   "en": {
     windows: "Windows 10 (64-bit) with WebView2 (preinstalled on Windows 11)",
-    macos: "macOS 12 Monterey · Apple Silicon or Intel",
+    macos: "macOS 13.3 Ventura · Apple Silicon or Intel",
     linux: "64-bit Linux · glibc 2.35+ · WebKitGTK 4.1",
   },
   "es-MX": {
     windows: "Windows 10 (64 bits) con WebView2 (ya incluido en Windows 11)",
-    macos: "macOS 12 Monterey · Apple Silicon o Intel",
+    macos: "macOS 13.3 Ventura · Apple Silicon o Intel",
     linux: "Linux de 64 bits · glibc 2.35+ · WebKitGTK 4.1",
   },
 };
