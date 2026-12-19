@@ -117,6 +117,21 @@ export function detectPlatform(fileName: string): PlatformKey | null {
   return null;
 }
 
+const MSI_LOCALE = /[_.]([a-z]{2,3}-[a-z]{2,4})\.msi$/i;
+
+/**
+ * Between two files for the same slot, returns the name of the one to keep when they are the
+ * same installer in different languages (only .msi files carry a locale), preferring en-US.
+ * Returns null when the two are not locale variants of each other, or neither is en-US.
+ */
+export function preferLocaleVariant(a: string, b: string): string | null {
+  const [la, lb] = [MSI_LOCALE.exec(a)?.[1], MSI_LOCALE.exec(b)?.[1]];
+  if (!la || !lb || la.toLowerCase() === lb.toLowerCase()) return null;
+  if (la.toLowerCase() === "en-us") return a;
+  if (lb.toLowerCase() === "en-us") return b;
+  return null;
+}
+
 /** Validates the dispatch payload. Throws with a precise message so the workflow log is useful. */
 export function parsePayload(raw: unknown, allowedOwners: string[]): Required<DispatchPayload> {
   if (!raw || typeof raw !== "object") throw new Error("Payload must be a JSON object.");
@@ -185,16 +200,28 @@ export async function applyRelease(options: ApplyOptions): Promise<Catalog> {
     );
   }
 
-  const platforms: Record<string, CatalogArtifact> = {};
+  // Pick one file per platform slot first, so a discarded duplicate is never downloaded to be hashed.
+  const chosen = new Map<PlatformKey, ReleaseAsset>();
   for (const asset of assets) {
     if (!Number.isInteger(asset.size) || asset.size <= 0) continue;
     const key = detectPlatform(asset.name);
     if (!key) continue;
-    if (platforms[key]) {
-      throw new Error(
-        `Two release files map to ${key}: ${platforms[key].fileName}, ${asset.name}.`
-      );
+    const existing = chosen.get(key);
+    if (!existing) {
+      chosen.set(key, asset);
+      continue;
     }
+    // Tauri builds one .msi per WiX language (e.g. _en-US.msi and _es-ES.msi). The site has a
+    // single .msi slot, so the English one wins; any other ambiguity is still an error.
+    const preferred = preferLocaleVariant(existing.name, asset.name);
+    if (!preferred) {
+      throw new Error(`Two release files map to ${key}: ${existing.name}, ${asset.name}.`);
+    }
+    if (preferred === asset.name) chosen.set(key, asset);
+  }
+
+  const platforms: Record<string, CatalogArtifact> = {};
+  for (const [key, asset] of chosen) {
     platforms[key] = {
       path: `releases/${payload.app}/${payload.tag}/${asset.name}`,
       fileName: asset.name,

@@ -32,6 +32,9 @@ exact repository. Downloads switch from the CDN placeholders to GitHub Releases 
   **real** assets: file name, size and sha256 (GitHub's `digest`, or it hashes the download).
 - File type → slot: `.msi` Windows, `.exe` Windows installer, `*portable*.zip` (+ `arm64`) portable,
   `.dmg` macOS, `.AppImage` / `.deb` / `.rpm` Linux. Anything else (`latest.json`, `.sig`, …) is ignored.
+- Tauri builds one `.msi` per WiX language (`…_en-US.msi`, `…_es-ES.msi`). The site has a single `.msi`
+  slot, so the **`en-US`** one is used and the other variants stay on the release page. Any other case of two
+  files for one slot still fails the run, so a wrong release is never published silently.
 - The entry's platforms are **rebuilt** from the release, so a platform missing from a new release
   disappears instead of linking to a file that no longer exists.
 - Both copies of the catalog are rewritten identically:

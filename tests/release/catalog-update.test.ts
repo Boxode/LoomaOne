@@ -5,6 +5,7 @@ import {
   compareVersions,
   detectPlatform,
   parsePayload,
+  preferLocaleVariant,
   type Catalog,
 } from "../../scripts/catalog-update.mts";
 import { hydrateCdnCatalog, type CdnCatalogRaw } from "@/features/desktop-distribution/lib/cdn";
@@ -164,6 +165,30 @@ describe("applyRelease", () => {
     await expect(
       applyRelease({ catalog, payload, hashDownload, assets: [asset("a.msi"), asset("b.msi")] })
     ).rejects.toThrow(/Two release files/);
+  });
+
+  it("keeps the en-US .msi when Tauri builds one .msi per language", async () => {
+    for (const names of [
+      ["Looma.Docs_0.2.0_x64_es-ES.msi", "Looma.Docs_0.2.0_x64_en-US.msi"],
+      ["Looma.Docs_0.2.0_x64_en-US.msi", "Looma.Docs_0.2.0_x64_es-ES.msi"],
+    ]) {
+      const next = await applyRelease({
+        catalog,
+        payload,
+        hashDownload,
+        assets: names.map((n) => asset(n)),
+      });
+      const docs = next.apps.find((a) => a.id === "looma-docs")!;
+      expect(docs.platforms["win-x64"]!.fileName).toBe("Looma.Docs_0.2.0_x64_en-US.msi");
+    }
+  });
+
+  it("only treats .msi files that differ by locale as variants", () => {
+    expect(preferLocaleVariant("a_es-ES.msi", "a_en-US.msi")).toBe("a_en-US.msi");
+    expect(preferLocaleVariant("a_es-ES.msi", "a_fr-FR.msi")).toBeNull();
+    expect(preferLocaleVariant("a_en-US.msi", "a_en-US.msi")).toBeNull();
+    expect(preferLocaleVariant("a.msi", "b.msi")).toBeNull();
+    expect(preferLocaleVariant("a_en-US.exe", "a_es-ES.exe")).toBeNull();
   });
 
   it("produces direct GitHub Release download links", async () => {
