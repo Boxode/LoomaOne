@@ -81,17 +81,13 @@ describe("AppDownloadsSection", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("YOUR SYSTEM")).toBeInTheDocument();
     const links = screen.getAllByRole("link").map((a) => a.getAttribute("href") ?? "");
-    for (const ext of [
-      ".dmg",
-      ".exe",
-      ".msi",
-      "-x64.zip",
-      "-ARM64.zip",
-      ".AppImage",
-      ".deb",
-      ".rpm",
-    ]) {
-      expect(links.some((h) => h.includes("looma-docs") && h.endsWith(ext))).toBe(true);
+    // Real release files are named by GitHub ("Looma.Docs_0.1.0_amd64.deb"), so match loosely.
+    // There is no Windows ARM64 portable: Looma Docs does not build one.
+    for (const ext of [".dmg", ".exe", ".msi", "-x64.zip", ".AppImage", ".deb", ".rpm"]) {
+      expect(
+        links.some((h) => /looma[-.]docs/i.test(h) && h.endsWith(ext)),
+        `missing a Looma Docs download ending in ${ext}`
+      ).toBe(true);
     }
     expect(screen.getByRole("link", { name: /Standalone for Linux/i })).toHaveAttribute(
       "href",
