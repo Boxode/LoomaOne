@@ -19,9 +19,9 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
     subheadline:
       "Built on Rust and Tauri v2 with our own OpenXML layout engine, system TrueType metrics, full 11-tab ribbon, offline local AI, and direct MCP server support.",
     metaLine:
-      "v1.0.0 available · Rust + Tauri v2 (zero Electron) · Native .docx, PDF, Local AI & BYOK",
+      "v0.1.0 available · Rust + Tauri v2 (zero Electron) · Native .docx, PDF, Local AI & BYOK",
     primaryCta: { label: "Weave a document free", href: "/#hero" },
-    secondaryCta: { label: "Download Desktop", href: "/apps/desktop" },
+    secondaryCta: { label: "Download Looma One", href: "/apps/desktop" },
     formats: ["Native .docx", ".pdf", "MCP (HTTP/stdio)", "Local AI", "BYOK"],
     workbench: {
       kind: "docs",
@@ -167,7 +167,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
       "Describe the calculation you need and inspect the exact formula before applying it. Every range stays live-linked to Docs and Slides.",
     metaLine: "Open .lsht format · Native .xlsx & .csv import/export · Zero black-box numbers",
     primaryCta: { label: "Try Sheets free", href: "/#hero" },
-    secondaryCta: { label: "Download Desktop", href: "/apps/desktop" },
+    secondaryCta: { label: "Download Looma One", href: "/apps/desktop" },
     formats: [".lsht", ".xlsx", ".csv", ".pdf"],
     workbench: {
       kind: "sheets",
@@ -318,7 +318,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
       "Stop taking static screenshots of spreadsheets. Every slide inherits your brand tokens and updates automatically when underlying data changes.",
     metaLine: "Open .lsld format · Clean .pptx & .pdf export · Brand-consistent themes",
     primaryCta: { label: "Weave a deck free", href: "/#hero" },
-    secondaryCta: { label: "Download Desktop", href: "/apps/desktop" },
+    secondaryCta: { label: "Download Looma One", href: "/apps/desktop" },
     formats: [".lsld", ".pptx", ".pdf", "16:9 Live"],
     workbench: {
       kind: "slides",
@@ -458,7 +458,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
       "Process legal contracts and sensitive files locally on your device—zero third-party cloud uploads, permanent redaction, and cryptographic SHA seals.",
     metaLine: "PDF 1.7 / 2.0 & PDF/A-2B · Permanent redaction · Zero watermarks or page limits",
     primaryCta: { label: "Try PDF tools free", href: "/#hero" },
-    secondaryCta: { label: "Download Desktop", href: "/apps/desktop" },
+    secondaryCta: { label: "Download Looma One", href: "/apps/desktop" },
     formats: ["PDF 1.7 / 2.0", "PDF/A-2B", "Offline OCR", "SHA-256 Seal"],
     workbench: {
       kind: "pdf",
@@ -581,7 +581,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
     formats: ["Win 10/11 x64", "macOS Universal", "100% Offline", "Local AI + MCP"],
     workbench: {
       kind: "desktop",
-      installerName: "Looma-One-Setup-1.0.0.msi",
+      installerName: "Looma-One-Setup-0.1.0.msi",
       systemSpecs: "Rust + Tauri v2 · Encrypted local disk · Deterministic sync queue",
       localTasks: [
         {

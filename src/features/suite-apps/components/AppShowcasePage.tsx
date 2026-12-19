@@ -1,7 +1,12 @@
 "use client";
 
 import { useLocale } from "@/shared/layout/LocaleProvider";
-import { getArtifactsForOs, getCdnEntryBySlug } from "@/features/desktop-distribution/lib/cdn";
+import { AppDownloadsSection } from "@/features/desktop-distribution/components/AppDownloadsSection";
+import {
+  getArtifactsForOs,
+  getCdnCatalog,
+  getCdnEntryBySlug,
+} from "@/features/desktop-distribution/lib/cdn";
 import { getAppPage, getSiblingApps, type AppPageData } from "@/features/suite-apps/content/apps";
 import { trackAnalyticsEvent } from "@/shared/lib/analytics";
 import { AppCapabilityMatrix } from "./AppCapabilityMatrix";
@@ -11,6 +16,7 @@ import { ShowcaseHero } from "./showcase/ShowcaseHero";
 import { ShowcaseInstrumentStage } from "./showcase/ShowcaseInstrumentStage";
 import { ShowcaseLaunchBand } from "./showcase/ShowcaseLaunchBand";
 import { ShowcaseSpecLedger } from "./showcase/ShowcaseSpecLedger";
+import { ShowcaseSystemRequirements } from "./showcase/ShowcaseSystemRequirements";
 
 interface AppShowcasePageProps {
   app: AppPageData;
@@ -61,9 +67,7 @@ export function AppShowcasePage({
         app={app}
         isSpanish={isSpanish}
         isOrbitalApp={isOrbitalApp}
-        isInstallerAvailable={isInstallerAvailable}
-        windowsInstallers={windowsInstallers}
-        onInstallerClick={handleInstallerClick}
+        showStandaloneHint={Boolean(cdnEntry) && app.slug !== "desktop"}
       />
       <ShowcaseInstrumentStage app={app} isSpanish={isSpanish} />
 
@@ -78,6 +82,16 @@ export function AppShowcasePage({
       />
 
       <ShowcaseSpecLedger app={app} />
+      {cdnEntry && (
+        <AppDownloadsSection
+          entry={cdnEntry}
+          launcher={getCdnCatalog().launcher}
+          appName={app.name}
+          accentHex={app.accentHex}
+          isLauncherPage={app.slug === "desktop"}
+        />
+      )}
+      <ShowcaseSystemRequirements app={app} />
       <ShowcaseLaunchBand
         app={app}
         isSpanish={isSpanish}

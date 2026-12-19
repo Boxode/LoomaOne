@@ -174,9 +174,9 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
     subheadline:
       "Construido sobre Rust y Tauri v2 con motor de maquetación OpenXML propio, métricas TrueType del sistema, cinta completa de 11 pestañas, IA local offline y conexión directa a servidores MCP.",
     metaLine:
-      "v1.0.0 disponible · Rust + Tauri v2 (cero Electron) · .docx nativo, PDF, IA local y BYOK",
+      "v0.1.0 disponible · Rust + Tauri v2 (cero Electron) · .docx nativo, PDF, IA local y BYOK",
     primaryCta: { label: "Tejer un documento gratis", href: "/#hero" },
-    secondaryCta: { label: "Descargar en Windows", href: "/apps/desktop" },
+    secondaryCta: { label: "Descargar Looma One", href: "/apps/desktop" },
     formats: [".docx nativo", ".pdf", "MCP (HTTP/stdio)", "IA Local", "BYOK"],
     workbench: {
       kind: "docs",
@@ -322,7 +322,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
       "Olvídate de memorizar sintaxis anidadas. Pide un margen, un comparativo o una proyección y obtén la fórmula exacta conectada a tus reportes y láminas.",
     metaLine: "Gratis en web y Windows .msi · Celdas auditables · Compatible con .xlsx y .csv",
     primaryCta: { label: "Generar una hoja gratis", href: "/#hero" },
-    secondaryCta: { label: "Descargar en Windows", href: "/apps/desktop" },
+    secondaryCta: { label: "Descargar Looma One", href: "/apps/desktop" },
     formats: [".lsht", ".xlsx", ".csv", ".tsv", ".pdf"],
     workbench: {
       kind: "sheets",
@@ -477,7 +477,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
       "Construye presentaciones directamente a partir de tus documentos y hojas de cálculo. Si ajustas el presupuesto antes de entrar a sala, tu deck ya está actualizado.",
     metaLine: "Gratis en web y Windows .msi · Temas adaptativos · Exportación limpia a .pptx y PDF",
     primaryCta: { label: "Crear una presentación gratis", href: "/#hero" },
-    secondaryCta: { label: "Descargar en Windows", href: "/apps/desktop" },
+    secondaryCta: { label: "Descargar Looma One", href: "/apps/desktop" },
     formats: [".lsld", ".pptx", ".pdf", "4K PNG"],
     workbench: {
       kind: "slides",
@@ -616,7 +616,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
     metaLine:
       "Gratis en web y Windows .msi · Estándar ISO PDF / PDF/A · OCR y redacción permanente",
     primaryCta: { label: "Abrir Looma PDF gratis", href: "/#hero" },
-    secondaryCta: { label: "Descargar en Windows", href: "/apps/desktop" },
+    secondaryCta: { label: "Descargar Looma One", href: "/apps/desktop" },
     formats: [".pdf", "PDF/A", "OCR", ".docx", "Firma"],
     workbench: {
       kind: "pdf",

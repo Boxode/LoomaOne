@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Download, MonitorDown, Sparkles } from "lucide-react";
-import { formatFileSize } from "@/features/desktop-distribution/lib/cdn";
-import type { CdnArtifact } from "@/features/desktop-distribution/lib/cdn";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import type { AppPageData } from "@/features/suite-apps/content/apps";
 import { AppEmblem, LoomaInstallerLogo, LoomaPdfLogo } from "@/shared/ui";
 
@@ -25,19 +23,11 @@ interface Props {
   app: AppPageData;
   isSpanish: boolean;
   isOrbitalApp: boolean;
-  isInstallerAvailable: boolean;
-  windowsInstallers: CdnArtifact[];
-  onInstallerClick: (installerType: string) => void;
+  /** Show the "download just this app" hint that jumps to the standalone installers. */
+  showStandaloneHint: boolean;
 }
 
-export function ShowcaseHero({
-  app,
-  isSpanish,
-  isOrbitalApp,
-  isInstallerAvailable,
-  windowsInstallers,
-  onInstallerClick: handleInstallerClick,
-}: Props) {
+export function ShowcaseHero({ app, isSpanish, isOrbitalApp, showStandaloneHint }: Props) {
   return (
     <section className="mx-auto max-w-315 px-5 pt-10 pb-12 sm:px-8 sm:pt-14 sm:pb-16">
       <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-12">
@@ -87,53 +77,17 @@ export function ShowcaseHero({
             </Link>
           </div>
 
-          {/* Direct Windows .exe & .msi Installers (or Coming Soon notice) */}
-          {windowsInstallers.length > 0 && (
-            <div className="mt-4 rounded-sm border border-[rgba(237,239,245,0.14)] bg-[#0A0C12] p-3 hidden md:block">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted">
-                  {isSpanish
-                    ? `Instaladores directos Windows · ${app.name}`
-                    : `Direct Windows installers · ${app.name}`}
-                </p>
-                {!isInstallerAvailable && (
-                  <span className="rounded-xs border border-[rgba(255,244,224,0.24)] bg-[#111520] px-2 py-0.5 font-mono text-[0.58rem] uppercase tracking-widest text-ai-star">
-                    {isSpanish ? "Próximamente" : "Coming soon"}
-                  </span>
-                )}
-              </div>
-              <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                {isInstallerAvailable ? (
-                  windowsInstallers.map((artifact) => (
-                    <a
-                      key={artifact.fileName}
-                      href={artifact.url}
-                      download={artifact.fileName}
-                      onClick={() => handleInstallerClick(artifact.installerType)}
-                      className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-[3px] border border-[rgba(237,239,245,0.22)] bg-[#0E1118] px-3 font-mono text-[0.68rem] uppercase tracking-[0.06em] text-text transition-colors hover:border-ai-star hover:text-ai-star"
-                    >
-                      {artifact.installerType === ".exe" ? (
-                        <MonitorDown size={13} aria-hidden="true" className="shrink-0" />
-                      ) : (
-                        <Download size={13} aria-hidden="true" className="shrink-0" />
-                      )}
-                      <span>
-                        {isSpanish ? "Descargar" : "Download"} {artifact.installerType}
-                      </span>
-                      <span className="text-[0.6rem] text-muted tabular-nums">
-                        ({formatFileSize(artifact.sizeBytes)})
-                      </span>
-                    </a>
-                  ))
-                ) : (
-                  <p className="font-mono text-[0.66rem] text-(--muted-strong)">
-                    {isSpanish
-                      ? "Instaladores .exe y .msi disponibles próximamente vía Looma One."
-                      : ".exe & .msi installers coming soon via Looma One."}
-                  </p>
-                )}
-              </div>
-            </div>
+          {showStandaloneHint && (
+            <p className="mt-3 font-mono text-[0.68rem] leading-relaxed text-muted">
+              {isSpanish ? "¿Prefieres descargar solo " : "Prefer to download just "}
+              <span className="text-(--muted-strong)">{app.name}</span>?{" "}
+              <a
+                href="#download-app"
+                className="text-text underline decoration-[rgba(237,239,245,0.32)] underline-offset-4 transition-colors hover:text-ai-star hover:decoration-ai-star"
+              >
+                {isSpanish ? "Ver instaladores individuales ↓" : "See standalone installers ↓"}
+              </a>
+            </p>
           )}
 
           <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.68rem] text-muted">
