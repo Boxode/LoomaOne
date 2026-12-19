@@ -1,4 +1,5 @@
 import type { SiteContent } from "../types";
+import { LAUNCHER_VERSION } from "@/shared/lib/release-versions";
 
 export const faqFinalCta: SiteContent["faqFinalCta"] = {
   telemetry: "T+01:12 · PREGUNTAS FRECUENTES",
@@ -48,7 +49,7 @@ export const faqFinalCta: SiteContent["faqFinalCta"] = {
     promptPlaceholder: "Describe lo que quieres construir hoy...",
     primaryCta: "Probar gratis en la web",
     secondaryCta: "Descargar para Windows",
-    versionTag: "[v0.1.0]",
+    versionTag: `[v${LAUNCHER_VERSION}]`,
     rewindLabel: "Contraer estrella",
   },
 };

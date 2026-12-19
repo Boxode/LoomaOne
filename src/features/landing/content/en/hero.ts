@@ -1,4 +1,5 @@
 import type { SiteContent } from "../types";
+import { LAUNCHER_VERSION } from "@/shared/lib/release-versions";
 
 export const hero: SiteContent["hero"] = {
   telemetryIdle: "CONSTELLATION STANDBY",
@@ -192,7 +193,7 @@ export const hero: SiteContent["hero"] = {
   ],
   primaryCta: "Try free on the web",
   secondaryCta: "Download for Windows",
-  secondaryCtaMeta: "[v0.1.0] · offline .msi",
+  secondaryCtaMeta: `[v${LAUNCHER_VERSION}] · offline .msi`,
   tierLabels: {
     high: "3D OPTICS HIGH",
     medium: "3D OPTICS MEDIUM",

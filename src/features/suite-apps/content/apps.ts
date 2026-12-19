@@ -1,5 +1,6 @@
 import type { Locale } from "@/features/landing/content/types";
 import { APP_PAGES_EN } from "./apps.en";
+import { DOCS_VERSION } from "@/shared/lib/release-versions";
 
 export type AppPageSlug = "docs" | "sheets" | "slides" | "pdf" | "desktop";
 
@@ -173,8 +174,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
     headlineAccent: "IA local y MCP",
     subheadline:
       "Construido sobre Rust y Tauri v2 con motor de maquetación OpenXML propio, métricas TrueType del sistema, cinta completa de 11 pestañas, IA local offline y conexión directa a servidores MCP.",
-    metaLine:
-      "v0.1.0 disponible · Rust + Tauri v2 (cero Electron) · .docx nativo, PDF, IA local y BYOK",
+    metaLine: `v${DOCS_VERSION} disponible · Rust + Tauri v2 (cero Electron) · .docx nativo, PDF, IA local y BYOK`,
     primaryCta: { label: "Tejer un documento gratis", href: "/#hero" },
     secondaryCta: { label: "Descargar Looma One", href: "/apps/desktop" },
     formats: [".docx nativo", ".pdf", "MCP (HTTP/stdio)", "IA Local", "BYOK"],

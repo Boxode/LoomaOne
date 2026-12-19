@@ -10,6 +10,7 @@
     "status": "available",
     "accent": "star",
     "deepLink": "looma://open",
+    "repo": "Boxode/looma-one",
     "platforms": {
       "win-x64": {
         "path": "releases/looma-one/v0.1.0/Looma-One-Setup-0.1.0.msi",
@@ -87,6 +88,7 @@
       "status": "available",
       "accent": "docs",
       "deepLink": "looma://install/looma-docs",
+      "repo": "Boxode/looma-docs",
       "platforms": {
         "win-x64": {
           "path": "releases/looma-docs/v0.1.0/Looma-Docs-Setup-0.1.0.msi",
@@ -163,6 +165,7 @@
       "status": "coming_soon",
       "accent": "sheets",
       "deepLink": "looma://install/looma-sheets",
+      "repo": "Boxode/looma-sheets",
       "platforms": {
         "win-x64": {
           "path": "releases/looma-sheets/v0.1.0/Looma-Sheets-Setup-0.1.0.msi",
@@ -239,6 +242,7 @@
       "status": "coming_soon",
       "accent": "slides",
       "deepLink": "looma://install/looma-slides",
+      "repo": "Boxode/looma-slides",
       "platforms": {
         "win-x64": {
           "path": "releases/looma-slides/v0.1.0/Looma-Slides-Setup-0.1.0.msi",
@@ -315,6 +319,7 @@
       "status": "coming_soon",
       "accent": "pdf",
       "deepLink": "looma://install/looma-pdf",
+      "repo": "Boxode/looma-pdf",
       "platforms": {
         "win-x64": {
           "path": "releases/looma-pdf/v0.1.0/Looma-PDF-Setup-0.1.0.msi",

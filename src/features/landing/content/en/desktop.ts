@@ -1,4 +1,5 @@
 import type { SiteContent } from "../types";
+import { LAUNCHER_VERSION } from "@/shared/lib/release-versions";
 
 export const desktop: SiteContent["desktop"] = {
   telemetry: "T+00:48 · WINDOWS DESKTOP",
@@ -28,7 +29,7 @@ export const desktop: SiteContent["desktop"] = {
     },
   ],
   ctaLabel: "Download Looma One",
-  versionTag: "v0.1.0",
+  versionTag: `v${LAUNCHER_VERSION}`,
   requirementsNote: "Windows 10 / 11 (64-bit) · .exe & .msi installers · 8 GB RAM recommended",
   downloadHub: {
     defaultBadge: "RECOMMENDED INSTALLER · SUITE MANAGER",

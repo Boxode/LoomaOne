@@ -37,6 +37,10 @@ export interface CdnEntryRaw {
   status: AppAvailability;
   accent: CatalogAccent;
   deepLink: string;
+  /** `owner/repo` that publishes this app's GitHub Releases. When set, downloads come from there. */
+  repo?: string;
+  /** Git tag of the release the artifacts belong to (e.g. `v0.1.0`). */
+  tag?: string;
   platforms: Partial<Record<PlatformId, CdnArtifactRaw>>;
 }
 
@@ -50,6 +54,8 @@ export interface CdnEntry {
   status: AppAvailability;
   accent: CatalogAccent;
   deepLink: string;
+  repo?: string;
+  tag?: string;
   platforms: Partial<Record<PlatformId, CdnArtifact>>;
 }
 
@@ -82,6 +88,11 @@ export function resolveCdnUrl(relativePath: string, baseUrl = getCdnBaseUrl()): 
   return `${baseUrl}/${cleanPath}`;
 }
 
+/** Direct download link of a GitHub Release asset (public repositories only). */
+export function githubReleaseUrl(repo: string, tag: string, fileName: string): string {
+  return `https://github.com/${repo}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(fileName)}`;
+}
+
 function hydrateEntry(entry: CdnEntryRaw, baseUrl: string): CdnEntry {
   const platforms: Partial<Record<PlatformId, CdnArtifact>> = {};
   for (const [platformKey, artifact] of Object.entries(entry.platforms) as Array<
@@ -90,7 +101,10 @@ function hydrateEntry(entry: CdnEntryRaw, baseUrl: string): CdnEntry {
     if (!artifact) continue;
     platforms[platformKey] = {
       ...artifact,
-      url: resolveCdnUrl(artifact.path, baseUrl),
+      url:
+        entry.repo && entry.tag
+          ? githubReleaseUrl(entry.repo, entry.tag, artifact.fileName)
+          : resolveCdnUrl(artifact.path, baseUrl),
     };
   }
   return {

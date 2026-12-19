@@ -9,6 +9,7 @@ import { compatibility } from "./compatibility";
 import { pricing } from "./pricing";
 import { faqFinalCta } from "./faqFinalCta";
 import { footer } from "./footer";
+import { LAUNCHER_VERSION } from "@/shared/lib/release-versions";
 
 export const enContent: SiteContent = {
   locale: "en",
@@ -17,7 +18,7 @@ export const enContent: SiteContent = {
     description:
       "Looma One brings together Looma Docs, Looma Sheets, and Looma Slides around one shared AI and one shared context on the web and Windows.",
     domainPlaceholder: "https://getlooma.one",
-    versionPlaceholder: "[v0.1.0]",
+    versionPlaceholder: `[v${LAUNCHER_VERSION}]`,
   },
   skipToContent: "Skip to main content",
   brand: {

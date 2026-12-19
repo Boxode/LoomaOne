@@ -1,4 +1,5 @@
 import type { SiteContent } from "../types";
+import { LAUNCHER_VERSION } from "@/shared/lib/release-versions";
 
 export const hero: SiteContent["hero"] = {
   telemetryIdle: "CONSTELACIÓN EN ESPERA",
@@ -192,7 +193,7 @@ export const hero: SiteContent["hero"] = {
   ],
   primaryCta: "Probar gratis en la web",
   secondaryCta: "Descargar para Windows",
-  secondaryCtaMeta: "[v0.1.0] · .msi sin conexión",
+  secondaryCtaMeta: `[v${LAUNCHER_VERSION}] · .msi sin conexión`,
   tierLabels: {
     high: "ÓPTICA 3D ALTA",
     medium: "ÓPTICA 3D MEDIA",

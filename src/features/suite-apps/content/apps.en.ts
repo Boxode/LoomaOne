@@ -1,4 +1,5 @@
 import type { AppPageData, AppPageSlug } from "./apps";
+import { DOCS_VERSION, LAUNCHER_VERSION } from "@/shared/lib/release-versions";
 
 export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
   docs: {
@@ -18,8 +19,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
     headlineAccent: "Local AI and MCP",
     subheadline:
       "Built on Rust and Tauri v2 with our own OpenXML layout engine, system TrueType metrics, full 11-tab ribbon, offline local AI, and direct MCP server support.",
-    metaLine:
-      "v0.1.0 available · Rust + Tauri v2 (zero Electron) · Native .docx, PDF, Local AI & BYOK",
+    metaLine: `v${DOCS_VERSION} available · Rust + Tauri v2 (zero Electron) · Native .docx, PDF, Local AI & BYOK`,
     primaryCta: { label: "Weave a document free", href: "/#hero" },
     secondaryCta: { label: "Download Looma One", href: "/apps/desktop" },
     formats: ["Native .docx", ".pdf", "MCP (HTTP/stdio)", "Local AI", "BYOK"],
@@ -581,7 +581,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
     formats: ["Win 10/11 x64", "macOS Universal", "100% Offline", "Local AI + MCP"],
     workbench: {
       kind: "desktop",
-      installerName: "Looma-One-Setup-0.1.0.msi",
+      installerName: `Looma-One-Setup-${LAUNCHER_VERSION}.msi`,
       systemSpecs: "Rust + Tauri v2 · Encrypted local disk · Deterministic sync queue",
       localTasks: [
         {
