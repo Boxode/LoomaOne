@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import nextConfig from "../../../next.config";
-import LoginPage from "@/app/login/page";
-import SignupPage from "@/app/signup/page";
+import LoginPage from "@/app/(auth)/login/page";
+import SignupPage from "@/app/(auth)/signup/page";
 import ForgotPasswordPage from "@/app/forgot-password/page";
 import ResetPasswordPage from "@/app/reset-password/page";
 import { LocaleProvider } from "@/shared/layout";
@@ -19,7 +19,7 @@ vi.mock("next/dynamic", () => ({
 describe("Authentication Portal (/login & /signup) and Security Headers", () => {
   it("renders LoginPage in English with Continue with + icon-only Google, Microsoft, and GitHub buttons", async () => {
     const user = userEvent.setup();
-    render(<LoginPage />);
+    render(await LoginPage({ searchParams: Promise.resolve({}) }));
 
     expect(screen.getByRole("heading", { level: 1, name: /Welcome back/i })).toBeInTheDocument();
     expect(screen.queryByText(/ZERO-TRUST/i)).not.toBeInTheDocument();

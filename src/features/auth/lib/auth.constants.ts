@@ -14,7 +14,7 @@ export const OAUTH_PROVIDER_TITLE: Record<OAuthProvider, string> = {
   github: "GitHub",
 };
 
-export const MIN_PASSWORD_LENGTH = 10;
+export const MIN_PASSWORD_LENGTH = 12;
 
 export const STRENGTH_COLORS = [
   "bg-[rgba(237,239,245,0.12)]",

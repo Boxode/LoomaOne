@@ -26,5 +26,11 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(`${origin}/login?error=oauth_exchange_failed`);
   }
 
+  // Accounts with an authenticator app must pass the second factor before the session is usable.
+  const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (assurance?.nextLevel === "aal2" && assurance.currentLevel !== "aal2") {
+    return NextResponse.redirect(`${origin}/login?mfa=1&next=${encodeURIComponent(nextPath)}`);
+  }
+
   return NextResponse.redirect(`${origin}${nextPath}`);
 }

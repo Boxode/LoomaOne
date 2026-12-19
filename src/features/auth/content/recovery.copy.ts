@@ -22,8 +22,8 @@ export function getRecoveryMessages(isSpanish: boolean) {
       "If an account exists for that email, we sent a secure password reset link."
     ),
     passwordTooShort: t(
-      "La nueva contraseña debe tener al menos 10 caracteres.",
-      "Your new password must be at least 10 characters long."
+      "La nueva contraseña debe tener al menos 12 caracteres.",
+      "Your new password must be at least 12 characters long."
     ),
     passwordMismatch: t("Las contraseñas no coinciden.", "Passwords do not match."),
     resetFailed: t(
@@ -41,8 +41,8 @@ export function getRecoveryMessages(isSpanish: boolean) {
     description: (mode: RecoveryMode) =>
       mode === "reset"
         ? t(
-            "Elige una contraseña segura de al menos 10 caracteres. Se almacena cifrada con bcrypt en Supabase Auth.",
-            "Choose a strong password of at least 10 characters. Passwords are salted and hashed with bcrypt by Supabase Auth."
+            "Elige una contraseña segura de al menos 12 caracteres. Se almacena cifrada con bcrypt en Supabase Auth.",
+            "Choose a strong password of at least 12 characters. Passwords are salted and hashed with bcrypt by Supabase Auth."
           )
         : t(
             "Ingresa el correo de tu cuenta y te enviaremos un enlace de un solo uso para cambiar tu contraseña.",

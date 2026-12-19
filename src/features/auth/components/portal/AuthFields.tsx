@@ -146,7 +146,9 @@ function PasswordStrengthMeter({
         {isSpanish ? "Seguridad: " : "Strength: "}
         <span className="text-(--muted-strong)">{label}</span>
         {" · "}
-        {isSpanish ? "Mínimo 10 caracteres" : "Minimum 10 characters"}
+        {isSpanish
+          ? `Mínimo ${MIN_PASSWORD_LENGTH} caracteres`
+          : `Minimum ${MIN_PASSWORD_LENGTH} characters`}
       </p>
     </div>
   );

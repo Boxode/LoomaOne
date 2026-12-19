@@ -27,8 +27,8 @@ export function getAuthMessages(isSpanish: boolean) {
     ),
     emailInvalid: t("Ingresa un correo electrónico válido.", "Please enter a valid email address."),
     passwordTooShort: t(
-      "La contraseña debe tener al menos 10 caracteres.",
-      "Password must be at least 10 characters long."
+      "La contraseña debe tener al menos 12 caracteres.",
+      "Password must be at least 12 characters long."
     ),
     termsRequired: t(
       "Debes aceptar los Términos de Servicio y el Aviso de Privacidad.",

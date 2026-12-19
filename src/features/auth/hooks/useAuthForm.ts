@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import { useLocale } from "@/shared/layout/LocaleProvider";
 import { getAuthMessages } from "../content/auth.copy";
 import {
@@ -10,13 +10,24 @@ import {
   type OAuthProvider,
 } from "../lib/auth.constants";
 import { evaluatePasswordStrength, isValidEmail } from "../lib/auth.helpers";
+import { getMfaState } from "../lib/mfa";
 import { createSupabaseBrowserClient } from "../lib/supabase-browser";
 
 /**
  * State + submit logic for the login/signup portal.
  * The UI components stay presentational and receive everything through this hook.
  */
-export function useAuthForm(mode: AuthMode) {
+interface UseAuthFormOptions {
+  /** Same-origin path to open after sign-in (already sanitised by the page). */
+  nextPath?: string;
+  /** Start on the second-factor step (OAuth callback found an enrolled authenticator). */
+  initialMfa?: boolean;
+}
+
+export function useAuthForm(
+  mode: AuthMode,
+  { nextPath = "/pricing", initialMfa = false }: UseAuthFormOptions = {}
+) {
   const { isSpanish } = useLocale();
   const isSignup = mode === "signup";
   const messages = getAuthMessages(isSpanish);
@@ -30,6 +41,13 @@ export function useAuthForm(mode: AuthMode) {
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [mfaRequired, setMfaRequired] = useState(initialMfa);
+
+  const finishSignIn = useCallback(() => {
+    // Full navigation on purpose: forces the server to read the freshly-set session cookies.
+    window.location.assign(new URL(nextPath, window.location.origin).toString());
+  }, [nextPath]);
+  const dismissMfa = useCallback(() => setMfaRequired(false), []);
 
   const strength = evaluatePasswordStrength(password);
 
@@ -52,7 +70,7 @@ export function useAuthForm(mode: AuthMode) {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: SUPABASE_OAUTH_PROVIDER[provider],
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
         ...(provider === "microsoft" ? { scopes: "email profile openid" } : {}),
       },
     });
@@ -103,13 +121,19 @@ export function useAuthForm(mode: AuthMode) {
     }
 
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    setSubmitting(false);
     if (error) {
+      setSubmitting(false);
       setErrorMessage(messages.invalidCredentials);
       return;
     }
-    // Full navigation on purpose: forces the server to read the freshly-set session cookies.
-    window.location.assign(new URL("/pricing", window.location.origin).toString());
+    const mfa = await getMfaState(supabase);
+    setSubmitting(false);
+    if (mfa?.needsChallenge) {
+      setPassword("");
+      setMfaRequired(true);
+      return;
+    }
+    finishSignIn();
   }
 
   return {
@@ -129,5 +153,8 @@ export function useAuthForm(mode: AuthMode) {
     statusMessage,
     signInWithProvider,
     handleSubmit,
+    mfaRequired,
+    finishSignIn,
+    dismissMfa,
   };
 }

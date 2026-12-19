@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AuthPortal } from "@/features/auth";
+import { sanitizeInternalPath } from "@/shared/lib/security";
 
 export const metadata: Metadata = {
   title: "Sign In | Looma One & Studio",
@@ -11,6 +12,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function LoginPage() {
-  return <AuthPortal mode="login" />;
+interface LoginPageProps {
+  searchParams: Promise<{ next?: string; mfa?: string }>;
+}
+
+export default async function LoginPage({ searchParams }: LoginPageProps) {
+  const { next, mfa } = await searchParams;
+  return (
+    <AuthPortal
+      mode="login"
+      nextPath={sanitizeInternalPath(next, "/pricing")}
+      initialMfa={mfa === "1"}
+    />
+  );
 }
