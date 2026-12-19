@@ -336,8 +336,8 @@ export const ONE_TIME_CREDIT_PACKS_EN: CreditPack[] = [
     code: "TOP-UP // S",
     name: "Explorer Pack",
     credits: 500,
-    priceUsd: "$6",
-    unitRate: "$0.012 / credit",
+    priceUsd: "$5",
+    unitRate: "$0.010 / credit",
     highlight: "~125 Nano Banana images or ~31s on Seedance 2.0",
   },
   {

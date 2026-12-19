@@ -402,8 +402,8 @@ export const ONE_TIME_CREDIT_PACKS: CreditPack[] = [
     code: "RECARGA // S",
     name: "Pack Exploración",
     credits: 500,
-    priceUsd: "$6",
-    unitRate: "$0.012 / crédito",
+    priceUsd: "$5",
+    unitRate: "$0.010 / crédito",
     highlight: "~125 imágenes Nano Banana o ~31 s en Seedance 2.0",
   },
   {

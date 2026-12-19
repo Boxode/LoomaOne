@@ -3,13 +3,19 @@
 import Link from "next/link";
 import { ArrowUpRight, Cpu } from "lucide-react";
 import { useLocale } from "@/shared/layout/LocaleProvider";
+import { CheckoutButton } from "@/features/billing/components/CheckoutButton";
+import { CustomCreditsCard } from "@/features/billing/components/CustomCreditsCard";
+import type { PackId } from "@/features/billing/lib/checkout-catalog";
 import { getPricingContent } from "@/features/pricing/content/pricing";
 
 export function PricingPacksAndByok() {
   const { locale, isSpanish } = useLocale();
   const { creditPacks, shortFaq } = getPricingContent(locale);
   return (
-    <section className="border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-16 sm:py-20">
+    <section
+      id="top-ups"
+      className="scroll-mt-24 border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-16 sm:py-20"
+    >
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Top-Ups */}
@@ -52,16 +58,17 @@ export function PricingPacksAndByok() {
                     </p>
                   </div>
 
-                  <Link
-                    href="/#hero"
+                  <CheckoutButton
+                    item={pack.id as PackId}
                     className="mt-5 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.18)] bg-[#0E1118] font-mono text-[0.66rem] uppercase tracking-[0.08em] text-(--text) transition-colors hover:border-(--ai-star) hover:text-(--ai-star)"
                   >
-                    <span>{isSpanish ? "Recargar al entrar" : "Top up on sign-in"}</span>
+                    <span>{isSpanish ? "Comprar paquete" : "Buy pack"}</span>
                     <ArrowUpRight size={12} aria-hidden="true" />
-                  </Link>
+                  </CheckoutButton>
                 </div>
               ))}
             </div>
+            <CustomCreditsCard />
           </div>
 
           {/* BYOK & Short Billing FAQ */}

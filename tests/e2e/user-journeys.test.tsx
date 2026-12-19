@@ -61,7 +61,7 @@ describe("End-to-End User Journeys", () => {
     expect(screen.getByText("SWITCH TO ANNUAL · -20%")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /AI Image/i }));
-    await user.click(screen.getByRole("button", { name: /Basic/i }));
+    await user.click(screen.getByRole("button", { name: /Basic/i, pressed: false }));
     expect(screen.getByText(/Yield on Basic plan/i)).toBeInTheDocument();
   });
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check, Coins } from "lucide-react";
 import { useLocale } from "@/shared/layout/LocaleProvider";
 import { getPricingContent } from "@/features/pricing/content/pricing";
+import { CheckoutButton } from "@/features/billing/components/CheckoutButton";
 import { LoomaStar } from "@/shared/ui";
 import { cn } from "@/shared/lib/utils";
 import { CATEGORY_ACCENT, getPlanBadgeStyle } from "./pricing.helpers";
@@ -142,20 +143,31 @@ export function PricingPlanMatrix({ billing }: { billing: "annual" | "monthly" }
                 <p className="mb-3 font-mono text-[0.6rem] uppercase tracking-widest text-(--muted)">
                   {plan.ownershipNote}
                 </p>
-                <Link
-                  href={plan.ctaHref}
-                  className={cn(
-                    "inline-flex h-11 w-full items-center justify-center gap-2 rounded-[3px] font-mono text-xs uppercase tracking-[0.08em] transition-all",
+                {(() => {
+                  const ctaClass = cn(
+                    "inline-flex h-11 w-full items-center justify-center gap-2 rounded-[3px] font-mono text-xs uppercase tracking-[0.08em] transition-all disabled:cursor-wait disabled:opacity-70",
                     plan.highlighted
                       ? "border border-[#10B981] bg-[#10B981] font-semibold text-[#05060A] shadow-[3px_3px_0_rgba(16,185,129,0.28)] hover:bg-[#34D399]"
                       : plan.id === "max"
                         ? "border border-[#FFF4E0] bg-[#FFF4E0] font-semibold text-[#05060A] shadow-[3px_3px_0_rgba(255,244,224,0.24)] hover:bg-[#FFF9ED]"
                         : "border border-[rgba(237,239,245,0.22)] bg-[#0E1118] text-(--text) hover:border-(--ai-star) hover:text-(--ai-star)"
-                  )}
-                >
-                  <span>{plan.ctaLabel}</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
+                  );
+                  const content = (
+                    <>
+                      <span>{plan.ctaLabel}</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </>
+                  );
+                  return plan.id === "equipo" ? (
+                    <Link href={plan.ctaHref} className={ctaClass}>
+                      {content}
+                    </Link>
+                  ) : (
+                    <CheckoutButton item={plan.id} interval={billing} className={ctaClass}>
+                      {content}
+                    </CheckoutButton>
+                  );
+                })()}
               </div>
             </article>
           );

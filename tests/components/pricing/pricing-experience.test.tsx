@@ -29,7 +29,7 @@ describe("PricingPageExperience", () => {
     // 1 header row + filtered video rows
     expect(rows).toHaveLength(videoModelsCount + 1);
 
-    await user.click(screen.getByRole("button", { name: /Studio Max/i }));
+    await user.click(screen.getByRole("button", { name: /Studio Max/i, pressed: false }));
     expect(screen.getByText(/Yield on Studio Max plan/i)).toBeInTheDocument();
   });
 });
