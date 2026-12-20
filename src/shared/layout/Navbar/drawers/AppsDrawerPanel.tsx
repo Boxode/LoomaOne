@@ -103,7 +103,7 @@ export function AppsDrawerPanel({ nav, isSpanish, onClose, onOpenMenu }: Props) 
           <div className="divide-y divide-[rgba(237,239,245,0.1)]">
             {memoryItem && (
               <Link
-                href={memoryItem.href ?? "/#contexto"}
+                href={memoryItem.href ?? "/#shared-context"}
                 onClick={onClose}
                 className="group flex items-start gap-3 p-4 transition-colors hover:bg-[rgba(255,244,224,0.04)]"
               >

@@ -12,7 +12,7 @@ interface CompatibilitySectionProps {
 export function CompatibilitySection({ content }: CompatibilitySectionProps) {
   return (
     <section
-      id="compatibilidad"
+      id="compatibility"
       aria-labelledby="compatibility-heading"
       className="relative z-(--z-content) border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
     >

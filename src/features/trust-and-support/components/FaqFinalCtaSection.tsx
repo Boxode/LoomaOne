@@ -102,7 +102,7 @@ export function FaqFinalCtaSection({ content }: FaqFinalCtaSectionProps) {
 
       {/* FINAL ARCHITECTURAL CTA */}
       <section
-        id="cta-final"
+        id="final-cta"
         aria-labelledby="final-cta-heading"
         className="relative z-(--z-content) overflow-hidden border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
       >
@@ -146,7 +146,7 @@ export function FaqFinalCtaSection({ content }: FaqFinalCtaSectionProps) {
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
               <a
-                href="#escritorio"
+                href="#desktop"
                 className="inline-flex h-10 items-center gap-2 rounded-[3px] border border-[rgba(237,239,245,0.2)] bg-[#0B0E14] px-4 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-(--text) transition-colors hover:border-(--ai-star)"
               >
                 <MonitorDown size={14} aria-hidden="true" />

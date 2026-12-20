@@ -199,7 +199,7 @@ export const FAQ_ENTRIES_EN: FaqEntry[] = [
 
 export const PRIVACY_SECTIONS_EN: LegalSection[] = [
   {
-    id: "alcance",
+    id: "scope",
     index: "01",
     title: "Data Controller, Scope & Regulatory Alignment",
     paragraphs: [
@@ -208,7 +208,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "datos-tratados",
+    id: "data-processed",
     index: "02",
     title: "Categories of Personal & Operational Data Processed",
     paragraphs: [
@@ -223,7 +223,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "bases-legales",
+    id: "legal-bases",
     index: "03",
     title: "Legal Bases & Purposes of Processing",
     paragraphs: ["We process personal data exclusively where a valid legal basis applies:"],
@@ -235,7 +235,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "politica-ia",
+    id: "ai-policy",
     index: "04",
     title: "Artificial Intelligence Processing, Zero-Training & Context Isolation",
     paragraphs: [
@@ -244,7 +244,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "escritorio-offline",
+    id: "offline-desktop",
     index: "05",
     title: "Local-First Desktop Architecture, Built-In Local AI, BYOK & MCP",
     paragraphs: [
@@ -253,7 +253,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "cookies-almacenamiento",
+    id: "cookies-storage",
     index: "06",
     title: "Cookies, Local Storage & Zero Ad-Tracking Policy",
     paragraphs: [
@@ -262,7 +262,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "subprocesadores-transferencias",
+    id: "subprocessors-transfers",
     index: "07",
     title: "Sub-processors, Disclosure & International Data Transfers",
     paragraphs: [
@@ -271,7 +271,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "retencion-eliminacion",
+    id: "retention-deletion",
     index: "08",
     title: "Data Retention Schedules & Secure Erasure",
     paragraphs: [
@@ -285,7 +285,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "seguridad",
+    id: "security",
     index: "09",
     title: "Technical & Organizational Security Controls",
     paragraphs: [
@@ -299,7 +299,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "derechos",
+    id: "rights",
     index: "10",
     title: "Your Data Protection Rights (GDPR, CCPA/CPRA & LFPDPPP)",
     paragraphs: [
@@ -313,7 +313,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "menores",
+    id: "minors",
     index: "11",
     title: "Children's Privacy & Minimum Age",
     paragraphs: [
@@ -321,7 +321,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "contacto-privacidad",
+    id: "privacy-contact",
     index: "12",
     title: "Governance, Policy Revisions & Direct Privacy Channel",
     paragraphs: [
@@ -333,7 +333,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
 
 export const TERMS_SECTIONS_EN: LegalSection[] = [
   {
-    id: "aceptacion",
+    id: "acceptance",
     index: "01",
     title: "Binding Agreement, Eligibility & Organizational Authority",
     paragraphs: [
@@ -342,7 +342,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "arquitectura-servicios",
+    id: "service-architecture",
     index: "02",
     title: "Scope of Services & Open-Source Ecosystem",
     paragraphs: [
@@ -351,7 +351,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "cuentas-seguridad",
+    id: "accounts-security",
     index: "03",
     title: "Account Registration, Credentials & Workspace Administration",
     paragraphs: [
@@ -359,7 +359,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "propiedad",
+    id: "ownership",
     index: "04",
     title: "Intellectual Property & 100% Customer Content Ownership",
     paragraphs: [
@@ -368,7 +368,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "licencia",
+    id: "license",
     index: "05",
     title: "Software License, Acceptable Use & Prohibited Conduct",
     paragraphs: [
@@ -382,7 +382,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "ia-byok-mcp",
+    id: "ai-byok-mcp",
     index: "06",
     title: "Artificial Intelligence Outputs, Human Verification, BYOK & MCP",
     paragraphs: [
@@ -391,7 +391,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "planes-creditos",
+    id: "plans-credits",
     index: "07",
     title: "Plans, Billing, Cloud AI Credits, Top-Up Packs & Refunds",
     paragraphs: [
@@ -405,7 +405,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "compatibilidad",
+    id: "compatibility",
     index: "08",
     title: "File Compatibility, Open Formats & Security Exclusion of Macros",
     paragraphs: [
@@ -414,7 +414,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "disponibilidad",
+    id: "availability",
     index: "09",
     title: "Service Availability, Offline Continuity & Product Evolution",
     paragraphs: [
@@ -423,7 +423,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "garantias-responsabilidad",
+    id: "warranties-liability",
     index: "10",
     title: "Disclaimer of Warranties & Limitation of Liability",
     paragraphs: [
@@ -432,7 +432,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "indemnizacion-terminacion",
+    id: "indemnification-termination",
     index: "11",
     title: "Indemnification, Suspension & Termination",
     paragraphs: [
@@ -441,7 +441,7 @@ export const TERMS_SECTIONS_EN: LegalSection[] = [
     ],
   },
   {
-    id: "contacto-legal",
+    id: "legal-contact",
     index: "12",
     title: "Amendments, Severability, Force Majeure & Direct Legal Contact",
     paragraphs: [

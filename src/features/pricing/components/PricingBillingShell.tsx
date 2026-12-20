@@ -9,7 +9,7 @@ interface PricingBillingShellProps {
 }
 
 /**
- * Architectural billing switchboard setting `data-billing` on #precios
+ * Architectural billing switchboard setting `data-billing` on #pricing
  * so all pricing tiers stay Server-rendered with zero hydration overhead.
  */
 export function PricingBillingShell({ billingMonthly, billingAnnual }: PricingBillingShellProps) {
@@ -17,7 +17,7 @@ export function PricingBillingShell({ billingMonthly, billingAnnual }: PricingBi
 
   function selectBilling(next: "monthly" | "annual") {
     setBilling(next);
-    document.getElementById("precios")?.setAttribute("data-billing", next);
+    document.getElementById("pricing")?.setAttribute("data-billing", next);
   }
 
   return (

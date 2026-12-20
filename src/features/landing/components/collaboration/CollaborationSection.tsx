@@ -17,12 +17,12 @@ import { CollaborationTelemetryStrip } from "./CollaborationTelemetryStrip";
 export function CollaborationSection({ content }: CollaborationSectionProps) {
   return (
     <section
-      id="colaboracion"
+      id="collaboration"
       data-collab-step="0"
       aria-labelledby="collaboration-heading"
       className="relative z-(--z-content) border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
     >
-      <CollaborationCursorDriver sectionId="colaboracion" />
+      <CollaborationCursorDriver sectionId="collaboration" />
 
       {/* Subtle architectural drafting grid backdrop */}
       <div

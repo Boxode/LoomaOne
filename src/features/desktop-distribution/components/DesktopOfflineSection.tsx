@@ -40,7 +40,7 @@ export function DesktopOfflineSection({ content }: DesktopOfflineSectionProps) {
 
   return (
     <section
-      id="escritorio"
+      id="desktop"
       aria-labelledby="desktop-heading"
       className="relative z-(--z-content) border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
     >
@@ -110,7 +110,7 @@ export function DesktopOfflineSection({ content }: DesktopOfflineSectionProps) {
           <div className="flex flex-col lg:col-span-7">
             <CapsuleLandingFrame />
             <div
-              id="escritorio-capsule"
+              id="desktop-capsule"
               data-landed="false"
               className="flex flex-1 flex-col -translate-y-8 scale-[0.96] opacity-70 transition-all duration-1000 ease-(--ease-cosmic) data-[landed=true]:translate-y-0 data-[landed=true]:scale-100 data-[landed=true]:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:opacity-100"
             >

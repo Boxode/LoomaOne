@@ -27,13 +27,13 @@ export function SharedContextSection({ content }: SharedContextSectionProps) {
 
   return (
     <section
-      id="contexto"
+      id="shared-context"
       data-scenario={defaultScenarioId}
       data-thread={defaultThreadId}
       aria-labelledby="shared-context-heading"
       className="relative z-(--z-content) border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"
     >
-      <SharedContextDriver sectionId="contexto" />
+      <SharedContextDriver sectionId="shared-context" />
 
       {/* Subtle architectural drafting grid backdrop (no blurry SaaS blobs) */}
       <div

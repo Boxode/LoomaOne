@@ -100,7 +100,7 @@ export function LegalDocumentLedger({
                   </ul>
                 )}
 
-                {(section.id === "contacto-privacidad" || section.id === "contacto-legal") && (
+                {(section.id === "privacy-contact" || section.id === "legal-contact") && (
                   <div className="mt-5">
                     <Link
                       href="/contact"

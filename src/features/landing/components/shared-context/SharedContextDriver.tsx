@@ -8,7 +8,7 @@ interface SharedContextDriverProps {
 
 /**
  * Delegated interaction driver for Section 3 ("Looma One" shared context).
- * Updates data-scenario, data-thread, and aria-pressed attributes on #contexto
+ * Updates data-scenario, data-thread, and aria-pressed attributes on #shared-context
  * without hydrating the full SVG constellation & cards tree.
  */
 export function SharedContextDriver({ sectionId }: SharedContextDriverProps) {

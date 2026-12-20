@@ -34,7 +34,7 @@ export function PricingCreditCatalog({
 
   return (
     <section
-      id="modelos"
+      id="models"
       aria-labelledby="models-ledger-heading"
       className="border-t border-[rgba(237,239,245,0.14)] bg-[#06070B] py-16 sm:py-20"
     >

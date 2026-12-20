@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 
-/** Observes #escritorio-capsule viewport entry and triggers the landing transition via data attribute. */
+/** Observes #desktop-capsule viewport entry and triggers the landing transition via data attribute. */
 export function CapsuleLandingFrame() {
   useEffect(() => {
-    const el = document.getElementById("escritorio-capsule");
+    const el = document.getElementById("desktop-capsule");
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }

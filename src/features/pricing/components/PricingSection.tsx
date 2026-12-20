@@ -16,7 +16,7 @@ interface PricingSectionProps {
 export function PricingSection({ content }: PricingSectionProps) {
   return (
     <section
-      id="precios"
+      id="pricing"
       data-billing="annual"
       aria-labelledby="pricing-heading"
       className="group/pricing relative z-(--z-content) scroll-mt-20 border-t border-[rgba(237,239,245,0.14)] bg-[#05060A] py-20 sm:py-28"

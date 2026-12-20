@@ -238,7 +238,7 @@ export interface LegalSection {
 
 export const PRIVACY_SECTIONS: LegalSection[] = [
   {
-    id: "alcance",
+    id: "scope",
     index: "01",
     title: "Responsable del tratamiento, alcance y marco normativo",
     paragraphs: [
@@ -247,7 +247,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "datos-tratados",
+    id: "data-processed",
     index: "02",
     title: "Categorías de datos personales y operativos tratados",
     paragraphs: [
@@ -262,7 +262,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "bases-legales",
+    id: "legal-bases",
     index: "03",
     title: "Bases legales y finalidades del tratamiento",
     paragraphs: [
@@ -276,7 +276,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "politica-ia",
+    id: "ai-policy",
     index: "04",
     title: "Procesamiento de Inteligencia Artificial, Cero Entrenamiento y aislamiento",
     paragraphs: [
@@ -285,7 +285,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "escritorio-offline",
+    id: "offline-desktop",
     index: "05",
     title: "Arquitectura Local-First en escritorio, IA Local Integrada, BYOK y MCP",
     paragraphs: [
@@ -294,7 +294,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "cookies-almacenamiento",
+    id: "cookies-storage",
     index: "06",
     title: "Cookies, almacenamiento local y política de cero rastreadores publicitarios",
     paragraphs: [
@@ -303,7 +303,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "subprocesadores-transferencias",
+    id: "subprocessors-transfers",
     index: "07",
     title: "Subprocesadores, transferencias internacionales y no venta de datos",
     paragraphs: [
@@ -312,7 +312,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "retencion-eliminacion",
+    id: "retention-deletion",
     index: "08",
     title: "Plazos de conservación y eliminación segura",
     paragraphs: [
@@ -326,7 +326,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "seguridad",
+    id: "security",
     index: "09",
     title: "Controles de seguridad técnica y organizativa",
     paragraphs: [
@@ -340,7 +340,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "derechos",
+    id: "rights",
     index: "10",
     title: "Tus derechos de protección de datos (ARCO / LFPDPPP, GDPR y CCPA)",
     paragraphs: [
@@ -354,7 +354,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "menores",
+    id: "minors",
     index: "11",
     title: "Privacidad de menores de edad",
     paragraphs: [
@@ -362,7 +362,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "contacto-privacidad",
+    id: "privacy-contact",
     index: "12",
     title: "Gobernanza, modificaciones al aviso y canal directo de privacidad",
     paragraphs: [
@@ -374,7 +374,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
 
 export const TERMS_SECTIONS: LegalSection[] = [
   {
-    id: "aceptacion",
+    id: "acceptance",
     index: "01",
     title: "Acuerdo vinculante, capacidad legal y representación corporativa",
     paragraphs: [
@@ -383,7 +383,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "arquitectura-servicios",
+    id: "service-architecture",
     index: "02",
     title: "Alcance de los Servicios y ecosistema de código abierto",
     paragraphs: [
@@ -392,7 +392,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "cuentas-seguridad",
+    id: "accounts-security",
     index: "03",
     title: "Registro de cuenta, credenciales y administración de espacios",
     paragraphs: [
@@ -400,7 +400,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "propiedad",
+    id: "ownership",
     index: "04",
     title: "Propiedad intelectual y titularidad del 100% de tu contenido",
     paragraphs: [
@@ -409,7 +409,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "licencia",
+    id: "license",
     index: "05",
     title: "Licencia de software, uso aceptable y conductas prohibidas",
     paragraphs: [
@@ -423,7 +423,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "ia-byok-mcp",
+    id: "ai-byok-mcp",
     index: "06",
     title: "Salidas de Inteligencia Artificial, verificación humana, BYOK y MCP",
     paragraphs: [
@@ -432,7 +432,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "planes-creditos",
+    id: "plans-credits",
     index: "07",
     title: "Planes, facturación, créditos de IA en la nube, recargas y reembolsos",
     paragraphs: [
@@ -446,7 +446,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "compatibilidad",
+    id: "compatibility",
     index: "08",
     title: "Compatibilidad de formatos abiertos y exclusión de macros heredadas",
     paragraphs: [
@@ -455,7 +455,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "disponibilidad",
+    id: "availability",
     index: "09",
     title: "Disponibilidad del servicio, continuidad offline y evolución",
     paragraphs: [
@@ -464,7 +464,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "garantias-responsabilidad",
+    id: "warranties-liability",
     index: "10",
     title: "Exclusión de garantías y limitación de responsabilidad",
     paragraphs: [
@@ -473,7 +473,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "indemnizacion-terminacion",
+    id: "indemnification-termination",
     index: "11",
     title: "Indemnización, suspensión y terminación",
     paragraphs: [
@@ -482,7 +482,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: "contacto-legal",
+    id: "legal-contact",
     index: "12",
     title: "Modificaciones, divisibilidad, fuerza mayor y contacto legal directo",
     paragraphs: [

@@ -20,8 +20,8 @@ export const footer: SiteContent["footer"] = {
       heading: "Platform",
       links: [
         { label: "Try free on the web", href: "/#hero" },
-        { label: "Shared AI Memory", href: "/#contexto" },
-        { label: "File compatibility", href: "/#compatibilidad" },
+        { label: "Shared AI Memory", href: "/shared-memory" },
+        { label: "File compatibility", href: "/#compatibility" },
         { label: "Pricing & models", href: "/pricing" },
       ],
     },

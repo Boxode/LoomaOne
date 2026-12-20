@@ -132,7 +132,7 @@ export function Hero({ hero }: HeroProps) {
         {/* Tactile Mechanical Keycap Actions */}
         <div className="mt-8 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row">
           <a
-            href="#contexto"
+            href="#shared-context"
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm border border-[#FFF4E0] bg-[#FFF4E0] px-6 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#05060A] shadow-[3px_3px_0px_rgba(255,244,224,0.28)] transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-auto"
           >
             <span>{hero.primaryCta}</span>
