@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import HomePage from "@/app/page";
 import ContactPage from "@/app/contact/page";
@@ -6,6 +7,8 @@ import FaqPage from "@/app/faq/page";
 import PricingPage from "@/app/pricing/page";
 import PrivacyPage from "@/app/privacy/page";
 import TermsPage from "@/app/terms/page";
+import SharedMemoryPage from "@/app/shared-memory/page";
+import NotFound from "@/app/not-found";
 import { LocaleProvider } from "@/shared/layout";
 import { AppShowcasePage } from "@/features/suite-apps/components/AppShowcasePage";
 import { APP_ORDER, getAppPage, getSiblingApps } from "@/features/suite-apps/content/apps";
@@ -65,6 +68,41 @@ describe("Website pages smoke & bilingual checks", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: /Contacto directo/i })
     ).toBeInTheDocument();
+  });
+
+  it("renders the 404 page with both locales and links to key destinations", () => {
+    const { container } = render(<NotFound />);
+    expect(screen.getByRole("main")).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading.querySelector('[data-locale="en"]')?.textContent).toBe("This page isn't in the document.");
+    expect(heading.querySelector('[data-locale="es-MX"]')?.textContent).toBe(
+      "Esta página no está en el documento."
+    );
+    for (const href of ["/", "/apps/docs", "/shared-memory", "/pricing", "/faq", "/contact"]) {
+      expect(container.querySelector(`a[href="${href}"]`)).not.toBeNull();
+    }
+  });
+
+  it("renders SharedMemoryPage in English by default and Spanish when switched", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<SharedMemoryPage />);
+    expect(
+      screen.getByRole("heading", { level: 1, name: /remembers your document/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "With memory" })).toHaveAttribute("aria-pressed", "true");
+    await user.click(screen.getByRole("button", { name: "Without memory" }));
+    expect(screen.getByText("The AI only sees the text, so it answers generically.")).toBeInTheDocument();
+    unmount();
+
+    render(
+      <LocaleProvider initialLocale="es-MX">
+        <SharedMemoryPage />
+      </LocaleProvider>
+    );
+    expect(
+      screen.getByRole("heading", { level: 1, name: /recuerda tu documento/i })
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("Próximamente")).toHaveLength(3);
   });
 
   it("renders PrivacyPage and TermsPage in English by default and Spanish when switched", () => {
