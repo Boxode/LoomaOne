@@ -1,6 +1,7 @@
 "use client";
 
 import type { AppFeatureCard, AppPageSlug } from "@/features/suite-apps/content/apps";
+import { useLocale } from "@/shared/layout/LocaleProvider";
 
 export function CapabilitySpecimen({
   slug,
@@ -13,6 +14,55 @@ export function CapabilitySpecimen({
   accentHex: string;
   item: AppFeatureCard;
 }) {
+  const { isSpanish } = useLocale();
+
+  if (slug === "docs" && item.id === "local-ai-byok") {
+    return (
+      <div className="space-y-3 font-mono text-xs" style={{ "--specimen-accent": accentHex } as React.CSSProperties}>
+        <div className="flex items-center justify-between text-[0.65rem] text-[#575248]">
+          <span>{isSpanish ? "SUGERENCIA EN LÍNEA" : "INLINE SUGGESTION"}</span>
+          <span style={{ color: accentHex }}>{isSpanish ? "TÚ DECIDES" : "YOU DECIDE"}</span>
+        </div>
+        <p className="border border-[#0B0D12]/20 bg-white px-3 py-3 font-sans text-sm leading-relaxed text-[#0B0D12]">
+          {isSpanish ? "La reunión de mañana se centrará en" : "Tomorrow's meeting will focus on"}
+          <span className="docs-specimen-ghost">
+            {isSpanish ? " revisar los avances del proyecto." : " reviewing the project's progress."}
+          </span>
+        </p>
+        <div className="flex items-center gap-2 text-[0.68rem] text-[#45413A]">
+          <kbd className="docs-specimen-key inline-flex h-6 items-center border border-[#0B0D12]/40 bg-[#FAF8F4] px-2 text-[#0B0D12] shadow-[0_2px_0_rgba(11,13,18,0.35)]">
+            Tab
+          </kbd>
+          <span>{isSpanish ? "acepta la sugerencia" : "accepts the suggestion"}</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (slug === "docs" && item.id === "native-rust-tools") {
+    return (
+      <div className="space-y-3 font-mono text-xs" style={{ "--specimen-accent": accentHex } as React.CSSProperties}>
+        <div className="flex items-center justify-between text-[0.65rem] text-[#575248]">
+          <span>{isSpanish ? "ORTOGRAFÍA · ES / EN" : "SPELLING · EN / ES"}</span>
+          <span style={{ color: accentHex }}>{isSpanish ? "CLIC DERECHO" : "RIGHT-CLICK"}</span>
+        </div>
+        <p className="border border-[#0B0D12]/20 bg-white px-3 py-3 font-sans text-sm leading-relaxed text-[#0B0D12]">
+          {isSpanish ? "Revisaremos la " : "We will review the "}
+          <span className="docs-specimen-word">
+            <span className="docs-specimen-wrong">{isSpanish ? "planificasion" : "shedule"}</span>
+            <span className="docs-specimen-fixed">{isSpanish ? "planificación" : "schedule"}</span>
+          </span>
+          {isSpanish ? " del trimestre." : " for the quarter."}
+        </p>
+        <div className="flex items-center gap-2 text-[0.68rem]">
+          <span className="text-[#BE123C] line-through">{isSpanish ? "planificasion" : "shedule"}</span>
+          <span className="text-[#575248]">→</span>
+          <strong style={{ color: accentHex }}>{isSpanish ? "planificación" : "schedule"}</strong>
+        </div>
+      </div>
+    );
+  }
+
   if (slug === "docs" && index === 0) {
     return (
       <div className="space-y-2.5 font-mono text-xs">

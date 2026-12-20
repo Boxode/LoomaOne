@@ -25,43 +25,79 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
     formats: ["Native .docx", ".pdf", "MCP (HTTP/stdio)", "Local AI", "BYOK"],
     workbench: {
       kind: "docs",
-      fileName: "Opening_Manifesto.ldoc",
-      linkedSource: "Linked to Initial_Budget.lsht",
-      tabs: [
-        {
-          id: "executive",
-          label: "AI Inline Diff",
-          promptChip: "AI: Make tone more executive and cite revenue",
-          beforeText:
-            "Our coffee shop will open soon in downtown and we expect to sell plenty of coffees during the first thirty days of operation.",
-          afterText:
-            "Bruma Coffee launches downtown with an in-house roastery and a $148,200 gross revenue target for Month 1 (+24% above break-even).",
-          syncedMetricLabel: "Linked figure from Sheets",
-          syncedMetricValue: "Month 1 Forecast: $148,200",
+      fileName: "Meeting_notes.docx",
+      badge: "Preview",
+      ui: {
+        tablistLabel: "Looma Docs features",
+        play: "Play",
+        pause: "Pause",
+        status: {
+          typing: "Typing…",
+          suggestion: "AI suggestion",
+          accepted: "Suggestion accepted",
+          checking: "Checking spelling",
+          correcting: "Suggested fix",
+          fixed: "Word corrected",
+          gallery: "Template gallery",
+          opened: "Template opened",
         },
-        {
-          id: "concise",
-          label: "Summarize section",
-          promptChip: "AI: Condense for executive memo",
-          beforeText:
-            "Bar equipment includes a dual-group espresso machine, origin-calibrated grinders, water mineralization filters, and full electrical prep.",
-          afterText:
-            "Bar CapEx: $84,000 for espresso hardware and site prep completed by Week 2, supporting 95 daily tickets.",
-          syncedMetricLabel: "Synced cell B2",
-          syncedMetricValue: "Fixed Asset: $84,000",
+      },
+      copilot: {
+        label: "AI suggestions",
+        summary: "You type and the AI suggests how to finish the sentence.",
+        caption: "You start the sentence. The AI suggests the rest.",
+        footnote:
+          "With your own API key or a local model (Windows only). Turn it off whenever you want.",
+        first: {
+          typed: "Tomorrow's meeting will focus on",
+          suggestion: " reviewing the project's progress and defining the next steps.",
         },
-        {
-          id: "slides-bridge",
-          label: "Send to Slides",
-          promptChip: "AI: Turn block into executive slide",
-          beforeText:
-            "Fixed costs include rent for the 48 m² space, base utilities, and initial green-bean and packaging inventory.",
-          afterText:
-            "Slide 02 generated · Cost structure ($67,500 fixed + supplies) auto-updates whenever Initial_Budget.lsht changes.",
-          syncedMetricLabel: "Target in Bruma_Pitch.lsld",
-          syncedMetricValue: "Slide 02 · Synced",
+        second: {
+          typed: "Before we start, each team",
+          suggestion: " will share a short summary of its progress.",
         },
-      ],
+        keys: { accept: "Accept", word: "Word by word", dismiss: "Dismiss" },
+      },
+      spell: {
+        label: "Spelling",
+        summary: "Catches mistakes in English and Spanish and suggests the fix.",
+        caption: "Right-click the word and pick the correction.",
+        footnote: "English and Spanish dictionaries, plus your personal dictionary.",
+        before: "We will also review the budget and the ",
+        wrong: "shedule",
+        fix: "schedule",
+        alternative: "schedules",
+        after: " for the quarter.",
+        menuHeader: "Spelling & grammar",
+        addToDictionary: "+ Add to dictionary",
+        ignore: "Ignore word",
+      },
+      templates: {
+        label: "Templates",
+        summary: "Reports, letters, proposals, résumés and more.",
+        caption: "Start from 15 templates.",
+        footnote: "Corporate, academic, personal, technology and management.",
+        galleryTitle: "More templates",
+        countLabel: "15 templates",
+        useLabel: "Use template",
+        items: [
+          { title: "Executive Report", category: "Corporate", accent: "#0B2545" },
+          { title: "Business Proposal", category: "Corporate", accent: "#0F766E" },
+          { title: "Letterhead Letter", category: "Corporate", accent: "#1D4ED8" },
+          { title: "Project Plan", category: "Management", accent: "#6D28D9" },
+          { title: "Thesis / APA 7 Paper", category: "Academic", accent: "#7C2D12" },
+          { title: "Résumé / CV", category: "Personal", accent: "#0F172A" },
+        ],
+        pickIndex: 1,
+        preview: {
+          kicker: "BUSINESS PROPOSAL",
+          title: "[Proposal name]",
+          subtitle: "Prepared for [Client]",
+          bannerHex: "#134E4A",
+          kickerHex: "#5EEAD4",
+          sections: ["Scope", "Deliverables", "Timeline", "Investment"],
+        },
+      },
     },
     featuresSection: {
       eyebrow: "WHAT'S INSIDE",
@@ -131,7 +167,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
         { label: "Formats & license", value: ".docx · .pdf · $0 Open Source" },
       ],
       memoryLinkLabel: "Explore Shared AI Memory",
-      memoryLinkHref: "/#contexto",
+      memoryLinkHref: "/shared-memory",
     },
     launchSection: {
       eyebrow: "TRY IT TODAY",
@@ -283,7 +319,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
         { label: "License", value: "$0 forever · Open Source" },
       ],
       memoryLinkLabel: "Explore Shared AI Memory",
-      memoryLinkHref: "/#contexto",
+      memoryLinkHref: "/shared-memory",
     },
     launchSection: {
       eyebrow: "TRY IT TODAY",
@@ -423,7 +459,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
         { label: "License", value: "$0 forever · Open Source" },
       ],
       memoryLinkLabel: "Explore Shared AI Memory",
-      memoryLinkHref: "/#contexto",
+      memoryLinkHref: "/shared-memory",
     },
     launchSection: {
       eyebrow: "TRY IT TODAY",
@@ -541,7 +577,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
         { label: "License", value: "$0 forever · No subscription" },
       ],
       memoryLinkLabel: "View file compatibility",
-      memoryLinkHref: "/#compatibilidad",
+      memoryLinkHref: "/#compatibility",
     },
     launchSection: {
       eyebrow: "USE IT TODAY",
@@ -577,7 +613,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
       "A lightweight native installer powered by Rust and Tauri v2 (zero Electron) uniting Looma One, Looma Docs, Looma Sheets, Looma Slides, and Looma PDF with Local AI and MCP directly on your local drive.",
     metaLine: "Windows 10/11 (x64) & macOS · Verifiable installer · Local-first Rust architecture",
     primaryCta: { label: "Try on web while downloading", href: "/#hero" },
-    secondaryCta: { label: "View file compatibility", href: "/#compatibilidad" },
+    secondaryCta: { label: "View file compatibility", href: "/#compatibility" },
     formats: ["Win 10/11 x64", "macOS Universal", "100% Offline", "Local AI + MCP"],
     workbench: {
       kind: "desktop",
@@ -672,7 +708,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
         { label: "License", value: "$0 forever · Open Source" },
       ],
       memoryLinkLabel: "View desktop section on home",
-      memoryLinkHref: "/#escritorio",
+      memoryLinkHref: "/#desktop",
     },
     launchSection: {
       eyebrow: "READY FOR DESKTOP & WEB",
@@ -682,7 +718,7 @@ export const APP_PAGES_EN: Record<AppPageSlug, AppPageData> = {
       webLabel: "Try suite on web",
       webHref: "/#hero",
       desktopLabel: "View compatibility & formats",
-      desktopHref: "/#compatibilidad",
+      desktopHref: "/#compatibility",
       licenseNote: "Verifiable open build · Web & Desktop 100% synchronized",
     },
     familyCardSummary:

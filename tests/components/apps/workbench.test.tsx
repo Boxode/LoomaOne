@@ -5,21 +5,26 @@ import { getAppPage } from "@/features/suite-apps/content/apps";
 import { AppPageWorkbench } from "@/features/suite-apps/components/workbench";
 
 describe("AppPageWorkbench interactive instruments (English default)", () => {
-  it("DocsInstrument supports accepting, rejecting, and resetting AI diff suggestions", async () => {
+  it("DocsInstrument switches demo scenes and can be paused", async () => {
     const user = userEvent.setup();
     const docsPage = getAppPage("docs", "en")!;
     render(<AppPageWorkbench workbench={docsPage.workbench} />);
 
-    expect(screen.getByText("PENDING REVIEW")).toBeInTheDocument();
+    const copilotTab = screen.getByRole("tab", { name: /AI suggestions/i });
+    expect(copilotTab).toHaveAttribute("aria-selected", "true");
+    expect(
+      screen.getByText("You start the sentence. The AI suggests the rest.")
+    ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Accept suggestion/i }));
-    expect(screen.getByText("CHANGE APPLIED")).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: /Spelling/i }));
+    expect(screen.getByRole("tab", { name: /Spelling/i })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Right-click the word and pick the correction.")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Reset diff/i }));
-    expect(screen.getByText("PENDING REVIEW")).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: /Templates/i }));
+    expect(screen.getByText("Start from 15 templates.")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Reject/i }));
-    expect(screen.getByText("ORIGINAL TEXT")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Pause/i }));
+    expect(screen.getByRole("button", { name: /Play/i })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("SheetsInstrument switches query scenarios and updates displayed formula", async () => {

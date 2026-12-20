@@ -31,19 +31,73 @@ export interface AppSpecItem {
   value: string;
 }
 
+export interface DocsDemoSceneCopy {
+  /** Tab label in the scene rail. */
+  label: string;
+  /** One-line description under the label. */
+  summary: string;
+  /** Headline caption under the animated page. */
+  caption: string;
+}
+
+/**
+ * Animated product demo for Looma Docs. Every string mirrors real app behavior:
+ * inline AI suggestions (Tab / Ctrl+→ / Esc), right-click spelling fixes, and the
+ * 15-template gallery (titles taken from the app's template catalog).
+ */
 export interface AppWorkbenchDocsData {
   kind: "docs";
   fileName: string;
-  linkedSource: string;
-  tabs: Array<{
-    id: string;
-    label: string;
-    promptChip: string;
-    beforeText: string;
-    afterText: string;
-    syncedMetricLabel: string;
-    syncedMetricValue: string;
-  }>;
+  badge: string;
+  ui: {
+    tablistLabel: string;
+    play: string;
+    pause: string;
+    status: {
+      typing: string;
+      suggestion: string;
+      accepted: string;
+      checking: string;
+      correcting: string;
+      fixed: string;
+      gallery: string;
+      opened: string;
+    };
+  };
+  copilot: DocsDemoSceneCopy & {
+    footnote: string;
+    first: { typed: string; suggestion: string };
+    second: { typed: string; suggestion: string };
+    keys: { accept: string; word: string; dismiss: string };
+  };
+  spell: DocsDemoSceneCopy & {
+    footnote: string;
+    before: string;
+    wrong: string;
+    fix: string;
+    alternative: string;
+    after: string;
+    menuHeader: string;
+    addToDictionary: string;
+    ignore: string;
+  };
+  templates: DocsDemoSceneCopy & {
+    footnote: string;
+    galleryTitle: string;
+    countLabel: string;
+    useLabel: string;
+    items: Array<{ title: string; category: string; accent: string }>;
+    /** Index in `items` of the template the demo opens. */
+    pickIndex: number;
+    preview: {
+      kicker: string;
+      title: string;
+      subtitle: string;
+      bannerHex: string;
+      kickerHex: string;
+      sections: string[];
+    };
+  };
 }
 
 export interface AppWorkbenchSheetsData {
@@ -180,43 +234,79 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
     formats: [".docx nativo", ".pdf", "MCP (HTTP/stdio)", "IA Local", "BYOK"],
     workbench: {
       kind: "docs",
-      fileName: "Manifiesto_Apertura.ldoc",
-      linkedSource: "Vinculado a Inversion_Inicial.lsht",
-      tabs: [
-        {
-          id: "executive",
-          label: "Control de cambios IA",
-          promptChip: "IA: Hacer tono más ejecutivo y citar ingresos",
-          beforeText:
-            "Nuestra cafetería abrirá pronto en la colonia Roma y esperamos vender bastantes cafés durante los primeros treinta días de operación.",
-          afterText:
-            "Bruma Café inicia operaciones en Roma Norte con barra de tueste propio y meta de $148,200 MXN en ingresos brutos al cierre del Mes 1 (+24% sobre punto de equilibrio).",
-          syncedMetricLabel: "Dato enlazado desde Sheets",
-          syncedMetricValue: "Proyección Mes 1: $148,200",
+      fileName: "Minuta_reunion.docx",
+      badge: "Vista previa",
+      ui: {
+        tablistLabel: "Funciones de Looma Docs",
+        play: "Reproducir",
+        pause: "Pausar",
+        status: {
+          typing: "Escribiendo…",
+          suggestion: "Sugerencia de IA",
+          accepted: "Sugerencia aceptada",
+          checking: "Revisando ortografía",
+          correcting: "Corrección sugerida",
+          fixed: "Palabra corregida",
+          gallery: "Galería de plantillas",
+          opened: "Plantilla abierta",
         },
-        {
-          id: "concise",
-          label: "Resumir sección",
-          promptChip: "IA: Condensar para minuta directiva",
-          beforeText:
-            "El equipamiento de barra incluye máquina espresso de doble grupo, molinos calibrados por origen, filtros de mineralización y adecuación eléctrica completa del local.",
-          afterText:
-            "Inversión técnica de barra: $84,000 MXN en equipo espresso y adecuación lista en semana 2, cubriendo 95 tickets diarios objetivo.",
-          syncedMetricLabel: "Celda B2 sincronizada",
-          syncedMetricValue: "Activo fijo: $84,000",
+      },
+      copilot: {
+        label: "Sugerencias con IA",
+        summary: "Escribes y la IA propone cómo seguir la frase.",
+        caption: "Tú empiezas la frase. La IA propone el resto.",
+        footnote:
+          "Con tu propia clave de API o con un modelo local (solo Windows). Se desactiva cuando quieras.",
+        first: {
+          typed: "La reunión de mañana se centrará en",
+          suggestion: " revisar los avances del proyecto y definir los próximos pasos.",
         },
-        {
-          id: "slides-bridge",
-          label: "Enviar a Slides",
-          promptChip: "IA: Convertir bloque en lámina ejecutiva",
-          beforeText:
-            "Los costos fijos incluyen renta del local de 48 m², servicios base e inventario inicial de grano verde y empaque.",
-          afterText:
-            "Slide 02 generada · Estructura de costos ($67,500 MXN fijos + insumos) actualizada automáticamente si cambia Inversion_Inicial.lsht.",
-          syncedMetricLabel: "Destino en Pitch_Bruma.lsld",
-          syncedMetricValue: "Lámina 02 · Sincronizada",
+        second: {
+          typed: "Antes de empezar, cada equipo",
+          suggestion: " compartirá un breve resumen de su progreso.",
         },
-      ],
+        keys: { accept: "Aceptar", word: "Palabra a palabra", dismiss: "Descartar" },
+      },
+      spell: {
+        label: "Ortografía",
+        summary: "Detecta errores en español e inglés y propone la corrección.",
+        caption: "Clic derecho sobre la palabra y elige la corrección.",
+        footnote: "Diccionarios de español e inglés, con diccionario personal.",
+        before: "También revisaremos el presupuesto y la ",
+        wrong: "planificasion",
+        fix: "planificación",
+        alternative: "planificaciones",
+        after: " del trimestre.",
+        menuHeader: "Ortografía y gramática",
+        addToDictionary: "+ Agregar al diccionario",
+        ignore: "Ignorar esta palabra",
+      },
+      templates: {
+        label: "Plantillas",
+        summary: "Informes, cartas, propuestas, currículums y más.",
+        caption: "Empieza con 15 plantillas.",
+        footnote: "Corporativas, académicas, personales, técnicas y de gestión.",
+        galleryTitle: "Más plantillas",
+        countLabel: "15 plantillas",
+        useLabel: "Usar plantilla",
+        items: [
+          { title: "Informe Ejecutivo", category: "Corporativo", accent: "#0B2545" },
+          { title: "Propuesta Comercial", category: "Corporativo", accent: "#0F766E" },
+          { title: "Carta Membretada", category: "Corporativo", accent: "#1D4ED8" },
+          { title: "Plan de Proyecto", category: "Gestión", accent: "#6D28D9" },
+          { title: "Tesis / Artículo APA 7", category: "Académico", accent: "#7C2D12" },
+          { title: "Currículum Vitae", category: "Personal", accent: "#0F172A" },
+        ],
+        pickIndex: 1,
+        preview: {
+          kicker: "PROPUESTA COMERCIAL",
+          title: "[Nombre de la propuesta]",
+          subtitle: "Preparada para [Cliente]",
+          bannerHex: "#134E4A",
+          kickerHex: "#5EEAD4",
+          sections: ["Alcance", "Entregables", "Cronograma", "Inversión"],
+        },
+      },
     },
     featuresSection: {
       eyebrow: "QUÉ INCLUYE POR DENTRO",
@@ -286,7 +376,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
         { label: "Intercambio y licencia", value: ".docx · .pdf · $0 Open Source" },
       ],
       memoryLinkLabel: "Explorar Memoria Compartida IA",
-      memoryLinkHref: "/#contexto",
+      memoryLinkHref: "/shared-memory",
     },
     launchSection: {
       eyebrow: "ÚSALO HOY MISMO",
@@ -441,7 +531,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
         { label: "Licencia de uso", value: "$0 para siempre · Open Source" },
       ],
       memoryLinkLabel: "Ver flujo completo de Memoria IA",
-      memoryLinkHref: "/#contexto",
+      memoryLinkHref: "/shared-memory",
     },
     launchSection: {
       eyebrow: "ÚSALO HOY MISMO",
@@ -579,7 +669,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
         { label: "Licencia de uso", value: "$0 para siempre · Open Source" },
       ],
       memoryLinkLabel: "Ver cómo enlaza Docs y Sheets",
-      memoryLinkHref: "/#contexto",
+      memoryLinkHref: "/shared-memory",
     },
     launchSection: {
       eyebrow: "ÚSALO HOY MISMO",
@@ -699,7 +789,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
         { label: "Licencia de uso", value: "$0 para siempre · Sin suscripción" },
       ],
       memoryLinkLabel: "Ver compatibilidad de formatos",
-      memoryLinkHref: "/#compatibilidad",
+      memoryLinkHref: "/#compatibility",
     },
     launchSection: {
       eyebrow: "ÚSALO HOY MISMO",
@@ -735,7 +825,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
       "Un solo instalador nativo ligero en Rust + Tauri v2 que reúne Looma One, Looma Docs, Looma Sheets, Looma Slides y Looma PDF para abrir carpetas locales, trabajar sin señal y sincronizar al reconectar.",
     metaLine: "Windows 10 / 11 (64-bit) · Instalador .msi verificable · Arquitectura local-first",
     primaryCta: { label: "Probar en web mientras descargas", href: "/#hero" },
-    secondaryCta: { label: "Ver compatibilidad de formatos", href: "/#compatibilidad" },
+    secondaryCta: { label: "Ver compatibilidad de formatos", href: "/#compatibility" },
     formats: ["Win 10/11 x64", "100% Offline", ".docx .xlsx .pptx", "Sync en cola"],
     workbench: {
       kind: "desktop",
@@ -830,7 +920,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
         { label: "Licencia de uso", value: "$0 para siempre · Open Source" },
       ],
       memoryLinkLabel: "Ver sección de escritorio en inicio",
-      memoryLinkHref: "/#escritorio",
+      memoryLinkHref: "/#desktop",
     },
     launchSection: {
       eyebrow: "LISTO PARA WINDOWS Y WEB",
@@ -840,7 +930,7 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
       webLabel: "Probar suite en la web",
       webHref: "/#hero",
       desktopLabel: "Ver notas de versión y formatos",
-      desktopHref: "/#compatibilidad",
+      desktopHref: "/#compatibility",
       licenseNote: "Compilación abierta verificable · Web y Win64 100% sincronizados",
     },
     familyCardSummary:

@@ -36,21 +36,22 @@ describe("End-to-End User Journeys", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("App exploration journey: interacts with Docs workbench tabs and commits AI diff", async () => {
+  it("App exploration journey: switches Docs demo scenes and pauses the animation", async () => {
     const user = userEvent.setup();
     const docsApp = getAppPage("docs")!;
     render(<AppShowcasePage app={docsApp} siblings={getSiblingApps("docs")} />);
 
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
-    expect(screen.getByText("PENDING REVIEW")).toBeInTheDocument();
 
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.length).toBeGreaterThanOrEqual(2);
+    expect(tabs).toHaveLength(3);
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     await user.click(tabs[1]);
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Right-click the word and pick the correction.")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Accept suggestion/i }));
-    expect(screen.getByText("CHANGE APPLIED")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Pause/i }));
+    expect(screen.getByRole("button", { name: /Play/i })).toBeInTheDocument();
   });
 
   it("Pricing evaluation journey: switches billing cycle, filters Image AI models, and simulates Basic plan", async () => {
