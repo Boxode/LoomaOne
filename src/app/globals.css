@@ -610,3 +610,207 @@
     stroke-dashoffset: -106;
   }
 }
+
+/* Looma Docs capability specimens: inline AI suggestion and spelling fix loops */
+.docs-specimen-ghost {
+  color: #7d8494;
+}
+
+.docs-specimen-word {
+  display: inline-grid;
+}
+
+.docs-specimen-word > * {
+  grid-area: 1 / 1;
+}
+
+.docs-specimen-wrong {
+  text-decoration: underline wavy #be123c 1.5px;
+  text-underline-offset: 4px;
+}
+
+.docs-specimen-fixed {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .docs-specimen-ghost {
+    animation: docs-specimen-ghost 5.2s ease-in-out infinite;
+  }
+
+  .docs-specimen-key {
+    animation: docs-specimen-key 5.2s ease-in-out infinite;
+  }
+
+  .docs-specimen-wrong {
+    animation: docs-specimen-wrong 5.6s ease-in-out infinite;
+  }
+
+  .docs-specimen-fixed {
+    animation: docs-specimen-fixed 5.6s ease-in-out infinite;
+  }
+}
+
+@keyframes docs-specimen-ghost {
+  0%,
+  10% {
+    opacity: 0;
+    color: #7d8494;
+    background-color: transparent;
+  }
+  18%,
+  56% {
+    opacity: 1;
+    color: #7d8494;
+    background-color: transparent;
+  }
+  60% {
+    opacity: 1;
+    color: #0b0d12;
+    background-color: color-mix(in srgb, var(--specimen-accent, #0369a1) 18%, transparent);
+  }
+  84% {
+    opacity: 1;
+    color: #0b0d12;
+    background-color: transparent;
+  }
+  94%,
+  100% {
+    opacity: 0;
+    color: #0b0d12;
+    background-color: transparent;
+  }
+}
+
+@keyframes docs-specimen-key {
+  0%,
+  55%,
+  63%,
+  100% {
+    transform: translateY(0);
+    background-color: #faf8f4;
+    color: #0b0d12;
+  }
+  58%,
+  60% {
+    transform: translateY(1px);
+    background-color: var(--specimen-accent, #0369a1);
+    color: #ffffff;
+  }
+}
+
+@keyframes docs-specimen-wrong {
+  0%,
+  52% {
+    opacity: 1;
+  }
+  56%,
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes docs-specimen-fixed {
+  0%,
+  52% {
+    opacity: 0;
+    background-color: transparent;
+  }
+  56% {
+    opacity: 1;
+    background-color: color-mix(in srgb, var(--specimen-accent, #0369a1) 18%, transparent);
+  }
+  80% {
+    opacity: 1;
+    background-color: transparent;
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* /shared-memory: signal travelling along the "how it works" flow */
+@media (prefers-reduced-motion: no-preference) {
+  .shared-memory-signal {
+    animation: shared-memory-signal 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  .shared-memory-node {
+    animation: shared-memory-node 3.6s ease-in-out infinite;
+  }
+}
+
+.shared-memory-signal {
+  opacity: 0;
+}
+
+@keyframes shared-memory-signal {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 2.5rem);
+    opacity: 0;
+  }
+}
+
+@keyframes shared-memory-node {
+  0%,
+  100% {
+    border-color: rgba(237, 239, 245, 0.18);
+    box-shadow: none;
+  }
+  12% {
+    border-color: rgba(34, 211, 238, 0.75);
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.14);
+  }
+  30% {
+    border-color: rgba(237, 239, 245, 0.18);
+    box-shadow: none;
+  }
+}
+
+/* Server-rendered bilingual text (see src/app/not-found.tsx): show only the active locale */
+html:not([lang="es-MX"]) [data-locale="es-MX"],
+html[lang="es-MX"] [data-locale="en"] {
+  display: none;
+}
+
+/* 404 page: Tab keycap pressed in sync with the ghost suggestion being accepted */
+@media (prefers-reduced-motion: no-preference) {
+  .not-found-key {
+    animation: not-found-key 5.2s ease-in-out infinite;
+  }
+}
+
+@keyframes not-found-key {
+  0%,
+  55%,
+  63%,
+  100% {
+    transform: translateY(0);
+    border-color: rgba(237, 239, 245, 0.2);
+    background-color: #10131b;
+    color: #edeff5;
+  }
+  58%,
+  60% {
+    transform: translateY(1px);
+    border-color: #22d3ee;
+    background-color: #22d3ee;
+    color: #05060a;
+  }
+}
