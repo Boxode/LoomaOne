@@ -116,12 +116,20 @@ export default function NotFound() {
               <L
                 es={
                   <>
-                    Esta página <span className="italic" style={{ color: ACCENT }}>no está</span> en el documento.
+                    Esta página{" "}
+                    <span className="italic" style={{ color: ACCENT }}>
+                      no está
+                    </span>{" "}
+                    en el documento.
                   </>
                 }
                 en={
                   <>
-                    This page <span className="italic" style={{ color: ACCENT }}>isn&apos;t</span> in the document.
+                    This page{" "}
+                    <span className="italic" style={{ color: ACCENT }}>
+                      isn&apos;t
+                    </span>{" "}
+                    in the document.
                   </>
                 }
               />
@@ -163,7 +171,9 @@ export default function NotFound() {
                 <div className="flex items-center justify-between gap-3 border-b border-[rgba(237,239,245,0.12)] bg-[#0A0C12] px-4 py-3">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <AppEmblem app="docs" size={20} />
-                    <span className="truncate font-mono text-xs text-(--text)">~/looma/404.docx</span>
+                    <span className="truncate font-mono text-xs text-(--text)">
+                      ~/looma/404.docx
+                    </span>
                   </div>
                   <span className="inline-flex shrink-0 items-center gap-1.5 rounded-[3px] border border-[#F87171]/35 bg-[#F87171]/10 px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-[#FCA5A5]">
                     <span className="h-1.5 w-1.5 bg-current" aria-hidden="true" />
@@ -184,13 +194,19 @@ export default function NotFound() {
                         es={
                           <>
                             La página que buscas
-                            <span className="docs-specimen-ghost"> no existe, pero el inicio sí.</span>
+                            <span className="docs-specimen-ghost">
+                              {" "}
+                              no existe, pero el inicio sí.
+                            </span>
                           </>
                         }
                         en={
                           <>
                             The page you are looking for
-                            <span className="docs-specimen-ghost"> doesn&apos;t exist, but home does.</span>
+                            <span className="docs-specimen-ghost">
+                              {" "}
+                              doesn&apos;t exist, but home does.
+                            </span>
                           </>
                         }
                       />
@@ -200,9 +216,7 @@ export default function NotFound() {
 
                 <div className="flex items-center justify-between gap-3 border-t border-[rgba(237,239,245,0.1)] px-4 py-3">
                   <span className="inline-flex items-center gap-2 font-mono text-[0.66rem] text-(--muted-strong)">
-                    <kbd
-                      className="not-found-key inline-flex h-6 items-center rounded-[4px] border border-[rgba(237,239,245,0.2)] bg-[#10131B] px-2 text-[#EDEFF5] shadow-[0_2px_0_rgba(0,0,0,0.6)]"
-                    >
+                    <kbd className="not-found-key inline-flex h-6 items-center rounded-[4px] border border-[rgba(237,239,245,0.2)] bg-[#10131B] px-2 text-[#EDEFF5] shadow-[0_2px_0_rgba(0,0,0,0.6)]">
                       Tab
                     </kbd>
                     <L es="Aceptar sugerencia" en="Accept suggestion" />
@@ -225,7 +239,10 @@ export default function NotFound() {
         <div className="mx-auto max-w-315 px-4 py-14 sm:px-8 sm:py-20">
           <div className="flex flex-col justify-between gap-4 pb-8 lg:flex-row lg:items-end">
             <div>
-              <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em]" style={{ color: ACCENT }}>
+              <p
+                className="font-mono text-[0.64rem] uppercase tracking-[0.16em]"
+                style={{ color: ACCENT }}
+              >
                 <L es="DESTINOS SUGERIDOS" en="SUGGESTED DESTINATIONS" />
               </p>
               <h2
@@ -260,7 +277,9 @@ export default function NotFound() {
                     <L es={d.es.note} en={d.en.note} />
                   </span>
                   <span className="col-start-3 row-start-1 inline-flex items-center gap-3 justify-self-end sm:col-start-4">
-                    <span className="hidden font-mono text-[0.66rem] text-(--muted) md:inline">{d.href}</span>
+                    <span className="hidden font-mono text-[0.66rem] text-(--muted) md:inline">
+                      {d.href}
+                    </span>
                     <ArrowRight
                       size={15}
                       aria-hidden="true"

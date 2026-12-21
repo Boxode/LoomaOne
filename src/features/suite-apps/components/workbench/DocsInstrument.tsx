@@ -204,7 +204,17 @@ function KeyHint({
 }
 
 /** Mouse pointer drawn over the page. */
-function Pointer({ x, y, opacity, clicking }: { x: number; y: number; opacity: number; clicking: boolean }) {
+function Pointer({
+  x,
+  y,
+  opacity,
+  clicking,
+}: {
+  x: number;
+  y: number;
+  opacity: number;
+  clicking: boolean;
+}) {
   return (
     <div
       aria-hidden="true"
@@ -324,7 +334,12 @@ function CopilotKeys({ d, t }: { d: AppWorkbenchDocsData["copilot"]; t: number }
         isPressed={pressed(t, tl.k1) || pressed(t, tl.k2)}
         isActive={tabActive}
       />
-      <KeyHint keys={["Ctrl", "→"]} label={d.keys.word} isPressed={wordPressed} isActive={wordActive} />
+      <KeyHint
+        keys={["Ctrl", "→"]}
+        label={d.keys.word}
+        isPressed={wordPressed}
+        isActive={wordActive}
+      />
       <KeyHint keys={["Esc"]} label={d.keys.dismiss} isPressed={false} isActive={false} />
     </div>
   );
@@ -378,7 +393,14 @@ function SpellScene({
     const measure = () => {
       const p = page.getBoundingClientRect();
       const w = wordEl.getBoundingClientRect();
-      setRect({ x: w.left - p.left, y: w.top - p.top, w: w.width, h: w.height, pageW: p.width, pageH: p.height });
+      setRect({
+        x: w.left - p.left,
+        y: w.top - p.top,
+        w: w.width,
+        h: w.height,
+        pageW: p.width,
+        pageH: p.height,
+      });
     };
     const ro = new ResizeObserver(measure);
     ro.observe(page);
@@ -404,7 +426,8 @@ function SpellScene({
     if (menuTop + MENU_H > rect.pageH + 28) menuTop = Math.max(4, rect.y - MENU_H - 6);
   }
   const menuOpen = t >= tl.rightClick && t < tl.click + 160;
-  const menuOpacity = t < tl.click ? easeOut((t - tl.rightClick) / 180) : 1 - clamp01((t - tl.click) / 160);
+  const menuOpacity =
+    t < tl.click ? easeOut((t - tl.rightClick) / 180) : 1 - clamp01((t - tl.click) / 160);
   const hoverFix = t >= tl.hover;
 
   // Pointer path: off to the side → word → first suggestion in the menu.
@@ -427,11 +450,17 @@ function SpellScene({
       px = lerp(wordX, itemX, k);
       py = lerp(wordY, itemY, k);
     }
-    pOpacity = t < tl.click + 300 ? easeOut((t - tl.pointerIn) / 200) : 1 - clamp01((t - tl.click - 300) / 300);
+    pOpacity =
+      t < tl.click + 300
+        ? easeOut((t - tl.pointerIn) / 200)
+        : 1 - clamp01((t - tl.click - 300) / 300);
   }
 
   return (
-    <div ref={pageRef} className="relative h-full font-sans text-[14px] leading-7 text-[#1F2937] sm:text-[15px]">
+    <div
+      ref={pageRef}
+      className="relative h-full font-sans text-[14px] leading-7 text-[#1F2937] sm:text-[15px]"
+    >
       {context.map((line) => (
         <p key={line} className="mb-3 hidden sm:block">
           {line}
@@ -575,12 +604,15 @@ function TemplatesScene({ d, t }: { d: AppWorkbenchDocsData["templates"]; t: num
                   style={{
                     opacity: k,
                     transform: `translateY(${(1 - k) * 10}px) scale(${isPick && pressed(t, tl.click, 60, 160) ? 0.97 : 1})`,
-                    borderColor: ring > 0 ? `rgba(34,211,238,${0.25 + 0.65 * ring})` : "rgba(237,239,245,0.1)",
+                    borderColor:
+                      ring > 0 ? `rgba(34,211,238,${0.25 + 0.65 * ring})` : "rgba(237,239,245,0.1)",
                     boxShadow: ring > 0 ? `0 0 0 ${3 * ring}px rgba(34,211,238,0.18)` : undefined,
                   }}
                 >
                   <TemplateThumb accent={item.accent} />
-                  <p className="mt-2 truncate text-[0.72rem] font-medium text-[#EDEFF5]">{item.title}</p>
+                  <p className="mt-2 truncate text-[0.72rem] font-medium text-[#EDEFF5]">
+                    {item.title}
+                  </p>
                   <p className="font-mono text-[0.6rem] uppercase tracking-[0.08em] text-(--muted)">
                     {item.category}
                   </p>
@@ -603,10 +635,16 @@ function TemplatesScene({ d, t }: { d: AppWorkbenchDocsData["templates"]; t: num
       {open > 0 && (
         <div
           className="absolute inset-x-0 top-0 mx-auto h-full max-w-160 overflow-hidden bg-white px-5 py-5 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.8)] sm:px-8 sm:py-7"
-          style={{ opacity: open, transform: `translateY(${(1 - open) * 14}px) scale(${lerp(0.95, 1, open)})` }}
+          style={{
+            opacity: open,
+            transform: `translateY(${(1 - open) * 14}px) scale(${lerp(0.95, 1, open)})`,
+          }}
         >
           <div className="px-4 py-4 sm:px-5" style={{ backgroundColor: d.preview.bannerHex }}>
-            <p className="font-mono text-[0.62rem] tracking-[0.14em]" style={{ color: d.preview.kickerHex }}>
+            <p
+              className="font-mono text-[0.62rem] tracking-[0.14em]"
+              style={{ color: d.preview.kickerHex }}
+            >
               {d.preview.kicker}
             </p>
             <p className="mt-1 text-lg font-bold text-white sm:text-xl">{d.preview.title}</p>
@@ -656,7 +694,11 @@ export function DocsInstrument({ workbench: d }: { workbench: AppWorkbenchDocsDa
     () => [
       { id: "copilot", copy: d.copilot, duration: copilotTimeline(d.copilot).end },
       { id: "spell", copy: d.spell, duration: spellTimeline(d.spell).end },
-      { id: "templates", copy: d.templates, duration: templatesTimeline(d.templates.items.length).end },
+      {
+        id: "templates",
+        copy: d.templates,
+        duration: templatesTimeline(d.templates.items.length).end,
+      },
     ],
     [d]
   );
@@ -667,10 +709,17 @@ export function DocsInstrument({ workbench: d }: { workbench: AppWorkbenchDocsDa
   // With reduced motion, show each scene's finished state instead of animating it.
   const scene = scenes[clock.scene];
   const t = reducedMotion ? scene.duration - 1 : clock.elapsed;
-  const context = [d.copilot.first.typed + d.copilot.first.suggestion, d.copilot.second.typed + d.copilot.second.suggestion];
+  const context = [
+    d.copilot.first.typed + d.copilot.first.suggestion,
+    d.copilot.second.typed + d.copilot.second.suggestion,
+  ];
 
   const status =
-    scene.id === "copilot" ? copilotStatus(d, t) : scene.id === "spell" ? spellStatus(d, t) : templatesStatus(d, t);
+    scene.id === "copilot"
+      ? copilotStatus(d, t)
+      : scene.id === "spell"
+        ? spellStatus(d, t)
+        : templatesStatus(d, t);
 
   const srDescription =
     scene.id === "copilot"
@@ -697,7 +746,11 @@ export function DocsInstrument({ workbench: d }: { workbench: AppWorkbenchDocsDa
               aria-pressed={!playing}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-[rgba(237,239,245,0.14)] bg-[#0E1118] px-2.5 py-1 font-mono text-[0.68rem] text-(--muted-strong) transition-colors hover:border-[rgba(237,239,245,0.3)] hover:text-(--text)"
             >
-              {playing ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
+              {playing ? (
+                <Pause size={12} aria-hidden="true" />
+              ) : (
+                <Play size={12} aria-hidden="true" />
+              )}
               <span>{playing ? d.ui.pause : d.ui.play}</span>
             </button>
           )
@@ -714,7 +767,11 @@ export function DocsInstrument({ workbench: d }: { workbench: AppWorkbenchDocsDa
           {scenes.map((s, i) => {
             const Icon = SCENE_ICONS[i];
             const isActive = i === clock.scene;
-            const progress = isActive ? (reducedMotion ? 1 : clamp01(clock.elapsed / s.duration)) : 0;
+            const progress = isActive
+              ? reducedMotion
+                ? 1
+                : clamp01(clock.elapsed / s.duration)
+              : 0;
             return (
               <button
                 key={s.id}
@@ -770,7 +827,10 @@ export function DocsInstrument({ workbench: d }: { workbench: AppWorkbenchDocsDa
         >
           <div className="flex items-center justify-between gap-3 pb-3">
             <span className="inline-flex items-center gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[#22D3EE]">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22D3EE] motion-reduce:animate-none" aria-hidden="true" />
+              <span
+                className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22D3EE] motion-reduce:animate-none"
+                aria-hidden="true"
+              />
               <span>{status}</span>
             </span>
             <span className="font-mono text-[0.64rem] text-(--muted)">

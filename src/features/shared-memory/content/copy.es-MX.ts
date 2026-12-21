@@ -43,7 +43,8 @@ export const SHARED_MEMORY_ES: SharedMemoryCopy = {
     items: [
       {
         title: "Objetivo del documento",
-        description: "Una frase sobre de qué trata y para qué es. La escribes una vez y se recuerda siempre.",
+        description:
+          "Una frase sobre de qué trata y para qué es. La escribes una vez y se recuerda siempre.",
         detail: "Lo escribes tú",
       },
       {
@@ -53,7 +54,8 @@ export const SHARED_MEMORY_ES: SharedMemoryCopy = {
       },
       {
         title: "Ediciones recientes",
-        description: "Lo último que cambiaste en el documento, también lo que insertó la IA, para que entienda en qué estás.",
+        description:
+          "Lo último que cambiaste en el documento, también lo que insertó la IA, para que entienda en qué estás.",
         detail: "Últimas 8",
       },
       {
@@ -136,9 +138,24 @@ export const SHARED_MEMORY_ES: SharedMemoryCopy = {
     lead: "Hoy la memoria vive dentro de cada documento de Looma Docs. El siguiente paso es que Looma Sheets, Looma Slides y Looma PDF compartan ese mismo contexto: cambiar una cifra en una hoja y que el informe y la presentación lo sepan, sin copiar y pegar.",
     apps: [
       { name: "Looma Docs", status: "Disponible", available: true, note: "Memoria por documento" },
-      { name: "Looma Sheets", status: "Próximamente", available: false, note: "Compartirá cifras y tablas" },
-      { name: "Looma Slides", status: "Próximamente", available: false, note: "Usará el mismo contexto" },
-      { name: "Looma PDF", status: "Próximamente", available: false, note: "Se sumará a la memoria" },
+      {
+        name: "Looma Sheets",
+        status: "Próximamente",
+        available: false,
+        note: "Compartirá cifras y tablas",
+      },
+      {
+        name: "Looma Slides",
+        status: "Próximamente",
+        available: false,
+        note: "Usará el mismo contexto",
+      },
+      {
+        name: "Looma PDF",
+        status: "Próximamente",
+        available: false,
+        note: "Se sumará a la memoria",
+      },
     ],
     demoLabel: "Ver la demostración del concepto",
   },

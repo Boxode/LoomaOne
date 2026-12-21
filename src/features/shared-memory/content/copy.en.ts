@@ -43,7 +43,8 @@ export const SHARED_MEMORY_EN: SharedMemoryCopy = {
     items: [
       {
         title: "Document goal",
-        description: "One sentence about what it is and what it is for. Write it once; it is always remembered.",
+        description:
+          "One sentence about what it is and what it is for. Write it once; it is always remembered.",
         detail: "You write it",
       },
       {
@@ -53,7 +54,8 @@ export const SHARED_MEMORY_EN: SharedMemoryCopy = {
       },
       {
         title: "Recent edits",
-        description: "Your latest changes to the document, including text the AI inserted, so it knows where you are.",
+        description:
+          "Your latest changes to the document, including text the AI inserted, so it knows where you are.",
         detail: "Last 8",
       },
       {
@@ -97,7 +99,8 @@ export const SHARED_MEMORY_EN: SharedMemoryCopy = {
     documentText: "Thank you for Tuesday's meeting. As agreed,",
     withoutLabel: "Without memory",
     withLabel: "With memory",
-    withoutText: " here are some general thoughts on what we discussed. Let me know what you think.",
+    withoutText:
+      " here are some general thoughts on what we discussed. Let me know what you think.",
     withText:
       " please find attached the support contract renewal proposal, including scope, timelines and next year's investment.",
     memoryChips: ["Goal: renew the support contract", "Tone: formal and direct"],
@@ -119,7 +122,8 @@ export const SHARED_MEMORY_EN: SharedMemoryCopy = {
       },
       {
         title: "You decide what it remembers",
-        description: "Change the goal and tone whenever you like, and clear the document's conversation at any time.",
+        description:
+          "Change the goal and tone whenever you like, and clear the document's conversation at any time.",
       },
       {
         title: "Separate per document",
@@ -134,8 +138,18 @@ export const SHARED_MEMORY_EN: SharedMemoryCopy = {
     lead: "Today the memory lives inside each Looma Docs document. Next, Looma Sheets, Looma Slides and Looma PDF will share that same context: change a figure in a sheet and the report and the deck will know, without copy and paste.",
     apps: [
       { name: "Looma Docs", status: "Available", available: true, note: "Per-document memory" },
-      { name: "Looma Sheets", status: "Coming soon", available: false, note: "Will share figures and tables" },
-      { name: "Looma Slides", status: "Coming soon", available: false, note: "Will use the same context" },
+      {
+        name: "Looma Sheets",
+        status: "Coming soon",
+        available: false,
+        note: "Will share figures and tables",
+      },
+      {
+        name: "Looma Slides",
+        status: "Coming soon",
+        available: false,
+        note: "Will use the same context",
+      },
       { name: "Looma PDF", status: "Coming soon", available: false, note: "Will join the memory" },
     ],
     demoLabel: "See the concept demo",

@@ -84,7 +84,9 @@ function MemoryPanel({ copy }: { copy: SharedMemoryCopy["panel"] }) {
   const reveal = (i: number) => ({
     className: cn(
       "transition-all duration-500 ease-out motion-reduce:transition-none",
-      visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100"
+      visible
+        ? "translate-y-0 opacity-100"
+        : "translate-y-2 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100"
     ),
     style: { transitionDelay: `${i * 140}ms` },
   });
@@ -102,18 +104,25 @@ function MemoryPanel({ copy }: { copy: SharedMemoryCopy["panel"] }) {
           <div className="space-y-2 border border-[rgba(237,239,245,0.1)] bg-[#0B0E14] p-3.5">
             <div {...reveal(0)}>
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.12em]" style={{ color: ACCENT }}>
+                <span
+                  className="inline-flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.12em]"
+                  style={{ color: ACCENT }}
+                >
                   <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22D3EE] opacity-60 motion-reduce:animate-none" />
                     <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#22D3EE]" />
                   </span>
                   {copy.title}
                 </span>
-                <span className="font-mono text-[0.6rem] uppercase text-(--muted)">{copy.docsCount}</span>
+                <span className="font-mono text-[0.6rem] uppercase text-(--muted)">
+                  {copy.docsCount}
+                </span>
               </div>
             </div>
             <p {...reveal(1)}>
-              <span className="block truncate text-[0.85rem] font-semibold text-(--text)">{copy.docTitle}</span>
+              <span className="block truncate text-[0.85rem] font-semibold text-(--text)">
+                {copy.docTitle}
+              </span>
             </p>
             <p {...reveal(2)}>
               <span className="text-[0.72rem] text-(--muted)">{copy.editsLabel}</span>
@@ -155,7 +164,10 @@ function HowItWorks({ copy }: { copy: SharedMemoryCopy["how"] }) {
   return (
     <ol className="relative grid gap-4 md:grid-cols-4 md:gap-0">
       {/* Connector line + travelling signal (desktop) */}
-      <div aria-hidden="true" className="absolute top-7 right-[12.5%] left-[12.5%] hidden h-px bg-[rgba(237,239,245,0.14)] md:block">
+      <div
+        aria-hidden="true"
+        className="absolute top-7 right-[12.5%] left-[12.5%] hidden h-px bg-[rgba(237,239,245,0.14)] md:block"
+      >
         <span className="shared-memory-signal absolute top-1/2 left-0 h-1.5 w-10 -translate-y-1/2 rounded-full bg-[#22D3EE] shadow-[0_0_14px_rgba(34,211,238,0.8)]" />
       </div>
       {copy.steps.map((step, i) => {
@@ -216,13 +228,20 @@ function CompareDemo({ copy }: { copy: SharedMemoryCopy["compare"] }) {
   const typed = useTypewriter(text, visible, reduced);
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-[6px] border border-[rgba(237,239,245,0.16)] bg-[#080A0F]">
+    <div
+      ref={ref}
+      className="overflow-hidden rounded-[6px] border border-[rgba(237,239,245,0.16)] bg-[#080A0F]"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(237,239,245,0.1)] bg-[#0A0C12] px-4 py-3 sm:px-5">
         <span className="inline-flex items-center gap-1.5 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-(--muted-strong)">
           <Sparkles size={13} aria-hidden="true" style={{ color: ACCENT }} />
           {copy.action}
         </span>
-        <div role="group" aria-label={copy.title} className="inline-flex border border-[rgba(237,239,245,0.16)] p-0.5">
+        <div
+          role="group"
+          aria-label={copy.title}
+          className="inline-flex border border-[rgba(237,239,245,0.16)] p-0.5"
+        >
           {(["without", "with"] as const).map((m) => (
             <button
               key={m}
@@ -231,7 +250,9 @@ function CompareDemo({ copy }: { copy: SharedMemoryCopy["compare"] }) {
               onClick={() => setMode(m)}
               className={cn(
                 "cursor-pointer px-3 py-1 font-mono text-[0.68rem] transition-colors",
-                mode === m ? "bg-[#22D3EE] text-[#05060A]" : "text-(--muted-strong) hover:text-(--text)"
+                mode === m
+                  ? "bg-[#22D3EE] text-[#05060A]"
+                  : "text-(--muted-strong) hover:text-(--text)"
               )}
             >
               {m === "with" ? copy.withLabel : copy.withoutLabel}
@@ -244,11 +265,21 @@ function CompareDemo({ copy }: { copy: SharedMemoryCopy["compare"] }) {
         <div className="bg-[#0E1118] p-4 sm:p-6">
           <div className="min-h-[170px] bg-white px-5 py-5 font-sans text-[15px] leading-7 text-[#1F2937] shadow-[0_18px_50px_-20px_rgba(0,0,0,0.8)] sm:px-7">
             <span>{copy.documentText}</span>
-            <span key={mode} className={mode === "with" ? "rounded-[2px] bg-[rgba(37,99,235,0.1)]" : "rounded-[2px] bg-[rgba(120,128,145,0.12)]"}>
+            <span
+              key={mode}
+              className={
+                mode === "with"
+                  ? "rounded-[2px] bg-[rgba(37,99,235,0.1)]"
+                  : "rounded-[2px] bg-[rgba(120,128,145,0.12)]"
+              }
+            >
               {text.slice(0, typed)}
             </span>
             {typed < text.length && (
-              <span aria-hidden="true" className="ml-px inline-block h-[1.15em] w-[2px] translate-y-[0.2em] bg-[#111827]" />
+              <span
+                aria-hidden="true"
+                className="ml-px inline-block h-[1.15em] w-[2px] translate-y-[0.2em] bg-[#111827]"
+              />
             )}
             <span className="sr-only">{text.slice(typed)}</span>
           </div>
@@ -264,7 +295,12 @@ function CompareDemo({ copy }: { copy: SharedMemoryCopy["compare"] }) {
                   key={chip}
                   className="flex items-start gap-2 border border-[#22D3EE]/30 bg-[#22D3EE]/8 px-2.5 py-2 text-[0.78rem] leading-snug text-(--text)"
                 >
-                  <Check size={13} aria-hidden="true" className="mt-0.5 shrink-0" style={{ color: ACCENT }} />
+                  <Check
+                    size={13}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0"
+                    style={{ color: ACCENT }}
+                  />
                   {chip}
                 </li>
               ))}
@@ -325,7 +361,10 @@ function CtaCard({ copy }: { copy: SharedMemoryCopy["cta"] }) {
           <div className="px-5 py-10 sm:px-8 sm:py-14 lg:col-span-7 lg:border-r lg:border-[rgba(237,239,245,0.12)]">
             <div className="flex items-center gap-3">
               <AppEmblem app="docs" size={30} />
-              <span className="font-mono text-xs uppercase tracking-[0.16em]" style={{ color: ACCENT }}>
+              <span
+                className="font-mono text-xs uppercase tracking-[0.16em]"
+                style={{ color: ACCENT }}
+              >
                 {copy.eyebrow}
               </span>
             </div>
@@ -335,7 +374,9 @@ function CtaCard({ copy }: { copy: SharedMemoryCopy["cta"] }) {
             >
               {title}
             </h2>
-            <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-(--muted-strong)">{copy.subtitle}</p>
+            <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-(--muted-strong)">
+              {copy.subtitle}
+            </p>
           </div>
 
           {/* Action column */}
@@ -423,11 +464,19 @@ export function SharedMemoryPage() {
       <div className="mx-auto max-w-315 space-y-20 px-4 pt-6 pb-24 sm:px-8 sm:pb-32">
         {/* 01 · What it is */}
         <section aria-labelledby="sm-what">
-          <SectionHeading id="sm-what" code={`01 · ${copy.what.eyebrow}`} title={copy.what.title} accentHex={ACCENT} />
+          <SectionHeading
+            id="sm-what"
+            code={`01 · ${copy.what.eyebrow}`}
+            title={copy.what.title}
+            accentHex={ACCENT}
+          />
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="space-y-4 lg:col-span-6">
               {copy.what.paragraphs.map((p) => (
-                <p key={p} className="text-[1rem] leading-relaxed text-(--muted-strong) sm:text-[1.06rem]">
+                <p
+                  key={p}
+                  className="text-[1rem] leading-relaxed text-(--muted-strong) sm:text-[1.06rem]"
+                >
                   {p}
                 </p>
               ))}
@@ -458,17 +507,26 @@ export function SharedMemoryPage() {
                     </span>
                   </div>
                   <h3 className="mt-4 text-[0.98rem] font-semibold text-(--text)">{item.title}</h3>
-                  <p className="mt-2 text-[0.84rem] leading-relaxed text-(--muted-strong)">{item.description}</p>
+                  <p className="mt-2 text-[0.84rem] leading-relaxed text-(--muted-strong)">
+                    {item.description}
+                  </p>
                 </div>
               );
             })}
           </div>
-          <p className="mt-4 text-[0.84rem] leading-relaxed text-(--muted)">{copy.remembers.mcpNote}</p>
+          <p className="mt-4 text-[0.84rem] leading-relaxed text-(--muted)">
+            {copy.remembers.mcpNote}
+          </p>
         </section>
 
         {/* 03 · How it works */}
         <section aria-labelledby="sm-how">
-          <SectionHeading id="sm-how" code={`03 · ${copy.how.eyebrow}`} title={copy.how.title} accentHex={ACCENT} />
+          <SectionHeading
+            id="sm-how"
+            code={`03 · ${copy.how.eyebrow}`}
+            title={copy.how.title}
+            accentHex={ACCENT}
+          />
           <HowItWorks copy={copy.how} />
         </section>
 
@@ -495,13 +553,18 @@ export function SharedMemoryPage() {
             {copy.privacy.points.map((point, i) => {
               const Icon = PRIVACY_ICONS[i] ?? Shield;
               return (
-                <div key={point.title} className="flex gap-4 border border-[rgba(237,239,245,0.12)] bg-[#080A0F] p-5">
+                <div
+                  key={point.title}
+                  className="flex gap-4 border border-[rgba(237,239,245,0.12)] bg-[#080A0F] p-5"
+                >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#22D3EE]/30 bg-[#22D3EE]/8">
                     <Icon size={18} aria-hidden="true" style={{ color: ACCENT }} />
                   </span>
                   <div>
                     <h3 className="text-[0.98rem] font-semibold text-(--text)">{point.title}</h3>
-                    <p className="mt-1.5 text-[0.86rem] leading-relaxed text-(--muted-strong)">{point.description}</p>
+                    <p className="mt-1.5 text-[0.86rem] leading-relaxed text-(--muted-strong)">
+                      {point.description}
+                    </p>
                   </div>
                 </div>
               );
@@ -529,7 +592,10 @@ export function SharedMemoryPage() {
                       : "border-[rgba(237,239,245,0.16)] text-(--muted-strong)"
                   )}
                 >
-                  <span className={cn("h-1.5 w-1.5", app.available ? "bg-[#22D3EE]" : "bg-(--muted)")} aria-hidden="true" />
+                  <span
+                    className={cn("h-1.5 w-1.5", app.available ? "bg-[#22D3EE]" : "bg-(--muted)")}
+                    aria-hidden="true"
+                  />
                   {app.status}
                 </span>
                 <h3 className="mt-4 text-[1.02rem] font-semibold text-(--text)">{app.name}</h3>
@@ -549,7 +615,12 @@ export function SharedMemoryPage() {
 
         {/* 07 · FAQ */}
         <section aria-labelledby="sm-faq">
-          <SectionHeading id="sm-faq" code={`07 · ${copy.faq.eyebrow}`} title={copy.faq.title} accentHex={ACCENT} />
+          <SectionHeading
+            id="sm-faq"
+            code={`07 · ${copy.faq.eyebrow}`}
+            title={copy.faq.title}
+            accentHex={ACCENT}
+          />
           <div className="divide-y divide-[rgba(237,239,245,0.12)] border-y border-[rgba(237,239,245,0.12)]">
             {copy.faq.items.map((item) => (
               <details key={item.question} className="group py-1">
@@ -562,7 +633,9 @@ export function SharedMemoryPage() {
                     +
                   </span>
                 </summary>
-                <p className="max-w-[70ch] pb-5 text-[0.92rem] leading-relaxed text-(--muted-strong)">{item.answer}</p>
+                <p className="max-w-[70ch] pb-5 text-[0.92rem] leading-relaxed text-(--muted-strong)">
+                  {item.answer}
+                </p>
               </details>
             ))}
           </div>

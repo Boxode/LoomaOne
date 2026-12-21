@@ -209,7 +209,10 @@ describe("applyRelease", () => {
     expect(
       hydrateCdnCatalog(withoutRepo as unknown as CdnCatalogRaw).launcher.platforms["win-x64"]!.url
     ).toContain("cdn.getlooma.one");
-    const withRepo = { ...next, launcher: { ...launcher, repo: "Boxode/looma-one", tag: "v0.1.0" } };
+    const withRepo = {
+      ...next,
+      launcher: { ...launcher, repo: "Boxode/looma-one", tag: "v0.1.0" },
+    };
     expect(
       hydrateCdnCatalog(withRepo as unknown as CdnCatalogRaw).launcher.platforms["win-x64"]!.url
     ).toMatch(/^https:\/\/github\.com\/Boxode\/looma-one\/releases\/download\/v0\.1\.0\//);

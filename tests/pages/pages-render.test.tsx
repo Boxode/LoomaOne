@@ -74,7 +74,9 @@ describe("Website pages smoke & bilingual checks", () => {
     const { container } = render(<NotFound />);
     expect(screen.getByRole("main")).toBeInTheDocument();
     const heading = screen.getByRole("heading", { level: 1 });
-    expect(heading.querySelector('[data-locale="en"]')?.textContent).toBe("This page isn't in the document.");
+    expect(heading.querySelector('[data-locale="en"]')?.textContent).toBe(
+      "This page isn't in the document."
+    );
     expect(heading.querySelector('[data-locale="es-MX"]')?.textContent).toBe(
       "Esta página no está en el documento."
     );
@@ -89,9 +91,14 @@ describe("Website pages smoke & bilingual checks", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: /remembers your document/i })
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "With memory" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "With memory" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
     await user.click(screen.getByRole("button", { name: "Without memory" }));
-    expect(screen.getByText("The AI only sees the text, so it answers generically.")).toBeInTheDocument();
+    expect(
+      screen.getByText("The AI only sees the text, so it answers generically.")
+    ).toBeInTheDocument();
     unmount();
 
     render(

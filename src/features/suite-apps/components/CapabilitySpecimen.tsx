@@ -18,7 +18,10 @@ export function CapabilitySpecimen({
 
   if (slug === "docs" && item.id === "local-ai-byok") {
     return (
-      <div className="space-y-3 font-mono text-xs" style={{ "--specimen-accent": accentHex } as React.CSSProperties}>
+      <div
+        className="space-y-3 font-mono text-xs"
+        style={{ "--specimen-accent": accentHex } as React.CSSProperties}
+      >
         <div className="flex items-center justify-between text-[0.65rem] text-[#575248]">
           <span>{isSpanish ? "SUGERENCIA EN LÍNEA" : "INLINE SUGGESTION"}</span>
           <span style={{ color: accentHex }}>{isSpanish ? "TÚ DECIDES" : "YOU DECIDE"}</span>
@@ -26,7 +29,9 @@ export function CapabilitySpecimen({
         <p className="border border-[#0B0D12]/20 bg-white px-3 py-3 font-sans text-sm leading-relaxed text-[#0B0D12]">
           {isSpanish ? "La reunión de mañana se centrará en" : "Tomorrow's meeting will focus on"}
           <span className="docs-specimen-ghost">
-            {isSpanish ? " revisar los avances del proyecto." : " reviewing the project's progress."}
+            {isSpanish
+              ? " revisar los avances del proyecto."
+              : " reviewing the project's progress."}
           </span>
         </p>
         <div className="flex items-center gap-2 text-[0.68rem] text-[#45413A]">
@@ -41,7 +46,10 @@ export function CapabilitySpecimen({
 
   if (slug === "docs" && item.id === "native-rust-tools") {
     return (
-      <div className="space-y-3 font-mono text-xs" style={{ "--specimen-accent": accentHex } as React.CSSProperties}>
+      <div
+        className="space-y-3 font-mono text-xs"
+        style={{ "--specimen-accent": accentHex } as React.CSSProperties}
+      >
         <div className="flex items-center justify-between text-[0.65rem] text-[#575248]">
           <span>{isSpanish ? "ORTOGRAFÍA · ES / EN" : "SPELLING · EN / ES"}</span>
           <span style={{ color: accentHex }}>{isSpanish ? "CLIC DERECHO" : "RIGHT-CLICK"}</span>
@@ -55,7 +63,9 @@ export function CapabilitySpecimen({
           {isSpanish ? " del trimestre." : " for the quarter."}
         </p>
         <div className="flex items-center gap-2 text-[0.68rem]">
-          <span className="text-[#BE123C] line-through">{isSpanish ? "planificasion" : "shedule"}</span>
+          <span className="text-[#BE123C] line-through">
+            {isSpanish ? "planificasion" : "shedule"}
+          </span>
           <span className="text-[#575248]">→</span>
           <strong style={{ color: accentHex }}>{isSpanish ? "planificación" : "schedule"}</strong>
         </div>
