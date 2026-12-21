@@ -2,6 +2,7 @@
 
 import type { AppFeatureCard, AppPageSlug } from "@/features/suite-apps/content/apps";
 import { useLocale } from "@/shared/layout/LocaleProvider";
+import { DesktopSpecimen, hasDesktopSpecimen } from "./DesktopSpecimens";
 
 export function CapabilitySpecimen({
   slug,
@@ -148,29 +149,8 @@ export function CapabilitySpecimen({
     );
   }
 
-  if (slug === "desktop") {
-    return (
-      <div className="space-y-2.5 font-mono text-xs">
-        <div className="flex items-center justify-between text-[0.65rem] text-[#575248]">
-          <span>DISCO LOCAL // WIN64</span>
-          <span style={{ color: accentHex }}>CRDT DETERMINISTA</span>
-        </div>
-        <div className="grid grid-cols-3 gap-2 text-center">
-          {[
-            ["01", "Edición local"],
-            ["02", "Hash SHA256"],
-            ["03", "Sync seguro"],
-          ].map(([step, label]) => (
-            <div key={step} className="border border-[#0B0D12]/25 bg-white p-2.5">
-              <span className="block text-[0.6rem]" style={{ color: accentHex }}>
-                {step}
-              </span>
-              <span className="mt-1 block text-[0.68rem] text-[#0B0D12]">{label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
+  if (slug === "desktop" && hasDesktopSpecimen(item.id)) {
+    return <DesktopSpecimen key={item.id} id={item.id} />;
   }
 
   return (

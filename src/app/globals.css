@@ -814,3 +814,20 @@ html[lang="es-MX"] [data-locale="en"] {
     color: #05060a;
   }
 }
+
+/* Looma One capability specimen: engine idle countdown (15 min, drawn as a short loop) */
+@keyframes desktop-idle-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .desktop-idle-bar {
+    transform-origin: left center;
+    animation: desktop-idle-drain 14s linear forwards;
+  }
+}

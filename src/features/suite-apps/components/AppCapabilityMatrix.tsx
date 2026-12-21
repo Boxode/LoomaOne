@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { AppFeatureCard, AppPageSlug } from "@/features/suite-apps/content/apps";
 import { CapabilitySpecimen } from "./CapabilitySpecimen";
 import { cn } from "@/shared/lib/utils";
+import { useLocale } from "@/shared/layout/LocaleProvider";
 
 interface AppCapabilityMatrixProps {
   slug: AppPageSlug;
@@ -28,6 +29,7 @@ export function AppCapabilityMatrix({
   items,
   paperAccentHex,
 }: AppCapabilityMatrixProps) {
+  const { isSpanish } = useLocale();
   const [selectedId, setSelectedId] = useState(items[0]?.id ?? "");
   const activeIndex = Math.max(
     0,
@@ -127,7 +129,9 @@ export function AppCapabilityMatrix({
           <div className="lg:sticky lg:top-28">
             <div className="border border-[#0B0D12] bg-[#FAF8F4] p-6 shadow-[7px_7px_0px_#0B0D12] sm:p-7">
               <div className="flex items-center justify-between border-b border-[#0B0D12]/15 pb-3 font-mono text-[0.68rem] uppercase tracking-[0.12em]">
-                <span style={{ color: paperAccentHex }}>FICHA TÉCNICA // 0{activeIndex + 1}</span>
+                <span style={{ color: paperAccentHex }}>
+                  {`${isSpanish ? "FICHA TÉCNICA" : "TECH SHEET"} // 0${activeIndex + 1}`}
+                </span>
                 <span className="text-[#575248]">LOOMA.{slug.toUpperCase()}</span>
               </div>
 
@@ -144,7 +148,7 @@ export function AppCapabilityMatrix({
               <div className="mt-5 flex items-center justify-between border-t border-[#0B0D12]/15 pt-4">
                 <div>
                   <p className="font-mono text-[0.65rem] uppercase tracking-widest text-[#575248]">
-                    Módulo seleccionado
+                    {isSpanish ? "Módulo seleccionado" : "Selected module"}
                   </p>
                   <p className="mt-0.5 text-sm font-semibold text-[#0B0D12]">{activeItem.title}</p>
                 </div>
