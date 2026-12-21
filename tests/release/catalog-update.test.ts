@@ -202,8 +202,17 @@ describe("applyRelease", () => {
     expect(hydrated.apps.find((a) => a.id === "looma-docs")!.platforms["win-x64"]!.url).toBe(
       "https://github.com/Boxode/looma-docs/releases/download/v0.2.0/Looma%20Docs_0.2.0_x64_en-US.msi"
     );
-    // Entries without a repo keep using the CDN.
-    expect(hydrated.launcher.platforms["win-x64"]!.url).toContain("cdn.getlooma.one");
+    // The launcher's own entry may or may not have a repo depending on the catalog at the time (it gets one with its
+    // first release), so both cases are built explicitly instead of relying on the real data.
+    const launcher = next.launcher as unknown as Record<string, unknown>;
+    const withoutRepo = { ...next, launcher: { ...launcher, repo: undefined, tag: undefined } };
+    expect(
+      hydrateCdnCatalog(withoutRepo as unknown as CdnCatalogRaw).launcher.platforms["win-x64"]!.url
+    ).toContain("cdn.getlooma.one");
+    const withRepo = { ...next, launcher: { ...launcher, repo: "Boxode/looma-one", tag: "v0.1.0" } };
+    expect(
+      hydrateCdnCatalog(withRepo as unknown as CdnCatalogRaw).launcher.platforms["win-x64"]!.url
+    ).toMatch(/^https:\/\/github\.com\/Boxode\/looma-one\/releases\/download\/v0\.1\.0\//);
   });
 });
 
