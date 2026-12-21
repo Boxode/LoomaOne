@@ -77,14 +77,14 @@ notify-site:
         GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
         VERSION: ${{ needs.release.outputs.version }} # e.g. 0.2.0 (no leading v)
       run: |
-        gh api repos/Boxode/LoomaOne/dispatches --method POST \
+        gh api repos/Boxode/looma-website/dispatches --method POST \
           -f event_type=app-release \
           -f 'client_payload[app]=looma-docs' \
           -f "client_payload[version]=$VERSION" \
           -f "client_payload[repo]=$GITHUB_REPOSITORY"
 ```
 
-Replace `looma-docs` with the app id. `Boxode/LoomaOne` is this website's repository (the one Cloudflare builds), not the `looma-one` app. If your tags
+Replace `looma-docs` with the app id. `Boxode/looma-website` is this website's repository (the one Cloudflare builds), not the `looma-one` app. If your tags
 are not `v<version>` (for example Tauri's `app-v0.2.0`), also send `-f 'client_payload[tag]=<tag>'`.
 
 ## Trying it by hand
