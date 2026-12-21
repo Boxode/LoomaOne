@@ -71,20 +71,38 @@ describe("AppPageWorkbench interactive instruments (English default)", () => {
     expect(screen.getByText("EDITABLE DRAFT")).toBeInTheDocument();
   });
 
-  it("DesktopInstrument queues local edits and syncs when reconnecting", async () => {
+  it("DesktopInstrument installs with verification, gates cloud on both permissions and queues offline", async () => {
     const user = userEvent.setup();
     const desktopPage = getAppPage("desktop", "en")!;
     render(<AppPageWorkbench workbench={desktopPage.workbench} />);
 
-    if (desktopPage.workbench.kind !== "desktop") throw new Error("Expected desktop workbench");
-    const initialCount = desktopPage.workbench.localTasks.length;
-    expect(screen.getByText(`Pending: ${initialCount}`)).toBeInTheDocument();
+    // Apps: a tampered file is rejected, a clean one installs
+    await user.click(screen.getByRole("tab", { name: /Apps/ }));
+    await user.click(screen.getByLabelText("Simulate a tampered file"));
+    await user.click(screen.getByRole("button", { name: "Install" }));
+    expect(
+      await screen.findByText(/sha256 mismatch/i, undefined, { timeout: 4000 })
+    ).toBeInTheDocument();
+    await user.click(screen.getByLabelText("Simulate a tampered file"));
+    await user.click(screen.getByRole("button", { name: "Install" }));
+    expect(
+      await screen.findByText("sha256 matches the catalog", undefined, { timeout: 4000 })
+    ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Edit local file/i }));
-    expect(screen.getByText(`Pending: ${initialCount + 1}`)).toBeInTheDocument();
+    // AI: the cloud route needs both permissions
+    await user.click(screen.getByRole("tab", { name: /AI & MCP/ }));
+    expect(screen.getByText(/Stays on your machine/)).toBeInTheDocument();
+    await user.click(screen.getByLabelText("Allow cloud"));
+    expect(screen.getByText(/Stays on your machine/)).toBeInTheDocument();
+    await user.click(screen.getByLabelText("Provider enabled"));
+    expect(screen.getByText(/Goes online/)).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Reconnect & sync/i }));
-    expect(screen.getByText("Pending: 0")).toBeInTheDocument();
-    expect(screen.getByText("WI-FI CONNECTED")).toBeInTheDocument();
-  });
+    // Files: offline request waits, then runs when back online
+    await user.click(screen.getByRole("tab", { name: /Files/ }));
+    await user.click(screen.getByRole("button", { name: /Online/ }));
+    await user.click(screen.getByRole("button", { name: "Request update" }));
+    expect(screen.getByText("Waiting")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Offline/ }));
+    expect(await screen.findByText("Completed", undefined, { timeout: 4000 })).toBeInTheDocument();
+  }, 20000);
 });
