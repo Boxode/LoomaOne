@@ -1,75 +1,75 @@
 {
   "schemaVersion": 1,
   "cdnBaseUrl": "https://cdn.getlooma.one",
-  "updatedAt": "2026-12-21T08:06:02Z",
+  "updatedAt": "2026-12-21T08:45:30Z",
   "launcher": {
     "id": "looma-one",
     "name": "Looma One",
     "tagline": "Centro unificado para instalar, actualizar y administrar toda la suite Looma en una ventana dedicada.",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "status": "available",
     "accent": "star",
     "deepLink": "looma://open",
     "repo": "Boxode/looma-one",
     "platforms": {
       "win-x64-portable": {
-        "path": "releases/looma-one/v0.1.1/Looma-One-portable-0.1.1-windows-x64.zip",
-        "fileName": "Looma-One-portable-0.1.1-windows-x64.zip",
+        "path": "releases/looma-one/v0.1.2/Looma-One-portable-0.1.2-windows-x64.zip",
+        "fileName": "Looma-One-portable-0.1.2-windows-x64.zip",
         "installerType": "Portable x64",
-        "sizeBytes": 4770643,
-        "sha256": "8417e579e1acad589dab0f3d5f800bc2a0dc06b543fad74bfdb13380960ff4b9",
+        "sizeBytes": 4764185,
+        "sha256": "ad85bc69095b95ae91997b9f104c1139a02d34f2191c0eab731b51c12bd0ad9a",
         "requirements": "Windows 10 / 11 (64-bit) with WebView2"
       },
       "linux-x64-rpm": {
-        "path": "releases/looma-one/v0.1.1/Looma.One-0.1.1-1.x86_64.rpm",
-        "fileName": "Looma.One-0.1.1-1.x86_64.rpm",
+        "path": "releases/looma-one/v0.1.2/Looma.One-0.1.2-1.x86_64.rpm",
+        "fileName": "Looma.One-0.1.2-1.x86_64.rpm",
         "installerType": ".rpm",
-        "sizeBytes": 7730228,
-        "sha256": "8df57facf09f88bd0c4d3d28111f4829bcdb1f197d027a2f070bc0bb969d4be2",
+        "sizeBytes": 7720348,
+        "sha256": "d84e7359cb19e2b24f433e3fa07c2e31ece9e2d9c8e08d14cc5ecb2e6678328c",
         "requirements": "Fedora 38+ (64-bit)"
       },
       "linux-x64-appimage": {
-        "path": "releases/looma-one/v0.1.1/Looma.One_0.1.1_amd64.AppImage",
-        "fileName": "Looma.One_0.1.1_amd64.AppImage",
+        "path": "releases/looma-one/v0.1.2/Looma.One_0.1.2_amd64.AppImage",
+        "fileName": "Looma.One_0.1.2_amd64.AppImage",
         "installerType": ".AppImage",
-        "sizeBytes": 85649912,
-        "sha256": "8df6a3fa47ebd15dd1992d6d2bc11de2ae6ded541a1295ce98e016ae2770a273",
+        "sizeBytes": 85633528,
+        "sha256": "3f0a86c11b99fb9cdf2a961baf4e477082145e81aab68828c93e6cd6973c38e5",
         "requirements": "Any 64-bit Linux with glibc 2.35+"
       },
       "linux-x64-deb": {
-        "path": "releases/looma-one/v0.1.1/Looma.One_0.1.1_amd64.deb",
-        "fileName": "Looma.One_0.1.1_amd64.deb",
+        "path": "releases/looma-one/v0.1.2/Looma.One_0.1.2_amd64.deb",
+        "fileName": "Looma.One_0.1.2_amd64.deb",
         "installerType": ".deb",
-        "sizeBytes": 7726798,
-        "sha256": "6ccff1b3653250683e47bc31aa42103e5a2a5f0c80827c806a8dd4a16201525e",
+        "sizeBytes": 7717472,
+        "sha256": "4d45a4530c260e7eaa09a54b0707615a604b5743f07501c487964a62b43f4245",
         "requirements": "Debian 12+ / Ubuntu 22.04+ (64-bit)"
       },
       "mac-universal": {
-        "path": "releases/looma-one/v0.1.1/Looma.One_0.1.1_universal.dmg",
-        "fileName": "Looma.One_0.1.1_universal.dmg",
+        "path": "releases/looma-one/v0.1.2/Looma.One_0.1.2_universal.dmg",
+        "fileName": "Looma.One_0.1.2_universal.dmg",
         "installerType": ".dmg",
-        "sizeBytes": 11260707,
-        "sha256": "2827adac0f22125ec807766e7162fd3082d68229a9de29b0766aa36ba07384e3",
+        "sizeBytes": 11242472,
+        "sha256": "20999d5e90a222322ca2a8790578e3cc566f4dbd48b69dbf109f4a943ad69f52",
         "requirements": "macOS 13.3+ (Apple Silicon & Intel)"
       },
       "win-x64-exe": {
-        "path": "releases/looma-one/v0.1.1/Looma.One_0.1.1_x64-setup.exe",
-        "fileName": "Looma.One_0.1.1_x64-setup.exe",
+        "path": "releases/looma-one/v0.1.2/Looma.One_0.1.2_x64-setup.exe",
+        "fileName": "Looma.One_0.1.2_x64-setup.exe",
         "installerType": ".exe",
-        "sizeBytes": 3757983,
-        "sha256": "cc1cefae71a4902b09879eff20590b7f42bc2a3848ee75f2ef6443e7d73677c7",
+        "sizeBytes": 3749864,
+        "sha256": "e6e4e31a37c816793dd583d552929de5382ab479eafacc98aa41d84738627483",
         "requirements": "Windows 10 / 11 (64-bit)"
       },
       "win-x64": {
-        "path": "releases/looma-one/v0.1.1/Looma.One_0.1.1_x64_en-US.msi",
-        "fileName": "Looma.One_0.1.1_x64_en-US.msi",
+        "path": "releases/looma-one/v0.1.2/Looma.One_0.1.2_x64_en-US.msi",
+        "fileName": "Looma.One_0.1.2_x64_en-US.msi",
         "installerType": ".msi",
-        "sizeBytes": 5230592,
-        "sha256": "fa2d6fa69ea06442a333dba8458c145364b961fb7ba7dc61a2b8a3938aed1f1d",
+        "sizeBytes": 5226496,
+        "sha256": "01010368d82d3c654ac64c48429b453fe87c31b3b095baff4a6d2f04e3556d30",
         "requirements": "Windows 10 / 11 (64-bit)"
       }
     },
-    "tag": "v0.1.1"
+    "tag": "v0.1.2"
   },
   "apps": [
     {
