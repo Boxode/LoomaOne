@@ -121,12 +121,12 @@ const FILES_ROW: Record<AppPageSlug, Bilingual<RequirementRow>> = {
     "en": {
       label: "Open files",
       minimum: "One or two files at a time",
-      recommended: "Docs, Sheets, Slides and PDF open together",
+      recommended: "Several Looma apps open together",
     },
     "es-MX": {
       label: "Archivos abiertos",
       minimum: "Uno o dos archivos a la vez",
-      recommended: "Docs, Sheets, Slides y PDF abiertos a la vez",
+      recommended: "Varias apps de Looma abiertas a la vez",
     },
   },
 };

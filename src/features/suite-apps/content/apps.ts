@@ -1,6 +1,6 @@
 import type { Locale } from "@/features/landing/content/types";
 import { APP_PAGES_EN } from "./apps.en";
-import { DOCS_VERSION } from "@/shared/lib/release-versions";
+import { DOCS_VERSION, LAUNCHER_VERSION } from "@/shared/lib/release-versions";
 
 export type AppPageSlug = "docs" | "sheets" | "slides" | "pdf" | "desktop";
 
@@ -130,16 +130,77 @@ export interface AppWorkbenchSlidesData {
   }>;
 }
 
+export interface DesktopDemoScene {
+  /** Sidebar label, mirrors the real Looma One section name. */
+  label: string;
+  /** Headline caption under the window. */
+  caption: string;
+}
+
 export interface AppWorkbenchDesktopData {
   kind: "desktop";
-  installerName: string;
-  systemSpecs: string;
-  localTasks: Array<{
-    id: string;
-    app: "docs" | "sheets" | "slides";
-    fileName: string;
-    changeLabel: string;
-  }>;
+  windowTitle: string;
+  badge: string;
+  footnote: string;
+  ui: {
+    tablistLabel: string;
+    brand: string;
+    versionLine: string;
+    comingSoon: string;
+    upToDate: string;
+    notInstalled: string;
+    installed: string;
+    latest: string;
+    installer: string;
+  };
+  scenes: {
+    home: DesktopDemoScene & { title: string; stats: [string, string, string] };
+    apps: DesktopDemoScene & {
+      title: string;
+      install: string;
+      installing: string;
+      verifying: string;
+      verified: string;
+      tampered: string;
+      tamperToggle: string;
+      open: string;
+      remove: string;
+      note: string;
+    };
+    ai: DesktopDemoScene & {
+      title: string;
+      engineOff: string;
+      engineStarting: string;
+      engineOn: string;
+      start: string;
+      stop: string;
+      idle: string;
+      appsTitle: string;
+      allowCloud: string;
+      providerEnabled: string;
+      routeLabel: string;
+      routeLocal: string;
+      routeCloud: string;
+      keychain: string;
+      rule: string;
+    };
+    files: DesktopDemoScene & {
+      title: string;
+      recentTitle: string;
+      recentNote: string;
+      queueTitle: string;
+      queueEmpty: string;
+      online: string;
+      offline: string;
+      request: string;
+      pending: string;
+      working: string;
+      done: string;
+      queueNote: string;
+      updateLabel: string;
+      installLabel: string;
+    };
+  };
 }
 
 export interface AppWorkbenchPdfData {
@@ -809,132 +870,193 @@ export const APP_PAGES: Record<AppPageSlug, AppPageData> = {
   desktop: {
     slug: "desktop",
     name: "Looma One",
-    shortTag: "Windows .msi",
+    shortTag: "Tauri v2 · Windows · macOS · Linux",
     aura: "star",
     accentHex: "#FFF4E0",
     secondaryHex: "#22D3EE",
     paperAccentHex: "#B45309",
-    seoTitle: "Looma One (.msi) — La suite completa sin conexión en Windows",
+    seoTitle: "Looma One — El centro de escritorio de la suite Looma",
     seoDescription:
-      "Instala Looma One en Windows 10 y 11 para abrir archivos locales, calcular fórmulas y editar docs y decks 100% offline con sincronización ordenada.",
-    telemetryTag: "MÓDULO 04 · WINDOWS 10/11 · LOCAL-FIRST",
-    eyebrow: "Looma One · WINDOWS 64-BIT OFFLINE",
-    headline: "Toda la suite en tu equipo. Cero dependencia de la nube.",
-    headlineAccent: "de la nube.",
+      "Instala, actualiza y abre las apps de Looma desde una sola ventana, con descargas verificadas por sha256, un motor de IA local compartido, tus claves en el llavero del sistema y cola sin conexión.",
+    telemetryTag: "MÓDULO 05 · RUST + TAURI V2 · CENTRO DE LA SUITE",
+    eyebrow: "LOOMA ONE · CENTRO DE ESCRITORIO",
+    headline: "Toda la suite en una ventana. Un solo motor de IA.",
+    headlineAccent: "Un solo motor de IA.",
     subheadline:
-      "Un solo instalador nativo ligero en Rust + Tauri v2 que reúne Looma One, Looma Docs, Looma Sheets, Looma Slides y Looma PDF para abrir carpetas locales, trabajar sin señal y sincronizar al reconectar.",
-    metaLine: "Windows 10 / 11 (64-bit) · Instalador .msi verificable · Arquitectura local-first",
-    primaryCta: { label: "Probar en web mientras descargas", href: "/#hero" },
-    secondaryCta: { label: "Ver compatibilidad de formatos", href: "/#compatibility" },
-    formats: ["Win 10/11 x64", "100% Offline", ".docx .xlsx .pptx", "Sync en cola"],
+      "Looma One instala, actualiza y abre las apps de Looma con descargas verificadas, comparte con todas ellas un motor de IA local y tus claves de proveedor, y sigue funcionando sin conexión.",
+    metaLine: `v${LAUNCHER_VERSION} · Windows · macOS · Linux · Apache 2.0 · Sin telemetría · Versión temprana`,
+    primaryCta: { label: "Descargar Looma One", href: "#download-app" },
+    secondaryCta: { label: "Conocer Looma Docs", href: "/apps/docs" },
+    formats: [
+      "sha256 en cada descarga",
+      "IA local compartida",
+      "BYOK · MCP",
+      "Cola sin conexión",
+      "looma://",
+    ],
     workbench: {
       kind: "desktop",
-      installerName: "LoomaOne-Setup-Win64.msi",
-      systemSpecs: "Windows 10 / 11 (64-bit) · Disco local cifrado · Cola CRDT ordenada",
-      localTasks: [
-        {
-          id: "t1",
-          app: "docs",
-          fileName: "Contrato_Proveedor.ldoc",
-          changeLabel: "Sección 3 revisada en modo local",
+      windowTitle: "Looma One",
+      badge: "Demo interactiva",
+      footnote:
+        "Demo con datos de ejemplo: nada se descarga ni se envía. La interfaz real hoy está solo en español.",
+      ui: {
+        tablistLabel: "Secciones de Looma One",
+        brand: "LOOMA ONE",
+        versionLine: `v${LAUNCHER_VERSION} · LOCAL-FIRST`,
+        comingSoon: "Próximamente",
+        upToDate: "Al día",
+        notInstalled: "Sin instalar",
+        installed: "Instalada",
+        latest: "Última versión",
+        installer: "Instalador",
+      },
+      scenes: {
+        home: {
+          label: "Inicio",
+          caption: "Tu suite de un vistazo: qué está instalado y qué tiene actualización.",
+          title: "Tu suite",
+          stats: ["En la suite", "Instaladas", "Actualizaciones"],
         },
-        {
-          id: "t2",
-          app: "sheets",
-          fileName: "Costos_Q1.lsht",
-          changeLabel: "14 celdas recalculadas sin conexión",
+        apps: {
+          label: "Aplicaciones",
+          caption:
+            "Instala con progreso y verificación. Si el sha256 no coincide, no se ejecuta nada.",
+          title: "Aplicaciones",
+          install: "Instalar",
+          installing: "Descargando",
+          verifying: "Verificando sha256…",
+          verified: "sha256 coincide con el catálogo",
+          tampered: "sha256 no coincide: instalación cancelada, nada se ejecutó",
+          tamperToggle: "Simular archivo alterado",
+          open: "Abrir",
+          remove: "Quitar",
+          note: "Windows: .exe o .msi · macOS: .dmg · Linux: AppImage",
         },
-        {
-          id: "t3",
-          app: "slides",
-          fileName: "Deck_Directivo.lsld",
-          changeLabel: "Lámina 02 actualizada con datos locales",
+        ai: {
+          label: "IA y MCP",
+          caption: "Un motor para toda la suite. La nube solo se usa si tú das los dos permisos.",
+          title: "IA en tu equipo",
+          engineOff: "Motor apagado",
+          engineStarting: "Encendiendo motor…",
+          engineOn: "Motor encendido",
+          start: "Instalar y encender",
+          stop: "Apagar",
+          idle: "Se apaga solo tras 15 min sin uso",
+          appsTitle: "Apps conectadas",
+          allowCloud: "Permitir nube",
+          providerEnabled: "Proveedor activado",
+          routeLabel: "Ruta de una petición de Looma Docs",
+          routeLocal: "Se queda en tu equipo: modelo local en 127.0.0.1",
+          routeCloud: "Sale a internet: al proveedor que activaste, con tu clave",
+          keychain: "Tu clave vive en el llavero del sistema; las apps nunca la ven.",
+          rule: "Hacen falta los dos permisos: proveedor activado y «Permitir nube» en la app.",
         },
-      ],
+        files: {
+          label: "Archivos",
+          caption: "Sin internet, las peticiones esperan en orden y se atienden solas al volver.",
+          title: "Archivos",
+          recentTitle: "Documentos recientes",
+          recentNote: "Leídos de las listas que publican las apps. Nada se sube.",
+          queueTitle: "Cola sin conexión",
+          queueEmpty: "Sin peticiones pendientes",
+          online: "Con conexión",
+          offline: "Sin conexión",
+          request: "Pedir actualización",
+          pending: "En espera",
+          working: "Verificando e instalando",
+          done: "Completada",
+          queueNote:
+            "La cola guarda solo la petición: versión e instalador se eligen y verifican al ejecutarla.",
+          updateLabel: "Actualizar Looma Docs",
+          installLabel: "Instalar Looma Docs",
+        },
+      },
     },
     featuresSection: {
-      eyebrow: "QUÉ INCLUYE POR DENTRO",
-      title: "Velocidad nativa en tu escritorio sin perder la sincronización.",
+      eyebrow: "QUÉ HACE LOOMA ONE",
+      title: "El hogar de la suite, sin perder el control de tus datos.",
       subtitle:
-        "Pensado para quienes trabajan con archivos confidenciales en disco o necesitan confiabilidad total sin Wi-Fi.",
+        "No es otro editor: es el centro que instala, actualiza y conecta a las apps de Looma, y que sigue funcionando cuando no hay internet.",
       items: [
         {
-          id: "true-offline",
-          icon: "offline",
-          eyebrow: "01 · LOCAL-FIRST",
-          title: "Edición completa sin internet",
-          description:
-            "Redacta documentos, ejecuta fórmulas en Sheets y presenta decks aunque desconectes el Wi-Fi o trabajes en modo avión.",
-        },
-        {
-          id: "ordered-sync",
-          icon: "sync",
-          eyebrow: "02 · RECONEXIÓN SEGURA",
-          title: "Cola de sincronización determinista",
-          description:
-            "Cada cambio guardado offline queda en una cola ordenada por tiempo para fusionarse sin sobrescribir trabajo de tu equipo.",
-        },
-        {
-          id: "local-files",
+          id: "verified-installs",
           icon: "native",
-          eyebrow: "03 · TU DISCO DURO",
-          title: "Abre carpetas y archivos locales",
+          eyebrow: "01 · SUITE EN UNA VENTANA",
+          title: "Instala, actualiza y vuelve atrás",
           description:
-            "Trabaja directo sobre tus directorios de Windows en .docx, .xlsx, .pptx, .csv o formatos nativos de Looma.",
+            "Descargas con progreso y cancelación, elegidas por sistema (.exe o .msi, .dmg, AppImage) y con respaldo de las dos últimas versiones para hacer rollback.",
         },
         {
-          id: "all-three-apps",
+          id: "shared-engine",
           icon: "memory",
-          eyebrow: "04 · SUITE UNIFICADA",
-          title: "Docs, Sheets y Slides en una app",
+          eyebrow: "02 · UN MOTOR PARA TODAS",
+          title: "IA local compartida por toda la suite",
           description:
-            "Cambia entre texto, cálculo y láminas dentro de la misma ventana con enlaces locales activos entre ellos.",
+            "Descargas un modelo una vez y todas las apps lo usan por una puerta privada en 127.0.0.1, cada una con su token revocable. Se enciende cuando alguna lo pide y se apaga tras 15 minutos sin uso.",
         },
         {
-          id: "privacy-win",
+          id: "keys-and-mcp",
           icon: "privacy",
-          eyebrow: "05 · PRIVACIDAD",
-          title: "Cero anuncios ni telemetría oculta",
+          eyebrow: "03 · TUS CLAVES, TU LLAVERO",
+          title: "Claves y servidores MCP, una sola vez",
           description:
-            "Tus archivos privados no se usan para entrenar modelos ni salen de tu computadora si trabajas en modo local.",
+            "Las claves de OpenAI, Anthropic, Gemini o xAI se guardan solo en el llavero del sistema. Una app solo llega a la nube si el proveedor está activado y tú le diste «Permitir nube».",
         },
         {
-          id: "open-audit",
-          icon: "formats",
-          eyebrow: "06 · CÓDIGO ABIERTO",
-          title: "Instalador transparente y auditable",
+          id: "one-identity",
+          icon: "collab",
+          eyebrow: "04 · UNA CUENTA, OPCIONAL",
+          title: "Inicia sesión una vez",
           description:
-            "Construido sobre código abierto verificable. Gratis para uso personal, estudiantil y profesional desde el primer día.",
+            "Tu nombre y foto aparecen en todas las apps con correo y contraseña, Google, Microsoft o GitHub, y verificación en dos pasos. Se comparte tu identidad, nunca tu sesión. Sin cuenta, todo sigue en modo local.",
+        },
+        {
+          id: "offline-queue",
+          icon: "offline",
+          eyebrow: "05 · SIN CONEXIÓN",
+          title: "Funciona sin internet",
+          description:
+            "Arranca, muestra tu suite y reúne los documentos recientes de todas las apps sin conexión. Una instalación o actualización pedida sin red espera en cola y se atiende sola al volver.",
+        },
+        {
+          id: "background-links",
+          icon: "sync",
+          eyebrow: "06 · SEGUNDO PLANO Y ENLACES",
+          title: "Bandeja del sistema y enlaces looma://",
+          description:
+            "Si hay un modelo encendido, cerrar la ventana deja Looma One en la bandeja con un aviso. Los enlaces looma:// solo piden: instalar siempre lo confirmas tú.",
         },
       ],
     },
     architectureSection: {
-      eyebrow: "ESPECIFICACIONES DE ESCRITORIO",
-      title: "Compilado con Rust + Tauri v2 para arranque instantáneo.",
+      eyebrow: "ESPECIFICACIONES TÉCNICAS",
+      title: "Núcleo en Rust, interfaz en React, sin Chromium incluido.",
       description:
-        "Sin procesos pesados de Electron: Looma One usa WebView del sistema y backend nativo en Rust para abrir archivos locales, detectar fuentes e impresoras y correr IA local.",
+        "Looma One usa el WebView del sistema (Tauri v2) para la interfaz y Rust para todo lo delicado: descargas, verificación, la puerta local de IA y el llavero. Está en pruebas automáticas en cada cambio.",
       specs: [
-        { label: "Arquitectura nativa", value: "Rust + Tauri v2 (Win64 & macOS)" },
-        { label: "Suite incluida", value: "Looma One · Docs · Sheets · Slides · PDF" },
-        { label: "IA y extensibilidad", value: "IA Local offline · MCP · BYOK" },
-        { label: "Licencia de uso", value: "$0 para siempre · Open Source" },
+        { label: "Núcleo", value: "Rust + Tauri v2" },
+        { label: "Interfaz", value: "React 19 · Tailwind 4" },
+        { label: "Puerta local de IA", value: "127.0.0.1 · 11430–11436" },
+        { label: "Verificación", value: "sha256 antes de ejecutar" },
+        { label: "Licencia", value: "Apache 2.0 · código abierto" },
       ],
-      memoryLinkLabel: "Ver sección de escritorio en inicio",
-      memoryLinkHref: "/#desktop",
+      memoryLinkLabel: "Leer la documentación técnica",
+      memoryLinkHref: "https://github.com/Boxode/looma-one/tree/main/docs",
     },
     launchSection: {
-      eyebrow: "LISTO PARA WINDOWS Y WEB",
-      title: "Empieza en la web hoy o prepara tu instalador local.",
+      eyebrow: "VERSIÓN TEMPRANA",
+      title: "Instala Looma One y empieza con Looma Docs.",
       subtitle:
-        "Mientras publicamos la descarga directa firmada en el portal, ya puedes probar toda la suite gratis desde el navegador.",
-      webLabel: "Probar suite en la web",
+        "Hoy solo Looma Docs está disponible; Sheets, Slides y PDF aparecen como Próximamente. Los instaladores todavía no están firmados y la interfaz está solo en español.",
+      webLabel: "Probar la suite en la web",
       webHref: "/#hero",
-      desktopLabel: "Ver notas de versión y formatos",
-      desktopHref: "/#compatibility",
-      licenseNote: "Compilación abierta verificable · Web y Win64 100% sincronizados",
+      desktopLabel: "Ver Looma Docs",
+      desktopHref: "/apps/docs",
+      licenseNote: "Apache 2.0 · Sin telemetría · Versión temprana",
     },
     familyCardSummary:
-      "Aplicación nativa para Windows 10/11 con Docs, Sheets y Slides 100% funcionales sin conexión.",
+      "Instala, actualiza y abre toda la suite desde una ventana, con un motor de IA local compartido.",
   },
 };
 
