@@ -12,7 +12,28 @@ import { hydrateCdnCatalog, type CdnCatalogRaw } from "@/features/desktop-distri
 
 const OWNERS = ["Boxode"];
 const HASH = "a".repeat(64);
-const catalog = rawCatalog as unknown as Catalog;
+const liveCatalog = rawCatalog as unknown as Catalog;
+/**
+ * Fixed fixture. The real catalog changes with every release, and the update workflow runs this suite *after*
+ * rewriting it, so assertions must never depend on its version numbers or on which apps are already published.
+ */
+const catalog: Catalog = (() => {
+  const copy = structuredClone(liveCatalog);
+  const pin = (id: string, patch: Record<string, unknown>) => {
+    const app = copy.apps.find((a) => a.id === id);
+    if (!app) throw new Error(`fixture: missing app ${id}`);
+    Object.assign(app, patch);
+  };
+  pin("looma-docs", {
+    version: "0.1.0",
+    status: "available",
+    repo: "Boxode/looma-docs",
+    tag: "v0.1.0",
+  });
+  pin("looma-sheets", { version: "0.1.0", status: "coming_soon", repo: "Boxode/looma-sheets" });
+  delete (copy.apps.find((a) => a.id === "looma-sheets") as Record<string, unknown>).tag;
+  return copy;
+})();
 const asset = (name: string, size = 1_000_000, digest: string | null = `sha256:${HASH}`) => ({
   name,
   size,
@@ -222,7 +243,7 @@ describe("applyRelease", () => {
 describe("version labels", () => {
   it("come from the catalog, never a hard-coded string", async () => {
     const { LAUNCHER_VERSION, DOCS_VERSION } = await import("@/shared/lib/release-versions");
-    expect(LAUNCHER_VERSION).toBe(catalog.launcher.version);
-    expect(DOCS_VERSION).toBe(catalog.apps.find((a) => a.id === "looma-docs")!.version);
+    expect(LAUNCHER_VERSION).toBe(liveCatalog.launcher.version);
+    expect(DOCS_VERSION).toBe(liveCatalog.apps.find((a) => a.id === "looma-docs")!.version);
   });
 });
