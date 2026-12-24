@@ -14,6 +14,7 @@ export const footer: SiteContent["footer"] = {
         { label: "Looma Slides", href: "/apps/slides" },
         { label: "Looma PDF", href: "/apps/pdf" },
         { label: "Looma One", href: "/apps/desktop" },
+        { label: "Argus Zero", href: "/apps/argus-zero" },
       ],
     },
     {

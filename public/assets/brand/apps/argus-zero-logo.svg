@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="297 310 1340 1340" role="img" aria-labelledby="title">
+  <title id="title">Argus Zero</title>
+  <defs>
+    <linearGradient id="white" x1="520" y1="420" x2="1400" y2="1600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#eaf1f9"/><stop offset="1" stop-color="#d9e7f1"/></linearGradient>
+    <linearGradient id="cyan" x1="1420" y1="520" x2="560" y2="1420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#25d3e9"/><stop offset="0.5" stop-color="#17a6df"/><stop offset="1" stop-color="#25d3e9"/></linearGradient>
+    <linearGradient id="core" x1="900" y1="900" x2="1040" y2="1040" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2bd8ea"/><stop offset="1" stop-color="#149ddc"/></linearGradient>
+    <radialGradient id="glow" cx="966" cy="966" r="250" gradientUnits="userSpaceOnUse"><stop offset="0.2" stop-color="#25d1e8" stop-opacity="0.6"/><stop offset="1" stop-color="#25d1e8" stop-opacity="0"/></radialGradient>
+    <mask id="onWhite" maskUnits="userSpaceOnUse" x="0" y="0" width="1932" height="1932"><path d="M1178 530C1110 497 1042 452 985 410Q966 395 947 410C820 511 660 579 501 602Q483 605 481 624C470 742 478 852 520 932C575 1035 660 1065 740 1120C815 1173 855 1240 915 1350" fill="none" stroke="#fff" stroke-width="108" stroke-linejoin="round" /><path d="M740 1416C810 1475 896 1526 944 1553Q966 1565 988 1553C1180 1460 1401 1262 1403 1075C1405 960 1310 900 1230 852C1130 790 1085 735 1025 616" fill="none" stroke="#fff" stroke-width="108" stroke-linejoin="round" /></mask>
+    <mask id="onCyan" maskUnits="userSpaceOnUse" x="0" y="0" width="1932" height="1932"><path d="M612 915C660 880 715 855 760 822C845 758 890 660 975 592C1035 545 1105 528 1185 529C1262 530 1360 589 1431 602Q1448 605 1450 623C1459 740 1448 840 1408 915C1385 956 1350 1003 1310 1030C1250 1072 1190 1100 1130 1150C1050 1215 1020 1298 940 1355C880 1396 815 1410 750 1410C640 1408 530 1280 526 1110C524 1040 555 955 612 915Z" fill="none" stroke="#fff" stroke-width="108" stroke-linejoin="round" /></mask>
+  </defs>
+
+  <!-- Interior del escudo -->
+  <path fill="#141b37" d="M966 405C1105 508 1272 579 1440 603C1456 760 1440 900 1403 1075C1401 1262 1180 1460 966 1562C886 1520 812 1466 750 1410C640 1408 530 1280 526 1110C515 1000 470 860 481 624C660 579 830 508 966 405Z"/>
+  <path fill="#1f2650" d="M966 525C1080 600 1210 660 1345 690C1360 900 1300 1080 1200 1200C1130 1290 1050 1370 966 1420C860 1360 760 1270 700 1180C610 1040 575 870 588 690C725 660 850 600 966 525Z"/>
+  <path fill="#111935" d="M612 915C715 855 800 790 860 720C900 660 935 620 1025 600C1090 740 1140 795 1230 852C1300 895 1350 930 1370 985C1280 1055 1200 1095 1130 1150C1050 1215 1010 1300 912 1345C850 1240 815 1173 740 1120C680 1078 610 1045 560 990C560 960 580 935 612 915Z"/>
+  <circle cx="966" cy="966" r="250" fill="url(#glow)"/>
+
+  <!-- Cintas blancas -->
+  <path d="M1178 530C1110 497 1042 452 985 410Q966 395 947 410C820 511 660 579 501 602Q483 605 481 624C470 742 478 852 520 932C575 1035 660 1065 740 1120C815 1173 855 1240 915 1350" fill="none" stroke="url(#white)" stroke-width="108" stroke-linejoin="round" />
+  <path d="M740 1416C810 1475 896 1526 944 1553Q966 1565 988 1553C1180 1460 1401 1262 1403 1075C1405 960 1310 900 1230 852C1130 790 1085 735 1025 616" fill="none" stroke="url(#white)" stroke-width="108" stroke-linejoin="round" />
+
+  <!-- Cinta cian, con su sombra sobre las blancas -->
+  <g mask="url(#onWhite)"><path d="M612 915C660 880 715 855 760 822C845 758 890 660 975 592C1035 545 1105 528 1185 529C1262 530 1360 589 1431 602Q1448 605 1450 623C1459 740 1448 840 1408 915C1385 956 1350 1003 1310 1030C1250 1072 1190 1100 1130 1150C1050 1215 1020 1298 940 1355C880 1396 815 1410 750 1410C640 1408 530 1280 526 1110C524 1040 555 955 612 915Z" fill="none" stroke="#5b7da6" stroke-width="156" stroke-linejoin="round" opacity="0.35"/></g>
+  <path d="M612 915C660 880 715 855 760 822C845 758 890 660 975 592C1035 545 1105 528 1185 529C1262 530 1360 589 1431 602Q1448 605 1450 623C1459 740 1448 840 1408 915C1385 956 1350 1003 1310 1030C1250 1072 1190 1100 1130 1150C1050 1215 1020 1298 940 1355C880 1396 815 1410 750 1410C640 1408 530 1280 526 1110C524 1040 555 955 612 915Z" fill="none" stroke="url(#cyan)" stroke-width="108" stroke-linejoin="round" />
+
+  <!-- Cruces donde la blanca va por encima -->
+  <g mask="url(#onCyan)"><path d="M481 624C470 742 478 852 520 932C575 1035 660 1065 740 1120" fill="none" stroke="#08406f" stroke-width="156" stroke-linejoin="round" opacity="0.3"/><path d="M1349 1243C1382 1188 1402 1131 1403 1075C1405 960 1310 900 1230 852" fill="none" stroke="#08406f" stroke-width="156" stroke-linejoin="round" opacity="0.3"/></g>
+  <path d="M481 624C470 742 478 852 520 932C575 1035 660 1065 740 1120" fill="none" stroke="url(#white)" stroke-width="108" stroke-linejoin="round" />
+  <path d="M1349 1243C1382 1188 1402 1131 1403 1075C1405 960 1310 900 1230 852" fill="none" stroke="url(#white)" stroke-width="108" stroke-linejoin="round" />
+
+  <!-- Estrella -->
+  <path fill="url(#white)" d="M954 802C956 786 976 786 978 802C996 902 1036 940 1132 955C1145 958 1145 975 1132 977C1032 993 995 1030 978 1131C975 1145 957 1145 954 1131C937 1030 900 993 800 977C787 975 787 958 800 955C896 940 936 902 954 802Z"/>
+  <path fill="url(#core)" d="M964 883Q966 879 968 883C984 934 997 948 1048 964Q1051 966 1048 968C997 984 984 998 968 1049Q966 1053 964 1049C948 998 935 984 884 968Q881 966 884 964C935 948 948 934 964 883Z"/>
+</svg>

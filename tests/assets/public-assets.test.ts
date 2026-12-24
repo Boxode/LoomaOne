@@ -51,6 +51,9 @@ describe("Public asset catalog & structure", () => {
       /^\/assets\/brand\/apps\/looma-slides-logo\.svg\?v=/
     );
     expect(PUBLIC_ASSETS.brand.apps.pdf).toMatch(/^\/assets\/brand\/apps\/looma-pdf-logo\.svg\?v=/);
+    expect(PUBLIC_ASSETS.brand.apps.argusZero).toMatch(
+      /^\/assets\/brand\/apps\/argus-zero-logo\.svg\?v=/
+    );
   });
 
   it("public/cdn/catalog/apps.json is valid JSON with launcher and apps entries", () => {

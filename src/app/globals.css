@@ -831,3 +831,93 @@ html[lang="es-MX"] [data-locale="en"] {
     animation: desktop-idle-drain 14s linear forwards;
   }
 }
+
+/* /apps/argus-zero: staggered reveal, check pop and the pulse travelling along the architecture flow */
+@keyframes argus-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes argus-pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes argus-dot-x {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 0.375rem);
+    opacity: 0;
+  }
+}
+
+@keyframes argus-dot-y {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 0.375rem);
+    opacity: 0;
+  }
+}
+
+.argus-dot {
+  opacity: 0;
+  top: 0;
+  left: -0.19rem;
+}
+
+@media (min-width: 1024px) {
+  .argus-dot {
+    top: -0.19rem;
+    left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .argus-reveal {
+    animation: argus-reveal 0.4s ease-out both;
+  }
+
+  .argus-pop {
+    display: inline-block;
+    animation: argus-pop 0.35s ease-out both;
+  }
+
+  .argus-dot {
+    animation: argus-dot-y 2.7s ease-in-out infinite;
+  }
+
+  @media (min-width: 1024px) {
+    .argus-dot {
+      animation-name: argus-dot-x;
+    }
+  }
+}

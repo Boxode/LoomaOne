@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight, Monitor } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { AppKey, NavDropdownLink, SiteContent } from "@/features/landing/content";
-import { AppEmblem, LoomaPdfLogo, LoomaStar } from "@/shared/ui";
+import { AppEmblem, ArgusZeroLogo, LoomaInstallerLogo, LoomaPdfLogo, LoomaStar } from "@/shared/ui";
 import { cn } from "@/shared/lib/utils";
 import { ORBIT_CARD_ACCENT, type OpenMenu } from "../navbar.constants";
 
@@ -19,6 +19,7 @@ export function AppsDrawerPanel({ nav, isSpanish, onClose, onOpenMenu }: Props) 
   );
   const memoryItem = nav.apps.items.find((item) => item.id === "memory");
   const desktopItem = nav.apps.items.find((item) => item.id === "desktop");
+  const argusItem = nav.apps.items.find((item) => item.id === "argus-zero");
 
   return (
     <div
@@ -134,9 +135,7 @@ export function AppsDrawerPanel({ nav, isSpanish, onClose, onOpenMenu }: Props) 
                 onClick={onClose}
                 className="group flex items-start gap-3 p-4 transition-colors hover:bg-[rgba(255,255,255,0.03)]"
               >
-                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] border border-[rgba(237,239,245,0.16)] bg-[#080A0F]">
-                  <Monitor size={14} aria-hidden="true" className="text-(--text)" />
-                </div>
+                <LoomaInstallerLogo size={28} className="mt-0.5 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[0.86rem] font-medium text-(--text) group-hover:text-(--ai-star)">
@@ -154,6 +153,36 @@ export function AppsDrawerPanel({ nav, isSpanish, onClose, onOpenMenu }: Props) 
                   {desktopItem.meta && (
                     <span className="mt-1.5 inline-block font-mono text-[0.61rem] text-(--muted)">
                       {desktopItem.meta}
+                    </span>
+                  )}
+                </div>
+              </Link>
+            )}
+
+            {argusItem && (
+              <Link
+                href={argusItem.href ?? "/apps/argus-zero"}
+                onClick={onClose}
+                className="group flex items-start gap-3 p-4 transition-colors hover:bg-[rgba(37,211,233,0.05)]"
+              >
+                <ArgusZeroLogo size={28} className="mt-0.5 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[0.86rem] font-medium text-(--text) group-hover:text-[#25D3E9]">
+                      {argusItem.label}
+                    </span>
+                    {argusItem.badge && (
+                      <span className="rounded-[3px] border border-[rgba(37,211,233,0.32)] bg-[rgba(37,211,233,0.1)] px-1.5 py-0.5 font-mono text-[0.56rem] uppercase tracking-[0.08em] text-[#67E8F9]">
+                        {argusItem.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-[0.74rem] leading-snug text-(--muted-strong)">
+                    {argusItem.description}
+                  </p>
+                  {argusItem.meta && (
+                    <span className="mt-1.5 inline-block font-mono text-[0.61rem] text-(--muted)">
+                      {argusItem.meta}
                     </span>
                   )}
                 </div>

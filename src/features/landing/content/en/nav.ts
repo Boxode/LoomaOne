@@ -41,8 +41,8 @@ export const nav: SiteContent["nav"] = {
       {
         id: "desktop",
         label: "Looma One",
-        meta: "Windows .msi",
-        description: "Native desktop application built for full offline work.",
+        meta: "Windows · macOS · Linux",
+        description: "Install, update and open the whole suite from one window.",
         href: "/apps/desktop",
         badge: "Offline",
         accent: "star",
@@ -53,6 +53,16 @@ export const nav: SiteContent["nav"] = {
         meta: "Single Core",
         description: "One intelligence keeping Docs, Sheets, and Slides synced.",
         href: "/shared-memory",
+        accent: "star",
+      },
+      {
+        id: "argus-zero",
+        label: "Argus Zero",
+        meta: "GitHub App · Apache 2.0",
+        description:
+          "Reviews every pull request for malicious code, leaked secrets and vulnerabilities.",
+        href: "/apps/argus-zero",
+        badge: "Open source",
         accent: "star",
       },
     ],

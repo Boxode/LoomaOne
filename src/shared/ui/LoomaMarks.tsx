@@ -107,6 +107,23 @@ export function LoomaPdfLogo({ size = 36, className }: LoomaInstallerLogoProps) 
   );
 }
 
+/** Official icon for Argus Zero, the open-source GitHub security App from the Boxode team. */
+export function ArgusZeroLogo({ size = 36, className }: LoomaInstallerLogoProps) {
+  return (
+    <Image
+      unoptimized
+      src={PUBLIC_ASSETS.brand.apps.argusZero}
+      alt=""
+      width={size}
+      height={size}
+      aria-hidden="true"
+      draggable={false}
+      className={cn("shrink-0 object-contain select-none", className)}
+      style={{ width: size, height: size }}
+    />
+  );
+}
+
 interface LoomaOneLogoProps {
   className?: string;
   compact?: boolean;

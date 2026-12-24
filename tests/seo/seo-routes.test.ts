@@ -26,6 +26,7 @@ describe("SEO routes (robots & sitemap)", () => {
     expect(urls.some((u) => u.endsWith("/blog"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/press-kit"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/shared-memory"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/apps/argus-zero"))).toBe(true);
     expect(urls.filter((u) => u.includes("/blog/")).length).toBeGreaterThanOrEqual(5);
   });
 });

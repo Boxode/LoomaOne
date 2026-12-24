@@ -20,6 +20,7 @@ export const PUBLIC_ASSET_PATHS = {
       sheetsLogo: "/assets/brand/apps/looma-sheets-logo.svg",
       slidesLogo: "/assets/brand/apps/looma-slides-logo.svg",
       pdfLogo: "/assets/brand/apps/looma-pdf-logo.svg",
+      argusZeroLogo: "/assets/brand/apps/argus-zero-logo.svg",
     },
   },
   og: {
@@ -61,6 +62,7 @@ export const PUBLIC_ASSETS = {
       sheets: withVersion(PUBLIC_ASSET_PATHS.brand.apps.sheetsLogo),
       slides: withVersion(PUBLIC_ASSET_PATHS.brand.apps.slidesLogo),
       pdf: withVersion(PUBLIC_ASSET_PATHS.brand.apps.pdfLogo),
+      argusZero: withVersion(PUBLIC_ASSET_PATHS.brand.apps.argusZeroLogo),
     },
   },
   favicon: {

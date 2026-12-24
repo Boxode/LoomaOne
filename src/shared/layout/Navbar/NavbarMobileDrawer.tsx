@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Home, LifeBuoy, Monitor, Sparkles } from "lucide-react";
+import { ArrowUpRight, Home, LifeBuoy, Sparkles } from "lucide-react";
 import type { AppKey, SiteContent } from "@/features/landing/content";
 import { useSignedIn } from "@/features/auth/hooks/useSignedIn";
 import { useLocale } from "@/shared/layout/LocaleProvider";
-import { AppEmblem, LoomaPdfLogo } from "@/shared/ui";
+import { AppEmblem, ArgusZeroLogo, LoomaInstallerLogo, LoomaPdfLogo } from "@/shared/ui";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ICON_MAP } from "./navbar.constants";
 
@@ -42,26 +42,30 @@ export function NavbarMobileDrawer({ nav, onClose }: NavbarMobileDrawerProps) {
         {`01 // ${nav.apps.label}`}
       </p>
       <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-        {nav.apps.items.slice(0, 5).map((item) => {
-          const isOrbitApp = item.id === "docs" || item.id === "sheets" || item.id === "slides";
-          return (
-            <Link
-              key={item.id}
-              href={item.href ?? "/#hero"}
-              onClick={onClose}
-              className="flex items-center gap-2.5 rounded-[4px] border border-[rgba(237,239,245,0.12)] bg-[#05060A]/90 px-3 py-2 text-[0.85rem] text-(--text) hover:border-[rgba(255,244,224,0.25)]"
-            >
-              {item.id === "pdf" ? (
-                <LoomaPdfLogo size={22} />
-              ) : isOrbitApp ? (
-                <AppEmblem app={item.id as AppKey} size={22} />
-              ) : (
-                <Monitor size={15} aria-hidden="true" className="text-(--ai-star)" />
-              )}
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
+        {nav.apps.items
+          .filter((item) => item.id !== "memory")
+          .map((item) => {
+            const isOrbitApp = item.id === "docs" || item.id === "sheets" || item.id === "slides";
+            return (
+              <Link
+                key={item.id}
+                href={item.href ?? "/#hero"}
+                onClick={onClose}
+                className="flex items-center gap-2.5 rounded-[4px] border border-[rgba(237,239,245,0.12)] bg-[#05060A]/90 px-3 py-2 text-[0.85rem] text-(--text) hover:border-[rgba(255,244,224,0.25)]"
+              >
+                {item.id === "pdf" ? (
+                  <LoomaPdfLogo size={22} />
+                ) : isOrbitApp ? (
+                  <AppEmblem app={item.id as AppKey} size={22} />
+                ) : item.id === "argus-zero" ? (
+                  <ArgusZeroLogo size={22} />
+                ) : (
+                  <LoomaInstallerLogo size={22} />
+                )}
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
       </div>
 
       {/* 02 // Recursos */}
