@@ -329,6 +329,30 @@ export function AppDownloadsSection({
             {copy.checksumNote}
           </p>
         )}
+        {(entry.id === "looma-docs" || entry.id === "looma-sheets") && (
+          <p className="mx-auto mt-6 max-w-[72ch] text-center text-[0.82rem] leading-relaxed text-(--muted-strong)">
+            {copy.synonymsCredit.lead}
+            <a
+              href="https://freedictionaryapi.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-(--ai-star)"
+            >
+              FreeDictionaryAPI.com
+            </a>
+            {copy.synonymsCredit.data}
+            <a
+              href="https://creativecommons.org/licenses/by-sa/4.0/"
+              target="_blank"
+              rel="license noopener noreferrer"
+              className="underline underline-offset-2 hover:text-(--ai-star)"
+            >
+              CC BY-SA 4.0
+            </a>
+            {copy.synonymsCredit.end}
+            {entry.id === "looma-docs" && copy.synonymsCredit.notInPortable}
+          </p>
+        )}
       </div>
     </section>
   );

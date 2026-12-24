@@ -250,6 +250,7 @@ export const PRIVACY_SECTIONS_EN: LegalSection[] = [
     paragraphs: [
       "In Looma One (Looma One, Looma Docs, Looma Sheets, Looma Slides, and Looma PDF built with Rust + Tauri v2), local documents, draft recovery files, system font metrics, and local spellcheck dictionaries reside directly on your device storage and never leave your machine unless you explicitly enable cloud sync.",
       "Built-In Local AI runs inference locally on 127.0.0.1 using hardware-matched models with zero outbound prompt transmission. Conversely, if you voluntarily configure Bring Your Own Key (BYOK) providers (such as OpenAI, Google Gemini, Anthropic Claude, Grok, or FAL) or connect third-party Model Context Protocol (MCP) servers over HTTP/stdio, requests sent to those external endpoints are governed directly by the privacy policies and terms of those third-party providers.",
+      "Looma Docs contacts GitHub on its own to announce new versions (you can turn this off). Online spelling suggestions, off by default, send the flagged word and the previous one to the LanguageTool server you set, and synonym lookup sends the word to Wiktionary or FreeDictionaryAPI.com. Every connection is listed in the PRIVACY.md file of Looma Docs.",
     ],
   },
   {

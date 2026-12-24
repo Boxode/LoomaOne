@@ -30,6 +30,8 @@ export interface AppDownloadsCopy {
   standaloneSoon: (appName: string) => string;
   mobileNote: string;
   checksumNote: string;
+  /** Attribution required by FreeDictionaryAPI.com; shown on the Docs and Sheets pages. */
+  synonymsCredit: { lead: string; data: string; end: string; notInPortable: string };
 }
 
 const formatsEn: AppDownloadsCopy["formats"] = {
@@ -111,6 +113,12 @@ export const APP_DOWNLOADS_EN: AppDownloadsCopy = {
     `Standalone installers for ${app} are coming soon. The Looma One desktop app above is available now.`,
   mobileNote: "You're on a phone or tablet. Open this page on your computer to install.",
   checksumNote: "Each file is published with a SHA-256 checksum.",
+  synonymsCredit: {
+    lead: "English synonyms are provided by ",
+    data: ", with data from Wiktionary under the ",
+    end: " license.",
+    notInPortable: " The portable edition does not include this feature.",
+  },
 };
 
 export const APP_DOWNLOADS_ES: AppDownloadsCopy = {
@@ -152,4 +160,10 @@ export const APP_DOWNLOADS_ES: AppDownloadsCopy = {
     `Los instaladores independientes de ${app} llegarán pronto. La app de escritorio de Looma One, arriba, ya está disponible.`,
   mobileNote: "Estás en un teléfono o tableta. Abre esta página en tu computadora para instalar.",
   checksumNote: "Cada archivo se publica con una suma SHA-256.",
+  synonymsCredit: {
+    lead: "Los sinónimos en inglés los ofrece ",
+    data: ", con datos de Wiktionary bajo la licencia ",
+    end: ".",
+    notInPortable: " La edición portátil no incluye esta función.",
+  },
 };

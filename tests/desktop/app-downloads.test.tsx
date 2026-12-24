@@ -95,6 +95,26 @@ describe("AppDownloadsSection", () => {
     );
   });
 
+  it("credits the synonym sources on the Docs and Sheets pages only", () => {
+    const { unmount } = renderSection("docs", UA.win);
+    expect(screen.getByRole("link", { name: "FreeDictionaryAPI.com" })).toHaveAttribute(
+      "href",
+      "https://freedictionaryapi.com"
+    );
+    expect(screen.getByRole("link", { name: "CC BY-SA 4.0" })).toHaveAttribute(
+      "href",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    );
+    expect(screen.getByText(/portable edition does not include/i)).toBeInTheDocument();
+    unmount();
+    const sheets = renderSection("sheets", UA.win);
+    expect(screen.getByRole("link", { name: "FreeDictionaryAPI.com" })).toBeInTheDocument();
+    expect(screen.queryByText(/portable edition does not include/i)).not.toBeInTheDocument();
+    sheets.unmount();
+    renderSection("slides", UA.win);
+    expect(screen.queryByRole("link", { name: "FreeDictionaryAPI.com" })).not.toBeInTheDocument();
+  });
+
   it("offers the Looma One desktop app as option 1 on app pages", () => {
     renderSection("sheets", UA.mac);
     expect(screen.getByRole("link", { name: /Looma One for macOS/i })).toHaveAttribute(

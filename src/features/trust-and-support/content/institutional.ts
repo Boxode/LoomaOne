@@ -291,6 +291,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     paragraphs: [
       "En Looma One (Looma One, Looma Docs, Looma Sheets, Looma Slides y Looma PDF construidos con Rust + Tauri v2), los documentos locales, borradores de recuperación automática, métricas de fuentes del sistema y diccionarios ortográficos residen directamente en el almacenamiento de tu equipo y no salen de tu máquina salvo que habilites sincronización en la nube.",
       "La IA Local Integrada ejecuta inferencia localmente en 127.0.0.1 con modelos acordes a tu hardware sin transmitir prompts al exterior. En cambio, si configuras voluntariamente proveedores bajo modalidad BYOK (como OpenAI, Google Gemini, Anthropic Claude, Grok o FAL) o conectas servidores externos mediante Model Context Protocol (MCP por HTTP/stdio), las solicitudes enviadas a dichos endpoints externos se rigen directamente por las políticas de privacidad y términos de esos terceros.",
+      "Looma Docs consulta GitHub por sí solo para avisar de versiones nuevas (puede desactivarse). Las sugerencias ortográficas en línea, desactivadas de fábrica, envían la palabra marcada y la anterior al servidor LanguageTool que indiques, y la búsqueda de sinónimos envía la palabra a Wikcionario o FreeDictionaryAPI.com. La lista completa de conexiones está en el archivo PRIVACY.md de Looma Docs.",
     ],
   },
   {
