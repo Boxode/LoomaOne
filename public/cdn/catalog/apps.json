@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "cdnBaseUrl": "https://cdn.getlooma.one",
-  "updatedAt": "2026-12-24T23:39:29Z",
+  "updatedAt": "2026-12-24T23:45:21Z",
   "launcher": {
     "id": "looma-one",
     "name": "Looma One",
@@ -77,70 +77,70 @@
       "name": "Looma Docs",
       "description": "Native word processor with in-context AI and offline .docx engine.",
       "descriptionEs": "Procesador de texto nativo con IA en contexto y motor .docx offline.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "status": "available",
       "accent": "docs",
       "deepLink": "looma://install/looma-docs",
       "repo": "Boxode/looma-docs",
       "platforms": {
         "win-x64-portable": {
-          "path": "releases/looma-docs/v0.1.1/Looma-Docs-portable-0.1.1-windows-x64.zip",
-          "fileName": "Looma-Docs-portable-0.1.1-windows-x64.zip",
+          "path": "releases/looma-docs/v0.1.2/Looma-Docs-portable-0.1.2-windows-x64.zip",
+          "fileName": "Looma-Docs-portable-0.1.2-windows-x64.zip",
           "installerType": "Portable x64",
-          "sizeBytes": 5357737,
-          "sha256": "99865899ac9cfb9f9b6265bd9d7ad16271df529f2fdf063b94723ea15ad58112",
+          "sizeBytes": 5349569,
+          "sha256": "6f6f11a6d285b0c0e1b3e3edb928d2e6735bc486f7be5e79568478fa27aa0cf8",
           "requirements": "Windows 10 / 11 (64-bit) with WebView2"
         },
         "linux-x64-rpm": {
-          "path": "releases/looma-docs/v0.1.1/Looma.Docs-0.1.1-1.x86_64.rpm",
-          "fileName": "Looma.Docs-0.1.1-1.x86_64.rpm",
+          "path": "releases/looma-docs/v0.1.2/Looma.Docs-0.1.2-1.x86_64.rpm",
+          "fileName": "Looma.Docs-0.1.2-1.x86_64.rpm",
           "installerType": ".rpm",
-          "sizeBytes": 9009985,
-          "sha256": "109fb4b3d258fd5d5ff98d7d1a717b82648e6b17238e5d26299baf704e12cd4d",
+          "sizeBytes": 9254384,
+          "sha256": "53a7c10f015c66df654d2385ff72dfbab0e7b487ff7d75a8dfa413782d4a9c66",
           "requirements": "Fedora 38+ (64-bit)"
         },
         "linux-x64-appimage": {
-          "path": "releases/looma-docs/v0.1.1/Looma.Docs_0.1.1_amd64.AppImage",
-          "fileName": "Looma.Docs_0.1.1_amd64.AppImage",
+          "path": "releases/looma-docs/v0.1.2/Looma.Docs_0.1.2_amd64.AppImage",
+          "fileName": "Looma.Docs_0.1.2_amd64.AppImage",
           "installerType": ".AppImage",
-          "sizeBytes": 86776312,
-          "sha256": "1ac7b6a2922bf5eb13d631918b262e0b4a82e8082adefbe277c4764678f2eca9",
+          "sizeBytes": 86977016,
+          "sha256": "88b43d1e5fd41ff3d367ef924625902fd5c7439bd31fb4782357ed71ee064859",
           "requirements": "Any 64-bit Linux with glibc 2.35+"
         },
         "linux-x64-deb": {
-          "path": "releases/looma-docs/v0.1.1/Looma.Docs_0.1.1_amd64.deb",
-          "fileName": "Looma.Docs_0.1.1_amd64.deb",
+          "path": "releases/looma-docs/v0.1.2/Looma.Docs_0.1.2_amd64.deb",
+          "fileName": "Looma.Docs_0.1.2_amd64.deb",
           "installerType": ".deb",
-          "sizeBytes": 9004590,
-          "sha256": "f17acdbf323cb1ae4e044f680336c126afe9a5026ac56f02a5f221b78469f298",
+          "sizeBytes": 9251294,
+          "sha256": "674d33cab951407dcdc4f15e7ec554f755eb3affb46e5508d53452bea67eb7a2",
           "requirements": "Debian 12+ / Ubuntu 22.04+ (64-bit)"
         },
         "mac-universal": {
-          "path": "releases/looma-docs/v0.1.1/Looma.Docs_0.1.1_universal.dmg",
-          "fileName": "Looma.Docs_0.1.1_universal.dmg",
+          "path": "releases/looma-docs/v0.1.2/Looma.Docs_0.1.2_universal.dmg",
+          "fileName": "Looma.Docs_0.1.2_universal.dmg",
           "installerType": ".dmg",
-          "sizeBytes": 14247164,
-          "sha256": "4a35ad89a6a82b437ee643467999c4d3cad52b3917bfdea9775a3e08ffa9e8d3",
+          "sizeBytes": 14397808,
+          "sha256": "c4f66495a198bc89df6346880be3d5d480e764bf7e8c0539b52029b560c94fa8",
           "requirements": "macOS 13.3+ (Apple Silicon & Intel)"
         },
         "win-x64-exe": {
-          "path": "releases/looma-docs/v0.1.1/Looma.Docs_0.1.1_x64-setup.exe",
-          "fileName": "Looma.Docs_0.1.1_x64-setup.exe",
+          "path": "releases/looma-docs/v0.1.2/Looma.Docs_0.1.2_x64-setup.exe",
+          "fileName": "Looma.Docs_0.1.2_x64-setup.exe",
           "installerType": ".exe",
-          "sizeBytes": 5419102,
-          "sha256": "f551dde32efb2e14133b9890efe4a9c7dbb176ed8a26475e08885dfc9028da0c",
+          "sizeBytes": 5460959,
+          "sha256": "47325c82cbcaa5356987093c7b0653f663333c82ce2d5c57686b26786701d9e2",
           "requirements": "Windows 10 / 11 (64-bit)"
         },
         "win-x64": {
-          "path": "releases/looma-docs/v0.1.1/Looma.Docs_0.1.1_x64_en-US.msi",
-          "fileName": "Looma.Docs_0.1.1_x64_en-US.msi",
+          "path": "releases/looma-docs/v0.1.2/Looma.Docs_0.1.2_x64_en-US.msi",
+          "fileName": "Looma.Docs_0.1.2_x64_en-US.msi",
           "installerType": ".msi",
-          "sizeBytes": 7565312,
-          "sha256": "a61b4e005f1b41ff4698b7ece006d2c2c3511015f1b035829edea6d09a6c9d7b",
+          "sizeBytes": 7630848,
+          "sha256": "3b3de01e23930a0d2cd0a3bf7173c7230f7d7c2e9b4537fd0810f30c4a184a76",
           "requirements": "Windows 10 / 11 (64-bit)"
         }
       },
-      "tag": "v0.1.1"
+      "tag": "v0.1.2"
     },
     {
       "id": "looma-sheets",
